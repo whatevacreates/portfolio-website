@@ -32,7 +32,7 @@ function Header({ page, navigate, lang, setLang }) {
   return <header className="site-header">
     <button className="brand" onClick={() => go('work')} aria-label="Go home">
       <strong>Eva Przybyla</strong>
-      <span>Marketing & Creative Lead</span>
+      <span>Brand, Creative & Marketing</span>
     </button>
     <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
       {open ? <X /> : <Menu />}
