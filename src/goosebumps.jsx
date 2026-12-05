@@ -70,9 +70,13 @@ export default function Goosebumps({ children, as: Tag = 'section', className = 
       cv.width = w * dpr; cv.height = h * dpr;
       cv.style.width = w + 'px'; cv.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // keep the hair off the words that live on the skin
+      // keep the hair off the words that live on the skin: the words
+      // themselves, not their box (a grid item's box runs on across its
+      // whole field, and the hair would be missing right of the words)
+      const range = document.createRange();
       const keepOut = [...el.querySelectorAll('[data-keep-clear]')].map((n) => {
-        const b = n.getBoundingClientRect();
+        range.selectNodeContents(n);
+        const b = range.getBoundingClientRect();
         return { left: b.left - r.left, right: b.right - r.left, top: b.top - r.top, bottom: b.bottom - r.top };
       });
       const old = hairs;
@@ -192,6 +196,8 @@ export default function Goosebumps({ children, as: Tag = 'section', className = 
     layout();
     const ro = new ResizeObserver(() => layout());
     ro.observe(el);
+    // the words change size too (the language switch): the hair clears them again
+    el.querySelectorAll('[data-keep-clear]').forEach((n) => ro.observe(n));
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting && !document.hidden;
       if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; }

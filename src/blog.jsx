@@ -1,28 +1,7 @@
-import React from 'react';
-import { ArrowDown, ArrowLeft } from 'lucide-react';
+import Pointer from './pointer.jsx';
+import german from './blog-de.js';
 import { useT } from './i18n.jsx';
 import { track } from './analytics.js';
-
-// the contact CTA's holographic foil, frozen into a gradient stroke so the
-// blog's clicks can wear it at icon size — teal gathers at the arrow's tip,
-// pink and lavender trail behind, matching the mesh palette
-export function HoloArrow({ className }) {
-  const id = React.useId();
-  // the viewBox hugs the drawn strokes (plus cap overhang), so sizing the
-  // svg at 1ex makes the visible arrow exactly x-height
-  return <svg className={className} viewBox="5.5 5.5 13 13" fill="none" aria-hidden="true">
-    <defs>
-      <linearGradient id={id} x1="5" y1="19" x2="19" y2="5" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#c9a5ec" />
-        <stop offset=".35" stopColor="#dfa9e9" />
-        <stop offset=".58" stopColor="#eec0ec" />
-        <stop offset=".8" stopColor="#bcd9ea" />
-        <stop offset="1" stopColor="#a7e4e7" />
-      </linearGradient>
-    </defs>
-    <path d="M7 17 17 7M7 7h10v10" stroke={`url(#${id})`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>;
-}
 
 // text-only posts: articles Eva published elsewhere, republished here
 // without their artwork, each linking back to the original.
@@ -81,14 +60,27 @@ export const posts = [
   },
 ];
 
+// a post's field in the reading language (German from blog-de.js)
+const useField = () => {
+  const tr = useT();
+  return (post, key) => tr(post[key], german[post.slug]?.[key]);
+};
+
+// the title with its last word and the arrow held together on one line
+const lastWordWith = (title, arrow) => {
+  const cut = title.lastIndexOf(' ');
+  return <>{title.slice(0, cut + 1)}<span className="post-card-end">{title.slice(cut + 1)}&nbsp;{arrow}</span></>;
+};
+
 export function Blog({ openPost }) {
+  const field = useField();
   return <main className="editorial-page">
     <div className="blog-row">
       <div className="post-list">
         {posts.map((post) =>
           <button className="post-card" key={post.slug} onClick={() => openPost(post.slug)}>
-            <span className="post-card-title">{post.title}&nbsp;<HoloArrow className="post-card-chevron" /></span>
-            <span className="post-card-sub">{post.subtitle}</span>
+            <span className="post-card-title">{lastWordWith(field(post, 'title'), <Pointer className="post-card-chevron" />)}</span>
+            <span className="post-card-sub">{field(post, 'subtitle')}</span>
           </button>)}
       </div>
     </div>
@@ -96,14 +88,14 @@ export function Blog({ openPost }) {
 }
 
 export function BlogPost({ post, close }) {
-  const tr = useT();
+  const tr = useT(), field = useField();
   return <main className="case post">
-    <button className="case-back" onClick={close}><ArrowLeft /> {tr('All posts', 'Alle Artikel')}</button>
+    <button className="case-back" onClick={close}><Pointer dir="left" /> {tr('All posts', 'Alle Artikel')}</button>
     <section className="case-title post-title">
-      <h1>{post.title}</h1>
+      <h1>{field(post, 'title')}</h1>
     </section>
     <div className="post-body">
-      {post.body.map((item, i) => typeof item === 'string'
+      {field(post, 'body').map((item, i) => typeof item === 'string'
         ? <p key={i}>{item}</p>
         : item.video
         ? <figure className="post-reel" key={i}>
@@ -119,8 +111,8 @@ export function BlogPost({ post, close }) {
     </div>
     {post.source && <a className="post-source" href={post.source} target="_blank" rel="noreferrer"
       onClick={() => track('source_link_clicked', { post: post.slug, url: post.source })}>
-      {tr(`Originally published on the ${post.sourceName}`, `Ursprünglich erschienen: ${post.sourceName}`)} <HoloArrow />
+      {tr(`Originally published on the ${post.sourceName}`, `Ursprünglich erschienen im ${field(post, 'sourceName')}`)} <Pointer />
     </a>}
-    <button className="next-button" onClick={close}>{tr('All posts', 'Alle Artikel')}<ArrowDown /></button>
+    <button className="next-button" onClick={close}>{tr('All posts', 'Alle Artikel')}<Pointer dir="down" /></button>
   </main>;
 }

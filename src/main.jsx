@@ -1,12 +1,12 @@
 import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowLeft, ArrowUpRight, Earth, Heart, Menu, MessageSquareText, PartyPopper, Play, Repeat2, Send, ThumbsUp, X } from 'lucide-react';
+import { Earth, Heart, Menu, MessageSquareText, PartyPopper, Play, Repeat2, Send, ThumbsUp, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import HoloMesh from './holomesh.jsx';
 import Goosebumps from './goosebumps.jsx';
 import { CubeRow, CubeTurn } from './cube.jsx';
 import Portrait from './portrait.jsx';
+import Pointer from './pointer.jsx';
 
 // set when a case page is reached by the cube turn: the page is already on
 // screen (it was the cube's top face), so it skips its intro animations
@@ -27,16 +27,17 @@ gsap.registerPlugin(ScrollTrigger);
 const asset = (p) => /^https?:/.test(p) ? p : import.meta.env.BASE_URL + p.replace(/^\//, '');
 
 const nav = [
-  ['photography', 'Photography', 'Fotografie'],
-  ['illustration', 'Illustration', 'Illustration'],
+  // Photography and Illustration are hidden for now; their pages still
+  // answer at #photography and #illustration
+  ['blog', 'Blog', 'Blog'],
   ['about', 'About', 'Über mich']
 ];
 
 function Header({ page, navigate, setLang }) {
   const tr = useT(), lang = useContext(LangContext);
   return <header className="topbar grid">
-    <button className="topbar-name" onClick={() => navigate('work')} aria-label="Go home">Eva Przybyla</button>
-    <div className="topbar-nav" role="navigation" aria-label="Pages">
+    <button className="topbar-name" onClick={() => navigate('work')} aria-label={tr('Go home', 'Zur Startseite')}>Eva Przybyla</button>
+    <div className="topbar-nav" role="navigation" aria-label={tr('Pages', 'Seiten')}>
       {nav.map(([key, en, de]) => <button key={key} className={page === key ? 'active' : ''} onClick={() => navigate(key)}>{tr(en, de)}</button>)}
       {/* the other language, by its short name */}
       <button className="topbar-lang" lang={lang === 'de' ? 'en' : 'de'} onClick={() => setLang?.(lang === 'de' ? 'en' : 'de')}
@@ -47,27 +48,31 @@ function Header({ page, navigate, setLang }) {
 
 // Selected work, in this order: [slug, client, project line, discipline,
 // the peek: the visual or film that shows on the row's sides, an image
-// optionally per language (srcDe)]
+// optionally per language (srcDe), then the line and discipline in German,
+// and optionally a few words under the client's name that say who they are
+// ({ note: [en, de] })]
 const selected = [
-  ['team-nl', 'TeamNL', 'Turning a nation into a team.', 'Brand strategy, integrated campaign', { film: '/media/team-nl-film-loop.mp4', poster: '/media/team-nl-film-loop.jpg' }],
-  ['schole-ai', 'Scholé AI', 'Making learning everyone’s business.', 'Brand positioning, growth marketing', { film: '/media/schole-ai-128-hands-dirty-side.mp4', poster: '/media/schole-ai-128-hands-dirty-side.jpg', depth: 2 }],
-  ['new-page', 'Dobbi by Persil', 'Life’s too short for laundry.', 'Go-to-market strategy, service launch', { film: '/media/new-page-side-loop.mp4', poster: '/media/new-page-side-loop.jpg' }],
-  ['mcwalk', 'McDonald’s', 'Taking the drive out of Drive-Thru.', 'Brand activation, experiential marketing', { src: '/media/mcwalk-side-en.webp', srcDe: '/media/mcwalk-side-de.webp' }],
-  ['adidas-ub', 'adidas', 'Running beyond the forecast.', 'Product launch, art direction', { src: '/media/adidas-ub-02-screen-shot-2018-08-05-at-22-14-22.webp', focus: '50% 70%', depth: 2.5 }],
-  ['slime', 'Wall’s', 'Making gross delicious.', 'Global campaign, product marketing', { film: '/media/slime-side-loop.mp4', poster: '/media/slime-side-loop.jpg', depth: 2 }],
-  ['adidas-email', 'adidas', 'From inbox to obsession.', 'CRM, digital marketing', { src: '/media/adidas-email-07-hand-red-shoe.webp' }],
-  ['reebok', 'Reebok', 'Go Elemental.', 'Digital campaign, creative concept', { src: '/media/reebok-02-header-rbk.webp', depth: 1785 / 1004 }],
-  ['royal-canin-social-campaign-2', 'Royal Canin', 'Better habits. Healthier pets.', 'Consumer insights, brand strategy', { src: '/media/royal-canin-side.webp', depth: 0.713 }],
+  ['team-nl', 'TeamNL', 'Turning a nation into a team.', 'Brand strategy, integrated campaign', { film: '/media/team-nl-film-loop.mp4', poster: '/media/team-nl-film-loop.jpg' }, 'Aus einer Nation ein Team machen.', 'Markenstrategie, integrierte Kampagne', { note: ['Dutch National Team', 'Niederländisches Nationalteam'] }],
+  ['schole-ai', 'Scholé AI', 'Making learning everyone’s business.', 'Brand positioning, growth marketing', { film: '/media/schole-ai-128-hands-dirty-side.mp4', poster: '/media/schole-ai-128-hands-dirty-side.jpg', depth: 2 }, 'Lernen zur Sache aller machen.', 'Markenpositionierung, Growth-Marketing', { note: ['SF / EPFL tech startup', 'Tech-Startup aus SF / EPFL'] }],
+  ['new-page', 'Dobbi by Persil', 'Life’s too short for laundry.', 'Go-to-market strategy, service launch', { film: '/media/new-page-side-loop.mp4', poster: '/media/new-page-side-loop.jpg' }, 'Das Leben ist zu kurz für Wäsche.', 'Go-to-Market-Strategie, Service-Launch'],
+  ['mcwalk', 'McDonald’s', 'Taking the drive out of Drive-Thru.', 'Brand activation, experiential marketing', { src: '/media/mcwalk-side-en.webp', srcDe: '/media/mcwalk-side-de.webp' }, 'Drive-Thru, ganz ohne Drive.', 'Markenaktivierung, Erlebnismarketing'],
+  ['adidas-ub', 'adidas', 'Running beyond the forecast.', 'Product launch, art direction', { src: '/media/adidas-ub-02-screen-shot-2018-08-05-at-22-14-22.webp', focus: '50% 70%', depth: 2.5 }, 'Laufen, was auch immer der Wetterbericht sagt.', 'Produkt-Launch, Art Direction'],
+  ['slime', 'Wall’s', 'Making gross delicious.', 'Global campaign, product marketing', { film: '/media/slime-side-loop.mp4', poster: '/media/slime-side-loop.jpg', depth: 2 }, 'Aus eklig wird lecker.', 'Globale Kampagne, Produktmarketing'],
+  ['adidas-email', 'adidas', 'From inbox to obsession.', 'CRM, digital marketing', { src: '/media/adidas-email-07-hand-red-shoe.webp' }, 'Vom Posteingang zur Obsession.', 'CRM, Digitalmarketing'],
+  ['reebok', 'Reebok', 'Go Elemental.', 'Digital campaign, creative concept', { src: '/media/reebok-02-header-rbk.webp', depth: 1785 / 1004 }, 'Go Elemental.', 'Digitale Kampagne, Kreativkonzept'],
+  ['royal-canin-social-campaign-2', 'Royal Canin', 'Better habits. Healthier pets.', 'Consumer insights, brand strategy', { src: '/media/royal-canin-side.webp', depth: 0.713 }, 'Bessere Gewohnheiten. Gesündere Haustiere.', 'Consumer Insights, Markenstrategie'],
 ];
 
 // four equal fields on the grid, one item each: the line, the client, and
 // the two halves of the discipline ("Brand strategy, integrated campaign")
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-const rowText = (line, client, discipline) => {
+const rowText = (line, client, discipline, under) => {
   const [first, second = ''] = discipline.split(/,\s*/);
   return <>
     <span className="row-line">{line}</span>
-    <span className="row-client">{client}</span>
+    <span className="row-client">{client}
+      {under?.note && <span className="row-client-note">{under.note}</span>}
+    </span>
     <span className="row-discipline">{cap(first)}</span>
     <span className="row-discipline">{cap(second)}</span>
   </>;
@@ -75,6 +80,9 @@ const rowText = (line, client, discipline) => {
 
 function Work({ openProject }) {
   const tr = useT();
+  // a row's words in the reading language: [line, client, discipline, under]
+  const words = ([, client, line, discipline, , lineDe, disciplineDe, under]) =>
+    [tr(line, lineDe), client, tr(discipline, disciplineDe), under && { ...under, note: under.note && tr(...under.note) }];
   const [turn, setTurn] = useState(null);
   const open = (slug, i, from) => {
     if (turn) return;
@@ -86,25 +94,25 @@ function Work({ openProject }) {
     <Goosebumps>
       <div className="skin-grid grid">
         <div className="skin-copy" data-keep-clear>
-          <h1 className="skin-line">Goosebumps for commercial purposes.</h1>
-          <p className="skin-intro">I bring together consumer psychology, brand strategy and creativity to make brands people feel something about — and businesses grow. Global agencies, international brands and technology startups.</p>
+          <h1 className="skin-line">{tr(<>I make people get<br />what you do.<br />And care.</>, <>Ich sorge dafür, dass Menschen verstehen,<br />was du tust.<br />Und es ihnen wichtig ist.</>)}</h1>
         </div>
       </div>
       <div className="skin-portrait grid"><Portrait /></div>
     </Goosebumps>
-    <section className="work-list" aria-label="Selected work">
+    <section className="work-list" aria-label={tr('Selected work', 'Ausgewählte Arbeiten')}>
       <ol>
-        {selected.map(([slug, client, line, discipline, peek], i) => {
+        {selected.map((row, i) => {
+          const [slug, , , , peek] = row, [line, client, discipline, under] = words(row);
           const media = { ...peek, src: peek.src && asset(tr(peek.src, peek.srcDe)), film: peek.film && asset(peek.film), poster: peek.poster && asset(peek.poster) };
-          return <CubeRow key={slug} media={media} label={`${line} Client: ${client}`} onOpen={(from) => open(slug, i, from)}>
-            {rowText(line, client, discipline)}
+          return <CubeRow key={slug} media={media} label={`${line} ${tr('Client', 'Kunde')}: ${client}${under?.note ? `, ${under.note}` : ''}`} onOpen={(from) => open(slug, i, from)}>
+            {rowText(line, client, discipline, under)}
           </CubeRow>;
         })}
       </ol>
     </section>
     {turn && <CubeTurn
       from={turn.from}
-      front={<div className="face-front">{rowText(turning[2], turning[1], turning[3])}</div>}
+      front={<div className="face-front">{rowText(...words(turning))}</div>}
       page={<div className="cube-page"><Header page="work" navigate={() => {}} /><Project project={data.projects.find((p) => p.slug === turn.slug)} close={() => {}} preview /></div>}
       onDone={() => { cubeArrival = true; openProject(turn.slug); }}
     />}
@@ -145,11 +153,12 @@ function layoutGallery(images) {
 // a self-hosted film behind the same poster-and-play facade as the YouTube embeds:
 // nothing loads until the click, and the native controls only appear once it plays
 function FilmPlayer({ film, poster, title }) {
+  const tr = useT();
   const [playing, setPlaying] = useState(false);
   return <figure className="case-video">
     {playing
       ? <video src={asset(film)} poster={poster ? asset(poster) : undefined} controls autoPlay playsInline preload="auto" />
-      : <button className="video-facade" onClick={() => { track('video_played', { video_id: film, title }); setPlaying(true); }} aria-label={`Play video: ${title || film}`}>
+      : <button className="video-facade" onClick={() => { track('video_played', { video_id: film, title }); setPlaying(true); }} aria-label={`${tr('Play video', 'Video abspielen')}: ${title || film}`}>
           <img src={asset(poster)} alt="" loading="lazy" />
           <span className="video-play"><Play /></span>
         </button>}
@@ -157,6 +166,7 @@ function FilmPlayer({ film, poster, title }) {
 }
 
 function VideoEmbed({ video, eager }) {
+  const tr = useT();
   const [playing, setPlaying] = useState(false);
   return <figure className="case-video">
     {playing
@@ -164,7 +174,7 @@ function VideoEmbed({ video, eager }) {
           src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`}
           title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen loading="lazy" />
-      : <button className="video-facade" onClick={() => { track('video_played', { video_id: video.id, title: video.title }); setPlaying(true); }} aria-label={`Play video: ${video.title}`}>
+      : <button className="video-facade" onClick={() => { track('video_played', { video_id: video.id, title: video.title }); setPlaying(true); }} aria-label={`${tr('Play video', 'Video abspielen')}: ${video.title}`}>
           <img src={asset(video.poster)} alt="" loading={eager ? 'eager' : 'lazy'} />
           <span className="video-play"><Play /></span>
         </button>}
@@ -294,7 +304,7 @@ function MailStars() {
 function LinkedInPost({ post, tr }) {
   const [slide, setSlide] = useState(0);
   const onScroll = (e) => { const el = e.currentTarget; setSlide(Math.round(el.scrollLeft / (el.firstChild.offsetWidth + 6))); };
-  const fmt = (n) => n.toLocaleString('en-US');
+  const fmt = (n) => n.toLocaleString(tr('en-US', 'de-CH'));
   return <figure className="li-post">
     <div className="li-card">
       <div className="li-head">
@@ -306,7 +316,7 @@ function LinkedInPost({ post, tr }) {
         <div><strong>{post.author}</strong><span>{post.date} · <Earth /></span></div>
       </div>
       <div className="li-text">
-        {post.text.map((para, i) => <p key={i}>{para.split(/(\[[^\]]+\])/).map((bit, j) => bit.startsWith('[') ? <b key={j}>{bit.slice(1, -1)}</b> : bit)}{post.more && i === post.text.length - 1 && <span className="li-more"> …more</span>}</p>)}
+        {post.text.map((para, i) => <p key={i}>{para.split(/(\[[^\]]+\])/).map((bit, j) => bit.startsWith('[') ? <b key={j}>{bit.slice(1, -1)}</b> : bit)}{post.more && i === post.text.length - 1 && <span className="li-more"> {tr('…more', '…mehr')}</span>}</p>)}
       </div>
       <div className="li-slides-wrap">
         <div className="li-slides" onScroll={onScroll}>
@@ -316,10 +326,10 @@ function LinkedInPost({ post, tr }) {
       </div>
       <div className="li-stats">
         <span className="li-reacts"><i className="li-r li-r-like"><ThumbsUp /></i><i className="li-r li-r-cele"><PartyPopper /></i><i className="li-r li-r-love"><Heart /></i>{fmt(post.reactions)}</span>
-        <span>{fmt(post.comments)} comments · {fmt(post.reposts)} reposts</span>
+        <span>{fmt(post.comments)} {tr('comments', 'Kommentare')} · {fmt(post.reposts)} {tr('reposts', 'Reposts')}</span>
       </div>
       <div className="li-actions" aria-hidden="true">
-        <span><ThumbsUp />Like</span><span><MessageSquareText />Comment</span><span><Repeat2 />Repost</span><span><Send />Send</span>
+        <span><ThumbsUp />{tr('Like', 'Gefällt mir')}</span><span><MessageSquareText />{tr('Comment', 'Kommentieren')}</span><span><Repeat2 />{tr('Repost', 'Reposten')}</span><span><Send />{tr('Send', 'Senden')}</span>
       </div>
     </div>
     {post.caption && <figcaption className="case-caption">{tr(post.caption, post.captionDe)}</figcaption>}
@@ -361,7 +371,7 @@ function EmailPreview({ mail }) {
         <div className="mail-body">
           <h3>{mail.title}</h3>
           {mail.body.map((para, i) => <p key={i}>{para}</p>)}
-          {mail.qr && <div className="mail-qr"><img src={asset(mail.qr)} alt="QR code" /><span>{mail.qrLabel}</span></div>}
+          {mail.qr && <div className="mail-qr"><img src={asset(mail.qr)} alt={tr('QR code', 'QR-Code')} /><span>{mail.qrLabel}</span></div>}
           <span className="mail-button">{mail.button}</span>
           {mail.closing && <p className="mail-closing">{mail.closing}</p>}
         </div>
@@ -375,6 +385,11 @@ function EmailPreview({ mail }) {
   </figure>;
 }
 
+// an arrow typed into the copy (ORDER → PICK-UP) is drawn as the site's triangle
+const withPointers = (text) => typeof text === 'string' && text.includes('→')
+  ? text.split('→').map((bit, k) => <React.Fragment key={k}>{k > 0 && <Pointer className="pointer-inline" />}{bit}</React.Fragment>)
+  : text;
+
 function renderStory(story, title, tr) {
   const out = [];
   let run = [];
@@ -386,15 +401,15 @@ function renderStory(story, title, tr) {
       counter += 1;
       if (block.row) return <div className="case-row" key={`row-${b}-${block.row[0]}`} style={{ gridTemplateColumns: `repeat(${Math.min(block.row.length, 3)},1fr)` }}>
         {block.row.map((image) => <figure className="case-image case-image-small" key={image}>
-          <img src={asset(image)} alt={`${title}, project image`} loading={counter < 3 ? 'eager' : 'lazy'} />
+          <img src={asset(image)} alt={`${title}, ${tr('project image', 'Projektbild')}`} loading={counter < 3 ? 'eager' : 'lazy'} />
         </figure>)}
       </div>;
       if (block.solo) return <figure className="case-image case-image-solo" key={block.solo}>
-        <img src={asset(block.solo)} alt={`${title}, project image`} loading={counter < 3 ? 'eager' : 'lazy'}
+        <img src={asset(block.solo)} alt={`${title}, ${tr('project image', 'Projektbild')}`} loading={counter < 3 ? 'eager' : 'lazy'}
           style={{ maxWidth: `${data.meta[block.solo]?.w ?? 900}px` }} />
       </figure>;
       return <figure className="case-image" key={block.full}>
-        <img src={asset(block.full)} alt={`${title}, project image`} loading={counter < 3 ? 'eager' : 'lazy'} />
+        <img src={asset(block.full)} alt={`${title}, ${tr('project image', 'Projektbild')}`} loading={counter < 3 ? 'eager' : 'lazy'} />
       </figure>;
     })}</div>);
   };
@@ -408,19 +423,19 @@ function renderStory(story, title, tr) {
       <div className={`case-row ${item.natural ? 'case-row-natural' : 'case-row-fixed'}${item.rounded ? ' case-row-rounded' : ''}`}
         style={{ gridTemplateColumns: `repeat(${item.row.length},1fr)` }}>
         {item.row.map((image) => <span className="case-image case-image-small" key={image}>
-          <img src={asset(image)} alt={`${title}, project image`} loading="lazy" width={data.meta?.[image]?.w} height={data.meta?.[image]?.h} />
+          <img src={asset(image)} alt={`${title}, ${tr('project image', 'Projektbild')}`} loading="lazy" width={data.meta?.[image]?.w} height={data.meta?.[image]?.h} />
         </span>)}
       </div>
       {item.caption && <figcaption className="case-caption">{tr(item.caption, item.captionDe)}</figcaption>}
     </figure>);
     // a single image held to a given width (e.g. the text column), outside the gallery flow
     else if (item.img) out.push(<figure className={item.rounded ? 'case-image case-image-solo case-image-rounded' : 'case-image case-image-solo'} key={i}>
-      <img src={asset(item.img)} alt={`${title}, project image`} loading="lazy" style={{ maxWidth: `${item.width}px` }} width={data.meta?.[item.img]?.w} height={data.meta?.[item.img]?.h} />
+      <img src={asset(item.img)} alt={`${title}, ${tr('project image', 'Projektbild')}`} loading="lazy" style={{ maxWidth: `${item.width}px` }} width={data.meta?.[item.img]?.w} height={data.meta?.[item.img]?.h} />
       {item.caption && <figcaption className="case-caption">{tr(item.caption, item.captionDe)}</figcaption>}
     </figure>);
     // the mark goes before text: a closing { mark, text } block is a divider, not a paragraph
     else if (item.mark) out.push(<div className={item.text ? 'case-divider case-divider-close' : 'case-divider'} key={i}><Constellation />{item.text && <p className="case-mark-text">{tr(item.text, item.textDe)}</p>}</div>);
-    else if (item.text) out.push(<p className={item.style === 'italic' ? 'case-text case-text-italic' : 'case-text'} key={i}>{item.lead && <strong className={item.leadCenter ? 'case-lead case-lead-center' : 'case-lead'}>{tr(item.lead, item.leadDe)}</strong>}{tr(item.text, item.textDe)}{item.link && <> <a className="case-text-link" href={item.link.href} target="_blank" rel="noreferrer" onClick={() => track('case_link_clicked', { url: item.link.href })}>{tr(item.link.label, item.link.labelDe)} <ArrowUpRight /></a></>}</p>);
+    else if (item.text) out.push(<p className={item.style === 'italic' ? 'case-text case-text-italic' : 'case-text'} key={i}>{item.lead && <strong className={item.leadCenter ? 'case-lead case-lead-center' : 'case-lead'}>{tr(item.lead, item.leadDe)}</strong>}{withPointers(tr(item.text, item.textDe))}{item.link && <> <a className="case-text-link" href={item.link.href} target="_blank" rel="noreferrer" onClick={() => track('case_link_clicked', { url: item.link.href })}>{tr(item.link.label, item.link.labelDe)} <Pointer /></a></>}</p>);
     else if (item.quote) out.push(<blockquote className={`case-quote${item.tone === 'brand' ? ' case-quote-brand' : ''}${item.align === 'center' ? ' case-quote-center' : ''}`} key={i}>{tr(item.quote, item.quoteDe)}</blockquote>);
     // the Product Hunt badge, placed inside the story (next to the launch it belongs to)
     else if (item.award) out.push(<div className="case-award case-award-inline" key={i}>
@@ -543,7 +558,7 @@ function renderStory(story, title, tr) {
               : <img src={asset(item.img)} alt={tr(item.alt, item.altDe)} loading="lazy" />}
         </div>
       </div>
-      {(item.caption || item.href) && <figcaption>{item.caption && tr(item.caption, item.captionDe)}{item.caption && item.href && ' · '}{item.href && <a href={item.href} target="_blank" rel="noreferrer" onClick={() => track('case_link_clicked', { url: item.href })}>{tr('Open the page', 'Seite öffnen')} <ArrowUpRight /></a>}</figcaption>}
+      {(item.caption || item.href) && <figcaption>{item.caption && tr(item.caption, item.captionDe)}{item.caption && item.href && ' · '}{item.href && <a href={item.href} target="_blank" rel="noreferrer" onClick={() => track('case_link_clicked', { url: item.href })}>{tr('Open the page', 'Seite öffnen')} <Pointer /></a>}</figcaption>}
     </figure>);
     else if (item.film) out.push(<figure className={`case-film${item.rounded ? ' case-film-rounded' : ''}${item.serifCaption ? ' case-film-serif' : ''}`} key={i} style={item.width ? { maxWidth: `${item.width}px` } : undefined}>
       {item.loop
@@ -598,7 +613,7 @@ function Project({ project, close, preview = false }) {
         'Stand & Shirt — mein Konzept und Design, gedruckt und produziert mit einer Londoner Agentur.')}</p>
     </section>;
   return <main className={`case case-${project.slug}`} ref={root}>
-    <button className="case-back" onClick={close}><ArrowLeft /> {tr('All work', 'Alle Projekte')}</button>
+    <button className="case-back" onClick={close}><Pointer dir="left" /> {tr('All work', 'Alle Projekte')}</button>
     <section className="case-title">
       {project.titleImage
         ? <h1 className="case-logo"><img src={asset(project.titleImage)} alt={project.title} /></h1>
@@ -627,20 +642,20 @@ function Project({ project, close, preview = false }) {
       const lazy = b < 2 ? 'eager' : 'lazy';
       if (block.row) return <div className="case-row" key={`row-${b}`} style={{ gridTemplateColumns: `repeat(${Math.min(block.row.length, 3)},1fr)` }}>
         {block.row.map((image, i) => <figure className="case-image case-image-small" key={image}>
-          <img src={asset(image)} alt={`${project.title}, project image ${b + i + 1}`} loading={lazy} />
+          <img src={asset(image)} alt={`${project.title}, ${tr('project image', 'Projektbild')} ${b + i + 1}`} loading={lazy} />
         </figure>)}
       </div>;
       if (block.solo) return <figure className="case-image case-image-solo" key={block.solo}>
-        <img src={asset(block.solo)} alt={`${project.title}, project image ${b + 1}`} loading={lazy}
+        <img src={asset(block.solo)} alt={`${project.title}, ${tr('project image', 'Projektbild')} ${b + 1}`} loading={lazy}
           style={{ maxWidth: `${data.meta[block.solo]?.w ?? 900}px` }} />
       </figure>;
       return <figure className="case-image" key={block.full}>
-        <img src={asset(block.full)} alt={`${project.title}, project image ${b + 1}`} loading={lazy} />
+        <img src={asset(block.full)} alt={`${project.title}, ${tr('project image', 'Projektbild')} ${b + 1}`} loading={lazy} />
       </figure>;
     })}</div>
     </>}
     {project.polaroids && project.polaroidsAfter && polaroids}
-    <button className="next-button" onClick={close}>{tr('All work', 'Alle Projekte')}<ArrowDown /></button>
+    <button className="next-button" onClick={close}>{tr('All work', 'Alle Projekte')}<Pointer dir="down" /></button>
   </main>;
 }
 
@@ -654,7 +669,7 @@ function Photography() {
   const tr = useT();
   return <main className="editorial-page" ref={root}>
     <section className="page-title"><h1>{tr('Photography', 'Fotografie')}</h1></section>
-    <div className="photo-grid">{data.photography.map((photo, i) => <figure key={photo} className={i % 5 === 0 ? 'photo photo-wide' : 'photo'}><img src={asset(photo)} alt={`Eva Przybyla photography ${i + 1}`} loading={i < 6 ? 'eager' : 'lazy'} onLoad={(e) => { const im = e.currentTarget; if (im.naturalWidth / im.naturalHeight < 1.2) im.parentElement.classList.add('photo-square'); }} /></figure>)}</div>
+    <div className="photo-grid">{data.photography.map((photo, i) => <figure key={photo} className={i % 5 === 0 ? 'photo photo-wide' : 'photo'}><img src={asset(photo)} alt={`${tr('Eva Przybyla photography', 'Eva Przybyla, Fotografie')} ${i + 1}`} loading={i < 6 ? 'eager' : 'lazy'} onLoad={(e) => { const im = e.currentTarget; if (im.naturalWidth / im.naturalHeight < 1.2) im.parentElement.classList.add('photo-square'); }} /></figure>)}</div>
   </main>;
 }
 
@@ -663,95 +678,112 @@ function Illustration() {
   const images = [...new Set(data.projects.find((p) => p.slug === 'drawings-illustrations').images)];
   return <main className="editorial-page">
     <section className="page-title"><h1>{tr('Illustration', 'Illustration')}</h1></section>
-    <div className="photo-grid">{images.map((src, i) => <figure key={src} className="photo"><img src={asset(src)} alt={`Eva Przybyla illustration ${i + 1}`} loading={i < 6 ? 'eager' : 'lazy'} /></figure>)}</div>
+    <div className="photo-grid">{images.map((src, i) => <figure key={src} className="photo"><img src={asset(src)} alt={`${tr('Eva Przybyla illustration', 'Eva Przybyla, Illustration')} ${i + 1}`} loading={i < 6 ? 'eager' : 'lazy'} /></figure>)}</div>
   </main>;
 }
 
+// About, built like the home page: the skin with who I am, then rows like the
+// work list's (about, the photos, services, process, clients, recognition,
+// contact). Each row is one module high with a rule under it, one item per
+// field: its name in field 1, the content in fields 2 to 4, in the one text size
+
+// what I do, in the words Swiss briefs for strategy, creative, design, art
+// direction and marketing roles use: [name, the specifics, then in German]
+const services = [
+  ['Brand strategy', 'Audience insight, positioning, brand platforms and messaging.', 'Markenstrategie', 'Audience-Insights, Positionierung, Markenplattformen und Messaging.'],
+  ['Brand identity and design', 'Visual identities, design systems, guidelines, packaging and print.', 'Markenidentität und Design', 'Visuelle Identitäten, Designsysteme, Guidelines, Packaging und Print.'],
+  ['Art direction', 'Key visuals, photo and film shoots, motion, talent and locations.', 'Art Direction', 'Key Visuals, Foto- und Filmshootings, Motion, Talente und Locations.'],
+  ['Integrated campaigns', 'One idea across film, social, OOH, CRM and retail, in every market.', 'Integrierte Kampagnen', 'Eine Idee über Film, Social, OOH, CRM und Retail, in jedem Markt.'],
+  ['Go-to-market and growth', 'Product launches, landing pages, paid social, email and A/B tests.', 'Go-to-Market und Wachstum', 'Produkt-Launches, Landingpages, Paid Social, E-Mail und A/B-Tests.'],
+  ['Creative leadership', 'Leading teams across countries, pitching ideas, building AI tools.', 'Kreative Führung', 'Teams über Länder hinweg führen, Ideen pitchen, KI-Tools bauen.'],
+];
+// how a project runs, start to finish: [step, what happens, then in German]
+const steps = [
+  ['Discover', 'Goals, audience, market and data. Find the insight that matters.', 'Entdecken', 'Ziele, Zielgruppe, Markt und Daten. Den Insight finden, der zählt.'],
+  ['Define', 'One clear position and a sharp brief. Everyone aligned first.', 'Definieren', 'Eine klare Position und ein scharfes Briefing. Zuerst sind sich alle einig.'],
+  ['Create', 'Concepts, identity and art direction, tested and refined with the team.', 'Gestalten', 'Konzepte, Identität und Art Direction, getestet und mit dem Team geschärft.'],
+  ['Launch', 'Produced and rolled out across channels and markets, on brand.', 'Launchen', 'Produziert und ausgerollt über Kanäle und Märkte, markentreu.'],
+  ['Measure', 'Read the results, keep what works, make the next round better.', 'Messen', 'Ergebnisse lesen, behalten, was wirkt, die nächste Runde besser machen.'],
+];
+// three columns: global brands, Unilever and food, then the Netherlands and Poland.
+// A name that changes in German is [en, de]
+const clients = [
+  ['adidas', 'Reebok', 'McDonald’s', 'KLM', 'Volvo', 'Mercedes-Benz', '3M', 'Unilever'],
+  ['Wall’s', 'Magnum', 'Cornetto', 'KitKat', 'Knorr', 'Lipton', 'Tazo', 'The Vegetarian Butcher'],
+  ['TeamNL', 'Flower Council of Holland', 'TNW', 'Dobbi by Persil', 'Scholé AI', 'Dr Irena Eris', 'Bakoma', 'Ibuprom', ['Ministry of Environment, Poland', 'Umweltministerium, Polen']],
+];
+// awards and recognition, most recent first: [title, title in German, who gave it]
+const awards = [
+  ['2× #1 Product of the Day', '2× #1 Product of the Day', 'Product Hunt', 'Product Hunt'],
+  ['Global Silver Award', 'Global Silver Award', 'Unilever', 'Unilever'],
+  ['Praised for strong art direction', 'Gelobt für starke Art Direction', 'Effie Netherlands and Adformatie', 'Effie Netherlands und Adformatie'],
+  ['Shortlist, Young Creatives Print', 'Shortlist, Young Creatives Print', 'Cannes Lions Poland', 'Cannes Lions Polen'],
+  ['Winner, Creative Talent Pitch', 'Gewinnerin, Creative Talent Pitch', 'TBWA Amsterdam', 'TBWA Amsterdam'],
+  ['Winner, Future Living', 'Gewinnerin, Future Living', 'Siemens', 'Siemens'],
+  ['Winner, design competition', 'Gewinnerin, Designwettbewerb', 'Burn and Heyah', 'Burn und Heyah'],
+  ['1st place, 24 Hours Movie Competition', '1. Platz, 24 Hours Movie Competition', 'London, with my team', 'London, mit meinem Team'],
+  ['Shortlist', 'Shortlist', 'Futuwawa Creative', 'Futuwawa Creative'],
+  ['2nd place, advertising competition', '2. Platz, Werbewettbewerb', 'Focus magazine', 'Magazin Focus'],
+];
+// four photos, one per field across the page: [file number, alt, alt in German]
+const photos = [
+  ['14', 'Eva on a morning in Chamonix', 'Eva an einem Morgen in Chamonix'],
+  ['15', 'Eva snowboarding off a box and falling into the snow', 'Eva fällt beim Snowboarden von der Box in den Schnee'],
+  ['17', 'Eva with her surfboard', 'Eva mit ihrem Surfbrett'],
+  ['16', 'Eva with one of her paintings', 'Eva mit einem ihrer Bilder'],
+];
+
 function About() {
   const tr = useT();
-  return <main className="about-page">
-    <section className="about-hero"><div><p className="lead">{tr(
-      'I combine brand strategy, creative leadership and technical understanding to turn audience insight into distinctive brands, campaigns and product launches.',
-      'Ich verbinde Markenstrategie, kreative Führung und technisches Verständnis, um aus Audience-Insights unverwechselbare Marken, Kampagnen und Produkt-Launches zu machen.')}</p></div><img src={asset(data.aboutImage)} alt="Eva Przybyla" /></section>
-    <section className="about-copy">
-      <p className="lead">{tr(
-        'I always thought my calling was to be a writer. But I couldn’t let go of images. So I learned to combine the two, telling stories through words, visuals and the relationship between them.',
-        'Ich dachte immer, meine Berufung sei das Schreiben. Aber ich konnte die Bilder nicht loslassen. Also habe ich gelernt, beides zu verbinden — Geschichten zu erzählen durch Worte, Bilder und die Beziehung zwischen ihnen.')}</p>
-      <div>
-        <p>{tr(
-          'That took me to leading international advertising agencies — the door opened when I won a one-day creative competition, coming up with a concept for Heineken in a single day and beating 400 Dutch creatives. At TBWA, DDB and OLIVER (Unilever’s in-house marketing agency), I developed campaign concepts, helped win accounts and directed multidisciplinary teams across markets. I worked with brands including adidas, McDonald’s, KitKat, Mercedes-Benz, TeamNL, Lipton, Magnum, Cornetto, Reebok and Wall’s.',
-          'Das führte mich zu führenden internationalen Werbeagenturen — die Tür öffnete sich, als ich einen eintägigen Kreativwettbewerb gewann: ein Konzept für Heineken an einem einzigen Tag, gegen 400 niederländische Kreative. Bei TBWA, DDB und OLIVER (Unilevers Inhouse-Marketingagentur) entwickelte ich Kampagnenkonzepte, half, Etats zu gewinnen, und leitete multidisziplinäre Teams über Märkte hinweg. Ich arbeitete mit Marken wie adidas, McDonald’s, KitKat, Mercedes-Benz, TeamNL, Lipton, Magnum, Cornetto, Reebok und Wall’s.')}</p>
-        <p>{tr(
-          'Over a decade, I learned how to turn audience insight into a clear strategic direction, bring people behind an idea and carry it through production. My work involved aligning clients, strategists, designers, writers, filmmakers and developers, including directing teams across India, Kuala Lumpur and South Africa.',
-          'In über einem Jahrzehnt habe ich gelernt, Audience-Insights in eine klare strategische Richtung zu übersetzen, Menschen hinter einer Idee zu versammeln und sie durch die Produktion zu tragen. Dazu gehörte, Kunden, Strategen, Designer, Texter, Filmemacher und Entwickler aufeinander abzustimmen — einschließlich der Leitung von Teams in Indien, Kuala Lumpur und Südafrika.')}</p>
-        <p>{tr(
-          'Along the way, the work earned recognition. TeamNL’s “Zo Doen We Dat!” campaign received praise from Effie Netherlands for its art direction and strong visual brand expression. My campaign for Wall’s “Ice Cream Slime” earned a Unilever Global Silver award. For Dobbi I worked on both the app and the launch campaign; the service went on to be named a top-5 Disrupter in the Netherlands at the 2019 Dutch Interactive Awards.',
-          'Unterwegs wurde die Arbeit ausgezeichnet. TeamNLs Kampagne „Zo Doen We Dat!“ erhielt Lob von Effie Netherlands für ihre Art Direction und starke visuelle Markensprache. Meine Kampagne für Wall’s „Ice Cream Slime“ gewann einen Unilever Global Silver Award. Für Dobbi arbeitete ich an der App und an der Launch-Kampagne; der Service wurde bei den Dutch Interactive Awards 2019 als Top-5-Disrupter der Niederlande ausgezeichnet.')}</p>
-        <p>{tr(
-          'My creative background also includes a Print shortlist in Poland’s Young Creatives competition for Cannes Young Lions, a shared Siemens Future Living distinction for an architectural design concept, first place with my team in a short-film competition in London, and second place in a Focus magazine advertising competition.',
-          'Zu meinem kreativen Hintergrund gehören außerdem eine Print-Shortlist bei Polens Young-Creatives-Wettbewerb für die Cannes Young Lions, eine geteilte Siemens-Future-Living-Auszeichnung für ein Architekturkonzept, der erste Platz mit meinem Team bei einem Kurzfilmwettbewerb in London und der zweite Platz bei einem Werbewettbewerb des Focus-Magazins.')}</p>
-        <p>{tr(
-          'I hold two master’s degrees: in Visual Communication from Poland’s prestigious Academy of Fine Arts and Design in Wrocław, and in Graphic Moving Image — focused on advertising and branding — from University of the Arts London (London College of Communication).',
-          'Ich habe zwei Masterabschlüsse: in Visueller Kommunikation von Polens renommierter Akademie der Bildenden Künste in Wrocław und in Graphic Moving Image — mit Fokus auf Werbung und Branding — von der University of the Arts London (London College of Communication).')}</p>
+  const section = (en, de, children, className = '') => <section className={`about-band grid ${className}`.trim()} aria-label={en ? undefined : tr('Photos', 'Fotos')}>
+    {en && <h2 className="about-label">{tr(en, de)}</h2>}
+    {children}
+  </section>;
+  return <main className="about">
+    <Goosebumps>
+      <div className="skin-grid grid">
+        <div className="skin-copy" data-keep-clear>
+          <h1 className="skin-line">{tr(<>Hi, I’m Eva.<br />I lead brand and marketing,<br />from strategy to launch.</>, <>Hi, ich bin Eva.<br />Ich führe Marke und Marketing,<br />von der Strategie bis zum Launch.</>)}</h1>
+        </div>
       </div>
-    </section>
-    <section className="about-copy">
-      <p className="lead">{tr(
-        'Curiosity about how products work took me to 42 Lausanne, where I completed the intensive software-engineering common core over two years. Programming sharpened my analytical thinking and gave me another way to bring ideas to life.',
-        'Die Neugier, wie Produkte funktionieren, führte mich ans 42 Lausanne, wo ich in zwei Jahren den intensiven Software-Engineering-Core abschloss. Programmieren hat mein analytisches Denken geschärft und mir einen weiteren Weg gegeben, Ideen zum Leben zu erwecken.')}</p>
-      <div>
-        <p>{tr(
-          'Today, I can question technical assumptions, work closely with engineers and build tools myself. I developed a content studio that lets anyone on my team generate branded assets and content on demand, turning brand guidelines into something people can actually use.',
-          'Heute kann ich technische Annahmen hinterfragen, eng mit Engineers zusammenarbeiten und selbst Tools bauen. Ich habe ein Content-Studio entwickelt, mit dem jede und jeder im Team markenkonforme Assets und Inhalte auf Abruf erstellen kann — Brand Guidelines werden so zu etwas, das Menschen wirklich nutzen.')}</p>
-        <p>{tr(
-          'I also built a marketing platform that connects our big ideas, goals, campaigns and ideal customer profiles with performance metrics and audience insights. It gives the team a shared view of what we’re trying to achieve, what’s working and what we’re learning, helping us make better decisions about where to focus next.',
-          'Außerdem habe ich eine Marketing-Plattform gebaut, die unsere großen Ideen, Ziele, Kampagnen und Ideal Customer Profiles mit Performance-Metriken und Audience-Insights verbindet. Sie gibt dem Team einen gemeinsamen Blick darauf, was wir erreichen wollen, was funktioniert und was wir lernen — und hilft uns, besser zu entscheiden, worauf wir uns als Nächstes konzentrieren.')}</p>
-        <p>{tr(
-          'At Scholé AI, I bring these disciplines together in a broad marketing role. I’ve led rebranding, developed positioning and integrated campaigns, and planned advertising budgets. My work connects landing pages, email automation and marketing funnels with sales decks and pitch narratives, giving each stage of the customer journey a clear purpose.',
-          'Bei Scholé AI bringe ich diese Disziplinen in einer breiten Marketingrolle zusammen. Ich habe das Rebranding geleitet, Positionierung und integrierte Kampagnen entwickelt und Werbebudgets geplant. Meine Arbeit verbindet Landingpages, E-Mail-Automatisierung und Marketing-Funnels mit Sales-Decks und Pitch-Narrativen — jede Stufe der Customer Journey bekommt einen klaren Zweck.')}</p>
-        <p>{tr(
-          <>I led three product launches in five months; two took <strong>#1 Product of the Day</strong> on Product Hunt, including Scholé’s debut on 2 May 2026, ranking ahead of Microsoft Copilot Health, YouTube TV Custom Multiview and Cloud Computer by Manus.</>,
-          <>Ich habe in fünf Monaten drei Produkt-Launches geleitet; zwei davon wurden <strong>#1 Product of the Day</strong> auf Product Hunt, darunter Scholés Debüt am 2. Mai 2026, vor Microsoft Copilot Health, YouTube TV Custom Multiview und Cloud Computer von Manus.</>)}</p>
-        <p>{tr(
-          'Working directly with founders, product and engineering, I also help improve onboarding and the platform experience, using feedback and performance data to guide decisions. I’ve directed creative execution, designed event booths and represented the company at industry events.',
-          'In direkter Zusammenarbeit mit Foundern, Produkt und Engineering helfe ich außerdem, Onboarding und Plattform-Erlebnis zu verbessern — auf Basis von Feedback und Performance-Daten. Ich habe die kreative Umsetzung geleitet, Messestände gestaltet und das Unternehmen auf Branchen-Events vertreten.')}</p>
-        <p>{tr(
-          'I bring the experience to set direction and the practical understanding to deliver it. I connect positioning, people, budgets and execution, taking responsibility for the decisions that shape the work and using results to decide what comes next.',
-          'Ich bringe die Erfahrung mit, Richtung vorzugeben, und das praktische Verständnis, sie umzusetzen. Ich verbinde Positionierung, Menschen, Budgets und Umsetzung — übernehme Verantwortung für die Entscheidungen, die die Arbeit prägen, und nutze Ergebnisse, um zu entscheiden, was als Nächstes kommt.')}</p>
-        <p><strong>{tr(
-          'Based in Switzerland.',
-          'Wohnhaft in der Schweiz.')}</strong></p>
-      </div>
-    </section>
-    <div className="case-polaroids about-polaroids">
-      {[
-        // pinned in three rows — 4 / 4 / 3
-        [
-          ['04', 'still slightly excited by mountains', 'Berge begeistern mich immer noch', 'rotate(-2.6deg) translateY(4px)'],
-          ['12', 'shot while shooting', 'fotografiert beim Fotografieren', 'rotate(-1.8deg) translateY(-3px)'],
-          ['08', 'morning meditation', 'Morgenmeditation', 'rotate(-0.9deg) translateY(12px)'],
-          ['02', 'hey, what is out there?', 'hey, was ist da draußen?', 'rotate(2.7deg) translateY(-4px)'],
-        ],
-        [
-          ['14', 'Chamonix mornings', 'Chamonix-Morgen', 'rotate(3.6deg) translateY(3px)'],
-          ['15', 'landed it this time', 'diesmal gestanden', 'rotate(-2.3deg) translateY(7px)'],
-          ['17', 'board meeting', 'Board-Meeting', 'rotate(-2.1deg) translateY(6px)'],
-          ['19', 'is it a bird', 'ist es ein Vogel', 'rotate(2.8deg) translateY(-8px)'],
-        ],
-        [
-          ['16', 'hello', 'hallo', 'rotate(-1.2deg) translateY(9px)'],
-          ['21', 'bowl for lunch', 'Bowl zum Lunch', 'rotate(3.2deg) translateY(-4px)'],
-          ['18', 'whatever it takes', 'koste es, was es wolle', 'rotate(-3deg) translateY(5px)'],
-        ],
-      ].map((row, ri) => <React.Fragment key={ri}>
-        {ri > 0 && <span className="polaroid-break" aria-hidden="true" />}
-        {row.map(([n, caption, captionDe, tilt]) => <figure className="polaroid" key={n} style={{ transform: tilt }}>
-          <img src={asset(`/media/about-life-${n}.webp`)} alt={tr(caption, captionDe)} loading="lazy" />
-          <figcaption>{tr(caption, captionDe)}</figcaption>
-        </figure>)}
-      </React.Fragment>)}
+    </Goosebumps>
+
+    <div className="about-list">
+    {section('About', 'Über mich', <p className="about-intro">{tr(
+      'Ten years at TBWA, DDB and OLIVER taught me to make ideas people remember, for adidas, McDonald’s and Unilever. Then I learned to code. Now I lead brand and marketing at Scholé AI and take ideas from the first insight to the shipped product. Off the clock, I’m in the mountains or on the water.',
+        'Zehn Jahre bei TBWA, DDB und OLIVER haben mich gelehrt, Ideen zu machen, die man nicht vergisst, für adidas, McDonald’s und Unilever. Dann habe ich programmieren gelernt. Heute leite ich Marke und Marketing bei Scholé AI und bringe Ideen vom ersten Insight bis zum fertigen Produkt. Nach Feierabend bin ich in den Bergen oder auf dem Wasser.')}</p>)}
+
+    {section(null, null, photos.map(([n, alt, altDe]) => <img key={n} className="about-photo" src={asset(`/media/about-life-${n}.webp`)} alt={tr(alt, altDe)} loading="lazy" />), 'about-photos')}
+
+    {section('Services', 'Leistungen', <ul className="about-cols">
+      {services.map(([name, line, nameDe, lineDe]) => <li key={name}>
+        <strong>{tr(name, nameDe)}</strong>
+        <span>{tr(line, lineDe)}</span>
+      </li>)}
+    </ul>)}
+
+    {section('Process', 'Prozess', <ol className="about-steps">
+      {steps.map(([name, line, nameDe, lineDe], i) => <li key={name}>
+        <strong><span className="about-num">0{i + 1}</span>{tr(name, nameDe)}</strong>
+        <span>{tr(line, lineDe)}</span>
+      </li>)}
+    </ol>)}
+
+    {section('Clients', 'Kunden', clients.map((col) => <ul key={col[0]} className="about-col">{col.map((c) => <li key={[].concat(c)[0]}>{Array.isArray(c) ? tr(...c) : c}</li>)}</ul>), 'about-clients')}
+
+    {section('Recognition', 'Auszeichnungen', <ul className="about-cols">
+      {awards.map(([title, titleDe, by, byDe]) => <li key={title}>
+        <strong>{tr(title, titleDe)}</strong>
+        <span>{tr(by, byDe)}</span>
+      </li>)}
+    </ul>)}
+
+    {section('Contact', 'Kontakt', <>
+      <a className="about-col" href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'about' })}>whatevacreates@gmail.com</a>
+      <a className="about-col" href="tel:+41782154258" onClick={() => track('contact_clicked', { method: 'phone', from: 'about' })}>+41 78 215 42 58</a>
+      <span className="about-col about-dim">{tr('Basel, Switzerland', 'Basel, Schweiz')}</span>
+    </>, 'about-contact')}
     </div>
-    <section className="contact"><a href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'about-banner' })}><HoloMesh /><span className="contact-ink">{tr('Let’s make something that works.', 'Lass uns etwas machen, das funktioniert.')} <ArrowUpRight /></span></a><div><a href="tel:+41782154258" onClick={() => track('contact_clicked', { method: 'phone', from: 'about' })}>+41 78 215 42 58</a><a href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'about' })}>whatevacreates@gmail.com</a></div></section>
   </main>;
 }
 
@@ -761,7 +793,7 @@ function Footer() {
   return <Goosebumps as="footer" className="foot">
     <div className="foot-grid grid">
       <span data-keep-clear>© {new Date().getFullYear()} Eva Przybyla</span>
-      <a data-keep-clear href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'footer' })}>{tr('Let’s talk', 'Lass uns reden')}</a>
+      <a data-keep-clear href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'footer' })}>{tr('Tell me what you do. I’ll make people care.', 'Erzähl mir, was du machst. Ich sorge dafür, dass es Menschen berührt.')}<Pointer /></a>
     </div>
   </Goosebumps>;
 }

@@ -41,10 +41,10 @@ body { background:var(--paper); color:var(--ink); font-family:var(--font); }
 /* the paper's grain: on the header and footer as their background, and laid
    over the whole home page, so the turning rows (flat faces) carry it too */
 .topbar, .foot { background:var(--paper-texture), var(--paper); }
-.home { position:relative; }
-.home::after { content:''; position:absolute; inset:0; z-index:20; pointer-events:none; background:var(--paper-texture); }
+.home, .about { position:relative; }
+.home::after, .about::after { content:''; position:absolute; inset:0; z-index:20; pointer-events:none; background:var(--paper-texture); }
 /* the pages not yet redesigned keep the old white design for now */
-.case, .editorial-page, .about-page { --ink:#000; --paper:#fff; background:#fff; color:#000; }
+.case, .editorial-page { --ink:#000; --paper:#fff; background:#fff; color:#000; }
 
 .grid { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter); padding:0 var(--pad); }
 
@@ -86,7 +86,6 @@ body { background:var(--paper); color:var(--ink); font-family:var(--font); }
    inside that width */
 .skin-copy { grid-column:1 / span 9; justify-self:start; width:min-content; max-width:100%; }
 .skin-line { margin:0; font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; white-space:nowrap; }
-.skin-intro { margin:0; font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; text-wrap:pretty; }
 
 /* the work list: full-width rules, one project per row */
 .work-list { border-top:var(--rule); }
@@ -98,6 +97,8 @@ body { background:var(--paper); color:var(--ink); font-family:var(--font); }
 .cube-row { position:relative; height:var(--row); margin-top:calc(var(--line) * -1);
   perspective:var(--persp, 2600px); perspective-origin:50% 50%; }
 .cube-row.turning { z-index:3; }
+/* a held finger turns the bar: no text selection, callout or tap flash on it */
+.cube-row { touch-action:pan-y; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
 .prism { position:absolute; inset:0; transform-style:preserve-3d; will-change:transform; }
 .face { position:absolute; top:0; height:100%; backface-visibility:hidden; background:var(--paper); }
 .cube-row .face-front { left:0; width:100%; transform:translateZ(calc(var(--d) / 2)); }
@@ -116,6 +117,8 @@ body { background:var(--paper); color:var(--ink); font-family:var(--font); }
   padding:0 var(--pad); align-content:center; align-items:baseline; text-align:left; color:var(--ink);
   font:400 var(--text)/1.25 var(--font); }
 .face-front > span { grid-column:span 3; text-wrap:pretty; }
+/* under the client's name: who they are, in the same words, dimmer */
+.row-client-note { display:block; opacity:.55; }
 button.face-front { cursor:pointer; }
 button.face-front:focus-visible { outline:var(--line) solid var(--ink); outline-offset:-8px; }
 
@@ -138,7 +141,7 @@ button.face-front:focus-visible { outline:var(--line) solid var(--ink); outline-
 .foot-grid { position:absolute; inset:0; align-content:center; align-items:baseline; pointer-events:none; }
 .foot-grid a { pointer-events:auto; }
 .foot span { grid-column:1 / span 3; }
-.foot a { grid-column:10 / -1; justify-self:end; }
+.foot a { grid-column:7 / -1; justify-self:end; white-space:nowrap; }
 .foot span, .foot a { color:var(--ink); }
 .foot a { text-decoration:none; }
 
@@ -148,7 +151,9 @@ button.face-front:focus-visible { outline:var(--line) solid var(--ink); outline-
   .grid-overlay span:nth-child(n+5) { display:none; }
   .topbar { height:auto; min-height:var(--half); align-content:center; row-gap:14px; padding-top:20px; padding-bottom:20px; }
   .topbar button, .face-front > span, .foot span, .foot a { grid-column:span 2; }
-  .foot a { grid-column:3 / -1; }
+  /* on a phone the line goes under the name, on its own row */
+  .foot-grid { row-gap:calc(var(--line) * 12); }
+  .foot span, .foot a { grid-column:1 / -1; justify-self:start; }
   .topbar-nav { grid-column:1 / -1; }
   /* too narrow for the headline on one line: everything wraps to the screen */
   .skin-copy { grid-column:1 / -1; width:auto; }
@@ -161,4 +166,102 @@ button.face-front:focus-visible { outline:var(--line) solid var(--ink); outline-
   /* the line gets a field pair of its own; client and work pair up under it */
   .face-front > .row-line { grid-column:1 / -1; }
   .face-front > .row-discipline:last-child { grid-column:3 / span 2; }
+}
+
+/* the arrow: Eva's triangle, cut out of a box (clip-path), so it fills like
+   the words around it: their colour at rest (white on the black paper, black
+   on the white pages), the hair's electric gradient while its link is
+   hovered. It never moves. Doubled class: wins over the old per-place icon
+   rules in styles.css */
+.pointer.pointer { display:inline-block; flex:none; vertical-align:baseline; height:.62em; aspect-ratio:349 / 317;
+  background:currentColor; clip-path:polygon(0 0, 100% 50%, 0 100%); transform:none; transition:none; }
+.pointer-left.pointer-left { clip-path:polygon(100% 0, 100% 100%, 0 50%); }
+.pointer-down.pointer-down { height:.68em; aspect-ratio:317 / 349; clip-path:polygon(0 0, 100% 0, 50% 100%); }
+a:hover .pointer.pointer, a:focus-visible .pointer.pointer, button:hover .pointer.pointer, button:focus-visible .pointer.pointer {
+  background:linear-gradient(90deg, #2f4bff, #8a2bff, #ff2e9a, #00e0c6, #c4f500, #2f4bff) 0 0 / 300% 100%;
+  animation:electric 3s linear infinite; }
+@media (prefers-reduced-motion: reduce) { a:hover .pointer.pointer, button:hover .pointer.pointer { animation:none; } }
+/* in a sentence it sits on the baseline, one space after the last word */
+.foot a .pointer, .case-text-link .pointer, .case-monitor figcaption a .pointer { margin-left:.3em; }
+.contact>a .pointer.pointer { height:.6em; }
+.foot a { display:inline-flex; align-items:baseline; }
+.pointer-inline.pointer-inline { height:.55em; margin:0 .15em; }
+.case-back .pointer.pointer, .next-button .pointer.pointer { height:10px; }
+
+/* German runs longer than the one-line English headline: there the words
+   take the nine columns and the headline wraps inside them */
+html[lang="de"] .skin-copy { width:auto; }
+html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
+
+/* the other language, in a square: a one-line border, nothing else */
+.topbar button.topbar-lang { border:var(--rule); padding:4px 7px; }
+
+/* the blog list: one post per row between full-width rules, like the work */
+.post-list { gap:0; }
+/* (black here: --rule is resolved on the root, in the white ink) */
+.post-card { margin:0 -3vw; padding:5vh 3vw; border-top:var(--line) solid #000; }
+.post-card:last-child { border-bottom:var(--line) solid #000; }
+@media (max-width:760px) { .post-card { margin:0 -20px; padding:5vh 20px; } }
+/* the title's last word and the arrow never part */
+.post-card-end { white-space:nowrap; }
+
+/* ---- About: built like the home page ---- */
+/* the rows: like the work list's. A rule over the list, each row one module
+   high with its rule drawn inside at the bottom, so rows stack exactly on the
+   module grid. One item per field, sharing a first baseline, the row's words
+   centred in the module, in the one text size. Dimmed: the second voice */
+.about-list { border-top:var(--rule); }
+.about-band { min-height:var(--row); border-bottom:var(--rule); align-content:center; align-items:baseline;
+  font:400 var(--text)/1.25 var(--font); }
+.about-band h2, .about-band h3, .about-band p, .about-band ul { margin:0; padding:0; font:inherit; }
+.about-band ul { list-style:none; }
+.about-label { grid-column:1 / span 3; }
+.about-col { grid-column:span 3; text-wrap:pretty; }
+.about-band > .about-label + .about-col { grid-column:4 / span 3; }
+.about-col li, .about-col p, .about-dim, .about-num { opacity:.55; }
+.about-num { margin-right:.5em; }
+.about-intro { grid-column:4 / -1; text-wrap:pretty; }
+/* the clients run to nine lines: two modules */
+.about-clients { min-height:calc(var(--row) * 2); }
+/* the awards: their own three columns over fields 2 to 4 (they land exactly
+   on the page's field lines), three to a line, most recent first */
+.about-band .about-cols { grid-column:4 / -1; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+  column-gap:var(--gutter); row-gap:calc(var(--half) / 1.5); padding:calc(var(--half) / 1.5) 0; }
+.about-cols strong { display:block; font-weight:400; }
+/* the process: one step per line over fields 2 to 4, the number and the step
+   in field 2, what happens in fields 3 and 4 */
+.about-band .about-steps { grid-column:4 / -1; display:grid; row-gap:calc(var(--half) / 2.5);
+  padding:calc(var(--half) / 1.5) 0; list-style:none; }
+.about-steps li { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:var(--gutter); align-items:baseline; }
+.about-steps strong { font-weight:400; }
+.about-steps li > span:last-child { grid-column:span 2; opacity:.55; }
+.about-cols span { display:block; opacity:.55; }
+/* the photos: a row four modules high, the pictures three modules high on
+   the middle of it, one per field in fields 2 to 4 */
+.about-photos { height:calc(var(--row) * 4); padding-top:var(--half); padding-bottom:var(--half);
+  grid-template-rows:100%; align-content:stretch; align-items:stretch; }
+.about-photo { grid-column:span 3; width:100%; height:100%; object-fit:cover; display:block; }
+.about-band a { color:var(--ink); text-decoration:none; justify-self:start; }
+.about-band a:hover, .about-band a:focus-visible {
+  color:transparent; -webkit-text-fill-color:transparent; outline:0;
+  background:linear-gradient(90deg, #2f4bff, #8a2bff, #ff2e9a, #00e0c6, #c4f500, #2f4bff) 0 0 / 300% 100%;
+  -webkit-background-clip:text; background-clip:text; animation:electric 3s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .about-band a:hover { animation:none; } }
+
+/* phones: as the work rows do there, the name gets a line of its own and
+   the content pairs up in the two fields under it */
+@media (max-width: 640px) {
+  .about-band, .about-clients { min-height:calc(var(--row) * 1.3); row-gap:6px; padding-top:20px; padding-bottom:20px; }
+  .about-label, .about-intro, .about-cols { grid-column:1 / -1; }
+  .about-band .about-cols { grid-column:1 / -1; grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .about-band .about-steps { grid-column:1 / -1; }
+  .about-steps li { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .about-steps li > span:last-child { grid-column:1 / -1; }
+  .about-col, .about-band > .about-label + .about-col { grid-column:span 2; }
+  .about-band > .about-label + .about-col { grid-column:1 / span 2; }
+  /* the address runs wider than one field */
+  .about-band.about-contact > .about-col { grid-column:1 / -1; }
+  /* two by two */
+  .about-photos { height:auto; grid-template-rows:none; row-gap:var(--gutter); padding-top:var(--half); padding-bottom:var(--half); }
+  .about-photo { grid-column:span 2; height:auto; aspect-ratio:4 / 5; }
 }

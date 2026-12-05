@@ -4,7 +4,8 @@ import { createPortal } from 'react-dom';
 // Each work row is a 3D bar (a prism). Its front face is the text; its side
 // faces carry the project's best visual, and its back repeats the front.
 // The pointer on either half turns the bar slowly toward it, a peek at the
-// image; kept there a while, the bar goes on round, slower, to the back. Clicking turns a box 90°
+// image; kept there a while, the bar goes on round, slower, to the back. On a
+// touch screen a finger pressed and held on the bar does the same. Clicking turns a box 90°
 // so the case page, on its top face, comes round to fill the window.
 //
 // The faces turn in a gentle perspective (CSS 3D). The lines do not live on
@@ -18,6 +19,7 @@ const HOLD = 1200;          // the pointer staying that long at the peek…
 const ROUND = 180;          // …turns the bar on, right round to the back
 const SPEED = 200;          // how fast it turns to the peek and back (degrees per second, constant)
 const ROUND_SPEED = 110;    // and, slower still, on round to the back
+const PRESS = 170;          // a finger held this long (ms) is a press that turns the bar, not a tap
 const CENTRE = 0.03;        // a thin still band in the middle, so the bar can't flicker
 const DEPTH = 4;            // the bar's depth, in row heights: how wide the peek is (a row's media.depth can change it)
 const PERSPECTIVE = 2600;   // the rows' perspective (px): higher = flatter, subtler
@@ -126,27 +128,53 @@ export function CubeRow({ children, media, onOpen, label }) {
       if (!raf) raf = requestAnimationFrame(loop);
     };
 
-    const move = (e) => {
+    // which half of the bar a point is on: 1 the left, -1 the right, 0 the still middle
+    const sideAt = (x) => {
       const r = li.getBoundingClientRect();
-      const t = (e.clientX - r.left) / r.width - 0.5;    // -0.5 left edge … 0.5 right edge
-      const next = Math.abs(t) < CENTRE ? 0 : t < 0 ? 1 : -1;
-      if (next === side) return;
-      side = next;
-      aim(side * PEEK);
+      const t = (x - r.left) / r.width - 0.5;            // -0.5 left edge … 0.5 right edge
+      return Math.abs(t) < CENTRE ? 0 : t < 0 ? 1 : -1;
     };
-    const leave = () => { side = 0; aim(0); };
+    const turnTo = (next) => { if (next === side) return; side = next; aim(side * PEEK); };
+
+    // a mouse: hovering either half peeks, staying goes round, leaving turns back
+    const move = (e) => { if (e.pointerType === 'mouse') turnTo(sideAt(e.clientX)); };
+    const leave = (e) => { if (e.pointerType === 'mouse') { side = 0; aim(0); } };
+
+    // a finger: a quick tap still opens the case and a swipe still scrolls; a
+    // press held a moment turns the bar toward the half it is on, held on it
+    // goes round, slid across turns the other way, and lifted turns back.
+    // A press that turned the bar does not also open the case.
+    let finger = null, press = 0, turned = false;
+    const down = (e) => {
+      if (e.pointerType === 'mouse' || still()) return;
+      finger = e.pointerId; turned = false;
+      const x = e.clientX;
+      clearTimeout(press);
+      press = setTimeout(() => { turned = true; turnTo(sideAt(x) || 1); }, PRESS);
+    };
+    const drag = (e) => { if (e.pointerId === finger && turned) turnTo(sideAt(e.clientX) || side); };
+    const lift = (e) => {
+      if (e.pointerId !== finger) return;
+      finger = null; clearTimeout(press);
+      if (turned) { side = 0; aim(0); }
+    };
+    const swallow = (e) => { if (turned) { e.preventDefault(); e.stopPropagation(); turned = false; } };
+    const noMenu = (e) => { if (finger !== null || turned) e.preventDefault(); };
 
     size();
     const ro = new ResizeObserver(size);
     ro.observe(li);
-    if (!still() && canHover()) {
-      li.addEventListener('pointermove', move);
-      li.addEventListener('pointerleave', leave);
+    const on = [];
+    const listen = (type, fn, opts) => { li.addEventListener(type, fn, opts); on.push([type, fn, opts]); };
+    if (!still()) {
+      if (canHover()) { listen('pointermove', move); listen('pointerleave', leave); }
+      listen('pointerdown', down); listen('pointermove', drag);
+      listen('pointerup', lift); listen('pointercancel', lift);
+      listen('click', swallow, true); listen('contextmenu', noMenu);
     }
     return () => {
-      cancelAnimationFrame(raf); clearTimeout(hold); ro.disconnect();
-      li.removeEventListener('pointermove', move);
-      li.removeEventListener('pointerleave', leave);
+      cancelAnimationFrame(raf); clearTimeout(hold); clearTimeout(press); ro.disconnect();
+      on.forEach(([type, fn, opts]) => li.removeEventListener(type, fn, opts));
     };
   }, []);
 
