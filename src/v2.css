@@ -43,8 +43,8 @@ body { background:var(--paper); color:var(--ink); font-family:var(--font); }
 .topbar, .foot { background:var(--paper-texture), var(--paper); }
 .home, .about { position:relative; }
 .home::after, .about::after { content:''; position:absolute; inset:0; z-index:20; pointer-events:none; background:var(--paper-texture); }
-/* the pages not yet redesigned keep the old white design for now */
-.case, .editorial-page { --ink:#000; --paper:#fff; background:#fff; color:#000; }
+/* the case, blog and post pages: the same black paper and its grain */
+.case, .editorial-page { background:var(--paper-texture), var(--paper); color:var(--ink); }
 
 .grid { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter); padding:0 var(--pad); }
 
@@ -198,15 +198,6 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 /* the other language, in a square: a one-line border, nothing else */
 .topbar button.topbar-lang { border:var(--rule); padding:4px 7px; }
 
-/* the blog list: one post per row between full-width rules, like the work */
-.post-list { gap:0; }
-/* (black here: --rule is resolved on the root, in the white ink) */
-.post-card { margin:0 -3vw; padding:5vh 3vw; border-top:var(--line) solid #000; }
-.post-card:last-child { border-bottom:var(--line) solid #000; }
-@media (max-width:760px) { .post-card { margin:0 -20px; padding:5vh 20px; } }
-/* the title's last word and the arrow never part */
-.post-card-end { white-space:nowrap; }
-
 /* ---- About: built like the home page ---- */
 /* the rows: like the work list's. A rule over the list, each row one module
    high with its rule drawn inside at the bottom, so rows stack exactly on the
@@ -238,12 +229,6 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 .about-steps strong { font-weight:400; }
 .about-steps li > span:last-child { grid-column:span 2; opacity:.55; }
 .about-cols span { display:block; opacity:.55; }
-/* the photos: a band three modules high, the pictures two modules high on
-   its middle, one per field in fields 2 to 4, under the words above them */
-.about-photos { height:calc(var(--row) * 3); padding-top:var(--half); padding-bottom:var(--half);
-  grid-template-rows:100%; align-content:stretch; align-items:stretch; }
-.about-photo { grid-column:span 3; width:100%; height:100%; object-fit:cover; display:block; }
-.about-photo:first-child { grid-column:4 / span 3; }
 .about-band a { color:var(--ink); text-decoration:none; justify-self:start; }
 .about-band a:hover, .about-band a:focus-visible {
   color:transparent; -webkit-text-fill-color:transparent; outline:0;
@@ -264,8 +249,144 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
   .about-band > .about-label + .about-col { grid-column:1 / span 2; }
   /* the address runs wider than one field */
   .about-band.about-contact > .about-col { grid-column:1 / -1; }
-  /* two by two */
-  /* three across the full width, the same height */
-  .about-photos { height:auto; grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-rows:none; padding-top:var(--half); padding-bottom:var(--half); }
-  .about-photo, .about-photo:first-child { grid-column:auto; height:auto; aspect-ratio:3 / 4; }
+}
+
+/* ---- Case pages and the blog: built like the home page ----
+   The bands (head, title, chapter, end) run edge to edge between full-width
+   rules, their words on the 12 columns. Two sizes only: --text-big for what
+   the skin says (title, tagline, chapter, quote), --text for the rest, the
+   second voice dimmed. The body copy starts on field 2 (column 4), like the
+   About intro. Media keep their own frames and sizes. */
+.case, .editorial-page { padding:0 var(--pad); }
+.case > .grid, .editorial-page > .grid { margin-left:calc(var(--pad) * -1); margin-right:calc(var(--pad) * -1); }
+.case.case, .editorial-page.editorial-page { font:400 var(--text)/1.4 var(--font); }
+
+/* the head: one module, like the case's row on the home page. The way back
+   sits where the line was, then the client and the two disciplines */
+.case-head { min-height:var(--row); border-bottom:var(--rule); align-content:center; align-items:baseline;
+  font:400 var(--text)/1.25 var(--font); }
+.case-head > * { grid-column:span 3; }
+.case .case-back { grid-column:1 / span 3; display:inline-flex; align-items:baseline; gap:.45em; justify-self:start;
+  font:inherit; text-transform:none; letter-spacing:0; color:var(--ink); padding:0; }
+.case-back .pointer.pointer, .next-button .pointer.pointer { height:.62em; }
+
+/* the title: the skin's words, at its size, from field 1 over nine columns;
+   the write-up under it from field 2 */
+.case.case .case-title { margin:0 calc(var(--pad) * -1); padding:var(--row) var(--pad) var(--row); border-bottom:var(--rule); align-items:start; }
+.case.case .case-title h1 { grid-column:1 / span 9; margin:0; max-width:none;
+  font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; text-wrap:balance; }
+.case.case .case-logo img { width:clamp(220px, 30vw, 460px); margin-bottom:.35em; }
+.case.case .case-tagline, .case.case .case-tagline--stacked { grid-column:1 / span 9; justify-self:start; text-align:left; margin:0; max-width:none;
+  font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; color:var(--ink); opacity:.55; text-wrap:balance; }
+.case.case .case-description { grid-column:4 / span 6; max-width:none; margin:var(--half) 0 0;
+  font:400 var(--text)/1.45 var(--font); color:var(--ink); text-wrap:pretty; }
+.case.case .case-description + .case-description { margin-top:1em; }
+
+/* the story: a 12-column grid inside the margins. Media run the full
+   width; words start on field 2 */
+.case-opener, .case-clip, .case-award, .case-offline { margin-top:var(--row); }
+.case.case .case-opener { margin:var(--row) 0 0; }
+.case.case .case-story, .case.case .case-gallery { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr));
+  column-gap:var(--gutter); row-gap:var(--half); margin-top:var(--row); }
+.case-story > *, .case-gallery > * { grid-column:1 / -1; min-width:0; }
+.case.case :is(.case-text, .case-quote, .case-mark-text, .case-scope, .case-stats, .case-flow) { grid-column:4 / span 6;
+  width:auto; max-width:none; margin:0; text-align:left; justify-self:stretch; }
+.case.case :is(.case-text, .case-text-italic) { font:400 var(--text)/1.45 var(--font); color:var(--ink); text-wrap:pretty; }
+.case.case .case-lead, .case.case .case-lead-center { display:block; margin:0 0 .4em; text-align:left; font:400 var(--text)/1.25 var(--font); color:var(--ink); opacity:.55; }
+/* quotes run long here: the body size, full ink, the one closing mark big */
+.case.case .case-quote { font:400 var(--text)/1.45 var(--font); color:var(--ink); text-wrap:pretty; }
+.case.case .case-mark-text { grid-column:4 / -1; font:400 var(--text-big)/1.1 var(--font); letter-spacing:-0.01em; color:var(--ink); text-wrap:pretty; }
+/* a chapter: its own band, a rule edge to edge over it, the title from field 1 */
+.case.case .case-story .case-h2, .case.case .case-story .case-h2-after-mark { grid-column:1 / -1; width:auto; max-width:none;
+  margin:var(--half) calc(var(--pad) * -1) 0; padding:var(--half) var(--pad) 0; border-top:var(--rule);
+  font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; color:var(--ink); text-align:left; }
+.case.case .case-story .case-h2:first-child { margin-top:0; }
+.case.case .case-h2-sub { display:block; margin-top:.4em; font:400 var(--text-big)/1.05 var(--font); color:var(--ink); opacity:.55; }
+.case.case .case-h2-img { text-align:left; }
+.case.case .case-h2-img img { margin:0; }
+.case.case .case-story .case-h2 + .case-h2-img { border-top:0; padding-top:0; margin-top:0; }
+.case.case .case-divider { width:auto; margin:var(--half) calc(var(--pad) * -1) 0; padding:var(--half) var(--pad) 0; border-top:var(--rule); }
+.case.case .case-divider-close { border-top:0; }
+.case.case .case-story .case-divider:first-child { margin-top:0; }
+.case.case .case-mark-text { margin-top:var(--half); text-align:left; }
+
+/* the second voice: captions, labels and notes, in the one size, dimmed */
+.case.case :is(.case-caption, .case-film figcaption, .case-video figcaption, .case-phone figcaption, .case-phone-up figcaption,
+  .case-phone-side figcaption, .case-monitor figcaption, .case-phone-p figcaption, .post-figure figcaption, .case-videos-heading,
+  .case-stats-source, .case-stat span, .clip-note, .co-caption, .case-award em, .case-chapter, .case-scope-group strong, .case-flow li span, .case-flow li::before) {
+  font:400 var(--text)/1.35 var(--font); text-transform:none; letter-spacing:0; color:var(--ink); opacity:.55; }
+.case.case :is(.case-caption, .case-film figcaption, .case-video figcaption, .case-phone figcaption, .case-phone-up figcaption,
+  .case-phone-side figcaption, .case-monitor figcaption, .post-figure figcaption) { text-align:left; max-width:none; margin:.7em 0 0; }
+.case.case .case-film.case-film-serif figcaption { opacity:1; }
+.case.case :is(.co-heading, .case-phone-p figcaption strong, .case-flow li strong, .case-scope-group li, .case-film.case-film-serif figcaption) {
+  font:400 var(--text)/1.35 var(--font); color:var(--ink); }
+.case.case .case-stat strong { font:400 var(--text-big)/1 var(--font); color:var(--ink); }
+.case.case .case-stats { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--half) var(--gutter); justify-content:stretch; }
+.case.case .case-flow li { border:var(--rule); border-radius:0; background:transparent; }
+.case.case .case-image, .case.case .case-boards .case-board { background:transparent; }
+.case.case .case-text-link { color:var(--ink); text-decoration:underline var(--line); text-underline-offset:4px; }
+.case.case .case-text-link:hover, .case.case .post-source:hover {
+  color:transparent; -webkit-text-fill-color:transparent;
+  background:linear-gradient(90deg, #2f4bff, #8a2bff, #ff2e9a, #00e0c6, #c4f500, #2f4bff) 0 0 / 300% 100%;
+  -webkit-background-clip:text; background-clip:text; animation:electric 3s linear infinite; }
+
+/* the end: one module, a rule over it edge to edge, the way back in field 1 */
+.case-end { margin-top:var(--row); min-height:var(--row); border-top:var(--rule); align-content:center; align-items:baseline; }
+.case.case .next-button, .editorial-page .next-button { grid-column:1 / span 6; justify-self:start; margin:0; padding:0;
+  display:inline-flex; flex-direction:row-reverse; gap:.45em; align-items:baseline;
+  font:400 var(--text)/1.25 var(--font); text-transform:none; letter-spacing:0; color:var(--ink); }
+.case.case .next-button:hover, .case.case .case-back:hover,
+.case.case .next-button:focus-visible, .case.case .case-back:focus-visible, .post-card:hover .post-card-read {
+  color:transparent; -webkit-text-fill-color:transparent; outline:0;
+  background:linear-gradient(90deg, #2f4bff, #8a2bff, #ff2e9a, #00e0c6, #c4f500, #2f4bff) 0 0 / 300% 100%;
+  -webkit-background-clip:text; background-clip:text; animation:electric 3s linear infinite; }
+.case.case .next-button:hover svg { transform:none; }
+@media (prefers-reduced-motion: reduce) { .case .next-button:hover, .case .case-back:hover, .post-card:hover .post-card-read { animation:none; } }
+
+/* ---- the blog ---- */
+/* the head: two modules, the word set like the skin's, on the lower module */
+.page-head { height:calc(var(--row) * 2); align-content:end; padding-bottom:var(--half); }
+.page-head h1 { grid-column:1 / span 9; }
+/* the list: one post per module-high row, like the work: the title over
+   fields 1 and 2, what it is in field 3, the way in at field 4 */
+.post-list { display:block; padding:0; margin:0 calc(var(--pad) * -1); border-top:var(--rule); }
+.post-list .post-card { width:100%; min-height:var(--row); margin:0; padding:0 var(--pad); border:0; border-bottom:var(--rule);
+  align-content:center; align-items:baseline; text-align:left; gap:0 var(--gutter); color:var(--ink);
+  font:400 var(--text)/1.25 var(--font); }
+.post-card-title { grid-column:1 / span 6; font:inherit; color:var(--ink); text-wrap:pretty; }
+.post-card-sub { grid-column:7 / span 3; font:inherit; color:var(--ink); opacity:.55; }
+.post-card-read { grid-column:10 / span 3; display:inline-flex; align-items:baseline; gap:.45em; justify-self:start; }
+.post-card:hover .post-card-title { color:var(--ink); }
+.post-card:focus-visible { outline:var(--line) solid var(--ink); outline-offset:-8px; }
+.blog { padding-bottom:var(--row); }
+
+/* a post: the case's head and title, the essay from field 2 */
+.case.case .post-title { margin:0 calc(var(--pad) * -1); }
+.case.case .post-body { max-width:none; margin:var(--row) calc(var(--pad) * -1) 0; row-gap:0; }
+.case.case .post-body > * { grid-column:4 / span 6; }
+.case.case .post-body p { margin:0 0 1em; font:400 var(--text)/1.5 var(--font); color:var(--ink); text-wrap:pretty; }
+.case.case .post-figure { margin:var(--half) 0; }
+.case.case .post-figure img { border-radius:0; }
+.case.case .post-reel { grid-column:4 / span 3; max-width:none; margin:var(--half) 0; }
+.case.case .post-source { display:inline-flex; align-items:baseline; gap:.45em; justify-self:start; margin:var(--half) 0 0; padding:0;
+  border:0; font:400 var(--text)/1.25 var(--font); color:var(--ink); text-decoration:underline var(--line); text-underline-offset:5px; }
+
+/* phones: two fields; the head pairs up under the way back, the words take
+   the full width */
+@media (max-width: 640px) {
+  .case-head { min-height:calc(var(--row) * 1.3); row-gap:6px; padding-top:20px; padding-bottom:20px; }
+  .case-head > *, .case .case-back { grid-column:span 2; }
+  .case .case-back { grid-column:1 / -1; }
+  /* as on the home rows: client and work pair up under the way back */
+  .case-head > span:last-child { grid-column:3 / span 2; }
+  .case.case .case-title h1, .case.case .case-tagline, .case.case .case-description, .page-head h1 { grid-column:1 / -1; }
+  .case.case .case-story, .case.case .case-gallery { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  .case.case :is(.case-text, .case-quote, .case-mark-text, .case-scope, .case-stats, .case-flow) { grid-column:1 / -1; }
+  .case.case .case-stats { grid-template-columns:1fr; }
+  .case.case .post-body > *, .case.case .post-reel { grid-column:1 / -1; }
+  .case.case .post-reel { max-width:260px; }
+  .post-list .post-card { min-height:calc(var(--row) * 1.1); row-gap:6px; padding-top:20px; padding-bottom:20px; }
+  .post-card-title { grid-column:1 / -1; }
+  .post-card-sub, .post-card-read { grid-column:span 2; }
+  .case-end .next-button { grid-column:1 / -1; }
 }

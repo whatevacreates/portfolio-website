@@ -66,23 +66,19 @@ const useField = () => {
   return (post, key) => tr(post[key], german[post.slug]?.[key]);
 };
 
-// the title with its last word and the arrow held together on one line
-const lastWordWith = (title, arrow) => {
-  const cut = title.lastIndexOf(' ');
-  return <>{title.slice(0, cut + 1)}<span className="post-card-end">{title.slice(cut + 1)}&nbsp;{arrow}</span></>;
-};
-
 export function Blog({ openPost }) {
-  const field = useField();
-  return <main className="editorial-page">
-    <div className="blog-row">
-      <div className="post-list">
-        {posts.map((post) =>
-          <button className="post-card" key={post.slug} onClick={() => openPost(post.slug)}>
-            <span className="post-card-title">{lastWordWith(field(post, 'title'), <Pointer className="post-card-chevron" />)}</span>
-            <span className="post-card-sub">{field(post, 'subtitle')}</span>
-          </button>)}
-      </div>
+  const tr = useT(), field = useField();
+  return <main className="editorial-page blog">
+    <section className="page-head grid">
+      <h1 className="skin-line">{tr('Blog', 'Blog')}</h1>
+    </section>
+    <div className="post-list">
+      {posts.map((post) =>
+        <button className="post-card grid" key={post.slug} onClick={() => openPost(post.slug)}>
+          <span className="post-card-title">{field(post, 'title')}</span>
+          <span className="post-card-sub">{field(post, 'subtitle')}</span>
+          <span className="post-card-read">{tr('Read', 'Lesen')} <Pointer /></span>
+        </button>)}
     </div>
   </main>;
 }
@@ -90,11 +86,15 @@ export function Blog({ openPost }) {
 export function BlogPost({ post, close }) {
   const tr = useT(), field = useField();
   return <main className="case post">
-    <button className="case-back" onClick={close}><Pointer dir="left" /> {tr('All posts', 'Alle Artikel')}</button>
-    <section className="case-title post-title">
+    <div className="case-head grid">
+      <button className="case-back" onClick={close}><Pointer dir="left" /> {tr('All posts', 'Alle Artikel')}</button>
+      <span className="row-client">Eva Przybyla</span>
+    </div>
+    <section className="case-title post-title grid">
       <h1>{field(post, 'title')}</h1>
+      {field(post, 'subtitle') && <p className="case-tagline">{field(post, 'subtitle')}</p>}
     </section>
-    <div className="post-body">
+    <div className="post-body grid">
       {field(post, 'body').map((item, i) => typeof item === 'string'
         ? <p key={i}>{item}</p>
         : item.video
@@ -108,11 +108,11 @@ export function BlogPost({ post, close }) {
             <img src={import.meta.env.BASE_URL + item.img.replace(/^\//, '')} alt={item.caption} loading="lazy" />
             <figcaption>{item.caption}</figcaption>
           </figure>)}
+      {post.source && <a className="post-source" href={post.source} target="_blank" rel="noreferrer"
+        onClick={() => track('source_link_clicked', { post: post.slug, url: post.source })}>
+        {tr(`Originally published on the ${post.sourceName}`, `Ursprünglich erschienen im ${field(post, 'sourceName')}`)} <Pointer />
+      </a>}
     </div>
-    {post.source && <a className="post-source" href={post.source} target="_blank" rel="noreferrer"
-      onClick={() => track('source_link_clicked', { post: post.slug, url: post.source })}>
-      {tr(`Originally published on the ${post.sourceName}`, `Ursprünglich erschienen im ${field(post, 'sourceName')}`)} <Pointer />
-    </a>}
-    <button className="next-button" onClick={close}>{tr('All posts', 'Alle Artikel')}<Pointer dir="down" /></button>
+    <div className="case-end grid"><button className="next-button" onClick={close}>{tr('All posts', 'Alle Artikel')} <Pointer dir="left" /></button></div>
   </main>;
 }

@@ -579,7 +579,7 @@ function Project({ project, close, preview = false }) {
     if (preview || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const arrived = cubeArrival; cubeArrival = false;
     const ctx = gsap.context(() => {
-      if (!arrived) gsap.from('.case-title > *, .case-back', { y: 30, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out' });
+      if (!arrived) gsap.from('.case-title > *, .case-head > *', { y: 30, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out' });
       gsap.utils.toArray('.case-image, .case-video, .polaroid')
         // after the cube turn, what's already on screen stays put
         .filter((item) => !arrived || item.getBoundingClientRect().top > innerHeight)
@@ -612,11 +612,22 @@ function Project({ project, close, preview = false }) {
       <p className="co-caption">{tr('Stand & tee — my concept and design, printed and produced with a London agency.',
         'Stand & Shirt — mein Konzept und Design, gedruckt und produziert mit einer Londoner Agentur.')}</p>
     </section>;
+  // the head row: like the case's row on the home page, the way back in
+  // field 1 where the line was, then the client and the two disciplines
+  const row = selected.find(([slug]) => slug === project.slug);
+  const [first, second = ''] = row ? tr(row[3], row[6]).split(/,\s*/) : [];
   return <main className={`case case-${project.slug}`} ref={root}>
-    <button className="case-back" onClick={close}><Pointer dir="left" /> {tr('All work', 'Alle Projekte')}</button>
-    <section className="case-title">
+    <div className="case-head grid">
+      <button className="case-back" onClick={close}><Pointer dir="left" /> {tr('All work', 'Alle Projekte')}</button>
+      {row && <>
+        <span className="row-client">{row[1]}{row[7]?.note && <span className="row-client-note">{tr(...row[7].note)}</span>}</span>
+        <span>{cap(first)}</span>
+        <span>{cap(second)}</span>
+      </>}
+    </div>
+    <section className="case-title grid">
       {project.titleImage
-        ? <h1 className="case-logo"><img src={asset(project.titleImage)} alt={project.title} /></h1>
+        ? <h1 className="case-logo"><img src={asset(project.titleImage.replace(/\.svg$/, '-light.svg'))} alt={project.title} /></h1>
         : <h1>{project.title}</h1>}
       {tagline && <p className={`case-tagline${tagline.includes('\n') ? ' case-tagline--stacked' : ''}`}>{tr(tagline, taglineDe)}</p>}
       {[].concat(tr(description, descriptionDe) ?? []).map((para, i) => <p className="case-description" key={i}>{para}</p>)}
@@ -655,7 +666,7 @@ function Project({ project, close, preview = false }) {
     })}</div>
     </>}
     {project.polaroids && project.polaroidsAfter && polaroids}
-    <button className="next-button" onClick={close}>{tr('All work', 'Alle Projekte')}<Pointer dir="down" /></button>
+    <div className="case-end grid"><button className="next-button" onClick={close}>{tr('All work', 'Alle Projekte')} <Pointer dir="left" /></button></div>
   </main>;
 }
 
@@ -683,7 +694,7 @@ function Illustration() {
 }
 
 // About, built like the home page: the skin with who I am, then rows like the
-// work list's (about, the photos, services, process, clients, recognition,
+// work list's (about, services, process, clients, recognition,
 // contact). Each row is one module high with a rule under it, one item per
 // field: its name in field 1, the content in fields 2 to 4, in the one text size
 
@@ -725,16 +736,9 @@ const awards = [
   ['Shortlist', 'Shortlist', 'Futuwawa Creative', 'Futuwawa Creative'],
   ['2nd place, advertising competition', '2. Platz, Werbewettbewerb', 'Focus magazine', 'Magazin Focus'],
 ];
-// three photos, one per field in fields 2 to 4, under the words: [file number, alt, alt in German]
-const photos = [
-  ['14', 'Eva on a morning in Chamonix', 'Eva an einem Morgen in Chamonix'],
-  ['15', 'Eva snowboarding off a box and falling into the snow', 'Eva fällt beim Snowboarden von der Box in den Schnee'],
-  ['17', 'Eva with her surfboard', 'Eva mit ihrem Surfbrett'],
-];
-
 function About() {
   const tr = useT();
-  const section = (en, de, children, className = '') => <section className={`about-band grid ${className}`.trim()} aria-label={en ? undefined : tr('Photos', 'Fotos')}>
+  const section = (en, de, children, className = '') => <section className={`about-band grid ${className}`.trim()}>
     {en && <h2 className="about-label">{tr(en, de)}</h2>}
     {children}
   </section>;
@@ -752,7 +756,6 @@ function About() {
       'I find the idea that makes people care about your brand, then shape it, direct it and build it. Once it’s out in the world, I watch how it performs and keep making it better. I’ve done this for global brands and for startups finding their voice. Off the clock, I’m in the mountains or on the water.',
         'Ich finde die Idee, die Menschen für Ihre Marke begeistert, und dann gestalte, inszeniere und baue ich sie. Sobald sie in der Welt ist, beobachte ich, wie sie wirkt, und mache sie immer besser. Das habe ich für globale Marken getan und für Startups, die ihre Stimme finden. Nach Feierabend bin ich in den Bergen oder auf dem Wasser.')}</p>)}
 
-    {section(null, null, photos.map(([n, alt, altDe]) => <img key={n} className="about-photo" src={asset(`/media/about-life-${n}.webp`)} alt={tr(alt, altDe)} loading="lazy" />), 'about-photos')}
 
     {section('Services', 'Leistungen', <ul className="about-cols">
       {services.map(([name, line, nameDe, lineDe]) => <li key={name}>
