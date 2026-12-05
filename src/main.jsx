@@ -1,14 +1,22 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowUpRight, Earth, Heart, Menu, MessageSquareText, PartyPopper, Play, Repeat2, Send, ThumbsUp, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import HoloMesh from './holomesh.jsx';
+import Goosebumps from './goosebumps.jsx';
+import { CubeRow, CubeTurn } from './cube.jsx';
+import Portrait from './portrait.jsx';
+
+// set when a case page is reached by the cube turn: the page is already on
+// screen (it was the cube's top face), so it skips its intro animations
+let cubeArrival = false;
 import { Blog, BlogPost, posts } from './blog.jsx';
 import { LangContext, useT, getLang, saveLang } from './i18n.jsx';
 import data from './portfolio-data.json';
 import { track } from './analytics.js';
 import './styles.css';
+import './v2.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,96 +27,87 @@ gsap.registerPlugin(ScrollTrigger);
 const asset = (p) => /^https?:/.test(p) ? p : import.meta.env.BASE_URL + p.replace(/^\//, '');
 
 const nav = [
-  ['work', 'Work', 'Arbeit'],
   ['photography', 'Photography', 'Fotografie'],
-  ['blog', 'Blog', 'Blog'],
+  ['illustration', 'Illustration', 'Illustration'],
   ['about', 'About', 'Über mich']
 ];
 
-function Header({ page, navigate, lang, setLang }) {
-  const [open, setOpen] = useState(false);
-  const tr = useT();
-  const go = (next) => { setOpen(false); navigate(next); };
-  return <header className="site-header">
-    <button className="brand" onClick={() => go('work')} aria-label="Go home">
-      <strong>Eva Przybyla</strong>
-      <span>Brand, Creative & Marketing</span>
-    </button>
-    <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
-      {open ? <X /> : <Menu />}
-    </button>
-    <nav className={open ? 'open' : ''} aria-label="Primary navigation">
-      {nav.map(([key, en, de]) => <button key={key} className={page === key ? 'active' : ''} onClick={() => go(key)}>{tr(en, de)}</button>)}
-      <button className="lang-toggle" onClick={() => { setOpen(false); track('language_switched', { to: lang === 'de' ? 'en' : 'de' }); setLang(lang === 'de' ? 'en' : 'de'); }}
-        aria-label={lang === 'de' ? 'Switch to English' : 'Auf Deutsch wechseln'}>
-        {lang === 'de' ? 'EN' : 'DE'}
-      </button>
-    </nav>
+function Header({ page, navigate, setLang }) {
+  const tr = useT(), lang = useContext(LangContext);
+  return <header className="topbar grid">
+    <button className="topbar-name" onClick={() => navigate('work')} aria-label="Go home">Eva Przybyla</button>
+    <div className="topbar-nav" role="navigation" aria-label="Pages">
+      {nav.map(([key, en, de]) => <button key={key} className={page === key ? 'active' : ''} onClick={() => navigate(key)}>{tr(en, de)}</button>)}
+      {/* the other language, by its short name */}
+      <button className="topbar-lang" lang={lang === 'de' ? 'en' : 'de'} onClick={() => setLang?.(lang === 'de' ? 'en' : 'de')}
+        aria-label={lang === 'de' ? 'Switch to English' : 'Auf Deutsch lesen'}>{lang === 'de' ? 'EN' : 'DE'}</button>
+    </div>
   </header>;
 }
 
-// the career story, not the chronology: leadership and strategy first,
-// then the depth of creative execution. Each card = gif + recruiter-keyword
-// label; names and labels live in the project data.
-const reels = [
-  ['schole-ai', '/media/schole-ai-01-schole-logo.webp'],
-  ['team-nl', '/media/team-nl-01-zo-doen-we-dat3.webp'],
-  ['new-page', '/media/new-page-01-dobbi-icon-v2.webp'],
-  ['mcwalk', '/media/mcwalk-01-mcwalk.webp'],
-  ['adidas-ub', '/media/adidas-ub-01-adidas-product-video-icons.webp'],
-  ['slime', '/media/slime-01-slime-icon2.webp'],
-  ['adidas-email', '/media/adidas-email-01-adidas-crm2.webp'],
-  ['reebok', '/media/reebok-01-go-elemental-xx.webp'],
-  ['royal-canin-social-campaign-2', '/media/royal-canin-social-campaign-2-01-rc-ikonka.webp'],
+// Selected work, in this order: [slug, client, project line, discipline,
+// the peek: the visual or film that shows on the row's sides, an image
+// optionally per language (srcDe)]
+const selected = [
+  ['team-nl', 'TeamNL', 'Turning a nation into a team.', 'Brand strategy, integrated campaign', { film: '/media/team-nl-film-loop.mp4', poster: '/media/team-nl-film-loop.jpg' }],
+  ['schole-ai', 'Scholé AI', 'Making learning everyone’s business.', 'Brand positioning, growth marketing', { film: '/media/schole-ai-128-hands-dirty-side.mp4', poster: '/media/schole-ai-128-hands-dirty-side.jpg', depth: 2 }],
+  ['new-page', 'Dobbi by Persil', 'Life’s too short for laundry.', 'Go-to-market strategy, service launch', { film: '/media/new-page-side-loop.mp4', poster: '/media/new-page-side-loop.jpg' }],
+  ['mcwalk', 'McDonald’s', 'Taking the drive out of Drive-Thru.', 'Brand activation, experiential marketing', { src: '/media/mcwalk-side-en.webp', srcDe: '/media/mcwalk-side-de.webp' }],
+  ['adidas-ub', 'adidas', 'Running beyond the forecast.', 'Product launch, art direction', { src: '/media/adidas-ub-02-screen-shot-2018-08-05-at-22-14-22.webp', focus: '50% 70%', depth: 2.5 }],
+  ['slime', 'Wall’s', 'Making gross delicious.', 'Global campaign, product marketing', { film: '/media/slime-side-loop.mp4', poster: '/media/slime-side-loop.jpg', depth: 2 }],
+  ['adidas-email', 'adidas', 'From inbox to obsession.', 'CRM, digital marketing', { src: '/media/adidas-email-07-hand-red-shoe.webp' }],
+  ['reebok', 'Reebok', 'Go Elemental.', 'Digital campaign, creative concept', { src: '/media/reebok-02-header-rbk.webp', depth: 1785 / 1004 }],
+  ['royal-canin-social-campaign-2', 'Royal Canin', 'Better habits. Healthier pets.', 'Consumer insights, brand strategy', { src: '/media/royal-canin-side.webp', depth: 0.713 }],
 ];
 
-// the reel labels, in German — content-level German (case stories, blog
-// articles) stays English; the chrome and labels switch
-const labelsDe = {
-  'schole-ai': 'Markenstrategie · Produkt-Launches · Digitales Marketing',
-  'team-nl': 'Integrierte Kampagne · Markenstrategie · Kreative Leitung',
-  'new-page': 'Service-Launch · Integriertes Marketing · Digitales Produkt',
-  'adidas-email': 'CRM · E-Mail-Marketing · Rollout in mehreren Märkten',
-  slime: 'Produkt-Launch · Globale Kampagne · Kreativstrategie',
-  'royal-canin-social-campaign-2': 'Behavioural Insight · Markenstrategie · Social-Kampagne',
-  reebok: 'Digitale Kampagne · Mobile Experience · Kreativkonzept',
-  mcwalk: 'Markenaktivierung · Erlebnismarketing',
-  'adidas-ub': 'Produkt-Storytelling · Launch-Kampagne · Art Direction',
+// four equal fields on the grid, one item each: the line, the client, and
+// the two halves of the discipline ("Brand strategy, integrated campaign")
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const rowText = (line, client, discipline) => {
+  const [first, second = ''] = discipline.split(/,\s*/);
+  return <>
+    <span className="row-line">{line}</span>
+    <span className="row-client">{client}</span>
+    <span className="row-discipline">{cap(first)}</span>
+    <span className="row-discipline">{cap(second)}</span>
+  </>;
 };
 
 function Work({ openProject }) {
-  const root = useRef();
   const tr = useT();
-  // tiles rise in as they scroll into view. A plain IntersectionObserver and a
-  // CSS transition: the ScrollTrigger batch left tiles stuck invisible on phones
-  useLayoutEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    const tiles = [...root.current.querySelectorAll('.tile')];
-    tiles.forEach((t) => t.classList.add('tile-wait'));
-    const io = new IntersectionObserver((entries) => {
-      entries.filter((e) => e.isIntersecting).forEach((e, k) => {
-        e.target.style.transitionDelay = `${k * 80}ms`;
-        e.target.classList.remove('tile-wait');
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -6% 0px' });
-    tiles.forEach((t) => io.observe(t));
-    return () => io.disconnect();
-  }, []);
-  return <main className="work" ref={root}>
-    <section className="tiles">
-      {reels.map(([slug, src], i) => {
-        const project = data.projects.find((p) => p.slug === slug);
-        return <button className="tile" key={slug} onClick={() => { track('project_opened', { project: slug, position: i + 1 }); openProject(slug); }} aria-label={`View project: ${project.cardTitle || project.title}`}>
-          <span className="tile-media">
-            {src
-              ? <img src={asset(src)} alt="" loading={i < 6 ? 'eager' : 'lazy'} />
-              : <span className="reel-tile"><HoloMesh />{project.title}</span>}
-          </span>
-          <em className="reel-label">{tr(project.label, labelsDe[slug])}</em>
-        </button>;
-      })}
+  const [turn, setTurn] = useState(null);
+  const open = (slug, i, from) => {
+    if (turn) return;
+    track('project_opened', { project: slug, position: i + 1 });
+    setTurn({ slug, i, from });
+  };
+  const turning = turn && selected[turn.i];
+  return <main className="home">
+    <Goosebumps>
+      <div className="skin-grid grid">
+        <div className="skin-copy" data-keep-clear>
+          <h1 className="skin-line">Goosebumps for commercial purposes.</h1>
+          <p className="skin-intro">I bring together consumer psychology, brand strategy and creativity to make brands people feel something about — and businesses grow. Global agencies, international brands and technology startups.</p>
+        </div>
+      </div>
+      <div className="skin-portrait grid"><Portrait /></div>
+    </Goosebumps>
+    <section className="work-list" aria-label="Selected work">
+      <ol>
+        {selected.map(([slug, client, line, discipline, peek], i) => {
+          const media = { ...peek, src: peek.src && asset(tr(peek.src, peek.srcDe)), film: peek.film && asset(peek.film), poster: peek.poster && asset(peek.poster) };
+          return <CubeRow key={slug} media={media} label={`${line} Client: ${client}`} onOpen={(from) => open(slug, i, from)}>
+            {rowText(line, client, discipline)}
+          </CubeRow>;
+        })}
+      </ol>
     </section>
+    {turn && <CubeTurn
+      from={turn.from}
+      front={<div className="face-front">{rowText(turning[2], turning[1], turning[3])}</div>}
+      page={<div className="cube-page"><Header page="work" navigate={() => {}} /><Project project={data.projects.find((p) => p.slug === turn.slug)} close={() => {}} preview /></div>}
+      onDone={() => { cubeArrival = true; openProject(turn.slug); }}
+    />}
   </main>;
 }
 
@@ -400,7 +399,8 @@ function renderStory(story, title, tr) {
     })}</div>);
   };
   story.forEach((item, i) => {
-    if (item.img && !item.width) { run.push(item.img); return; }
+    // an image may come in a version per language (imgDe), like the copy
+    if (item.img && !item.width) { run.push(tr(item.img, item.imgDe)); return; }
     flush();
     if (item.linkedin) out.push(<LinkedInPost key={i} post={item.linkedin} tr={tr} />);
     // a fixed pair/trio of images on one row, held to a given width, outside the gallery flow
@@ -421,7 +421,7 @@ function renderStory(story, title, tr) {
     // the mark goes before text: a closing { mark, text } block is a divider, not a paragraph
     else if (item.mark) out.push(<div className={item.text ? 'case-divider case-divider-close' : 'case-divider'} key={i}><Constellation />{item.text && <p className="case-mark-text">{tr(item.text, item.textDe)}</p>}</div>);
     else if (item.text) out.push(<p className={item.style === 'italic' ? 'case-text case-text-italic' : 'case-text'} key={i}>{item.lead && <strong className={item.leadCenter ? 'case-lead case-lead-center' : 'case-lead'}>{tr(item.lead, item.leadDe)}</strong>}{tr(item.text, item.textDe)}{item.link && <> <a className="case-text-link" href={item.link.href} target="_blank" rel="noreferrer" onClick={() => track('case_link_clicked', { url: item.link.href })}>{tr(item.link.label, item.link.labelDe)} <ArrowUpRight /></a></>}</p>);
-    else if (item.quote) out.push(<blockquote className={`case-quote${item.tone === 'brand' ? ' case-quote-brand' : ''}${item.align === 'center' ? ' case-quote-center' : ''}`} key={i}>{item.quote}</blockquote>);
+    else if (item.quote) out.push(<blockquote className={`case-quote${item.tone === 'brand' ? ' case-quote-brand' : ''}${item.align === 'center' ? ' case-quote-center' : ''}`} key={i}>{tr(item.quote, item.quoteDe)}</blockquote>);
     // the Product Hunt badge, placed inside the story (next to the launch it belongs to)
     else if (item.award) out.push(<div className="case-award case-award-inline" key={i}>
       <em>{tr(item.award.text, item.award.textDe)}</em>
@@ -556,14 +556,19 @@ function renderStory(story, title, tr) {
   return out;
 }
 
-function Project({ project, close }) {
+function Project({ project, close, preview = false }) {
   const root = useRef();
-  useEffect(() => { scrollTo(0, 0); }, [project.slug]);
+  useEffect(() => { if (!preview) scrollTo(0, 0); }, [project.slug]);
   useLayoutEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // the cube's top face is a still copy of the page: no animation
+    if (preview || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const arrived = cubeArrival; cubeArrival = false;
     const ctx = gsap.context(() => {
-      gsap.from('.case-title > *, .case-back', { y: 30, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out' });
-      gsap.utils.toArray('.case-image, .case-video, .polaroid').forEach((item) => gsap.from(item, { y: 55, opacity: 0, duration: .9, scrollTrigger: { trigger: item, start: 'top 90%', once: true } }));
+      if (!arrived) gsap.from('.case-title > *, .case-back', { y: 30, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out' });
+      gsap.utils.toArray('.case-image, .case-video, .polaroid')
+        // after the cube turn, what's already on screen stays put
+        .filter((item) => !arrived || item.getBoundingClientRect().top > innerHeight)
+        .forEach((item) => gsap.from(item, { y: 55, opacity: 0, duration: .9, scrollTrigger: { trigger: item, start: 'top 90%', once: true } }));
     }, root);
     return () => ctx.revert();
   }, [project.slug]);
@@ -650,6 +655,15 @@ function Photography() {
   return <main className="editorial-page" ref={root}>
     <section className="page-title"><h1>{tr('Photography', 'Fotografie')}</h1></section>
     <div className="photo-grid">{data.photography.map((photo, i) => <figure key={photo} className={i % 5 === 0 ? 'photo photo-wide' : 'photo'}><img src={asset(photo)} alt={`Eva Przybyla photography ${i + 1}`} loading={i < 6 ? 'eager' : 'lazy'} onLoad={(e) => { const im = e.currentTarget; if (im.naturalWidth / im.naturalHeight < 1.2) im.parentElement.classList.add('photo-square'); }} /></figure>)}</div>
+  </main>;
+}
+
+function Illustration() {
+  const tr = useT();
+  const images = [...new Set(data.projects.find((p) => p.slug === 'drawings-illustrations').images)];
+  return <main className="editorial-page">
+    <section className="page-title"><h1>{tr('Illustration', 'Illustration')}</h1></section>
+    <div className="photo-grid">{images.map((src, i) => <figure key={src} className="photo"><img src={asset(src)} alt={`Eva Przybyla illustration ${i + 1}`} loading={i < 6 ? 'eager' : 'lazy'} /></figure>)}</div>
   </main>;
 }
 
@@ -741,11 +755,28 @@ function About() {
   </main>;
 }
 
-// the footer wears the same live hologram as the hero panel and reel tile,
-// with the site's slate ink on top
 function Footer() {
   const tr = useT();
-  return <footer><HoloMesh /><span>© {new Date().getFullYear()} Eva Przybyla</span><span className="footer-claim">Ideas that sell. Brand strategy. Creative direction. Growth marketing. Design.</span><a href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'footer' })}>{tr('Let’s talk', 'Lass uns reden')} <ArrowUpRight /></a></footer>;
+  // the footer is skin too: the same hair as the top of the page, clear of the words
+  return <Goosebumps as="footer" className="foot">
+    <div className="foot-grid grid">
+      <span data-keep-clear>© {new Date().getFullYear()} Eva Przybyla</span>
+      <a data-keep-clear href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'footer' })}>{tr('Let’s talk', 'Lass uns reden')}</a>
+    </div>
+  </Goosebumps>;
+}
+
+// the Swiss grid, made visible: press G to toggle the 12 columns over the page
+function GridOverlay() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const key = (e) => {
+      if (e.key.toLowerCase() !== 'g' || e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
+      setOn((v) => !v);
+    };
+    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
+  }, []);
+  return on && <div className="grid-overlay grid" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i} />)}</div>;
 }
 
 function App() {
@@ -761,7 +792,7 @@ function App() {
   const project = route.startsWith('project/') ? data.projects.find((item) => item.slug === route.split('/')[1]) : null;
   const post = route.startsWith('blog/') ? posts.find((item) => item.slug === route.split('/')[1]) : null;
   const page = project ? 'work' : post ? 'blog' : route;
-  return <LangContext.Provider value={lang}><Header page={page} navigate={navigate} lang={lang} setLang={setLang} />{project ? <Project project={project} close={() => navigate('work')} /> : post ? <BlogPost post={post} close={() => navigate('blog')} /> : route === 'photography' ? <Photography /> : route === 'blog' ? <Blog openPost={(slug) => navigate(`blog/${slug}`)} /> : route === 'about' ? <About /> : <Work openProject={(slug) => navigate(`project/${slug}`)} />}<Footer /></LangContext.Provider>;
+  return <LangContext.Provider value={lang}><Header page={page} navigate={navigate} lang={lang} setLang={setLang} />{project ? <Project project={project} close={() => navigate('work')} /> : post ? <BlogPost post={post} close={() => navigate('blog')} /> : route === 'photography' ? <Photography /> : route === 'blog' ? <Blog openPost={(slug) => navigate(`blog/${slug}`)} /> : route === 'illustration' ? <Illustration /> : route === 'about' ? <About /> : <Work openProject={(slug) => navigate(`project/${slug}`)} />}<Footer /><GridOverlay /></LangContext.Provider>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);

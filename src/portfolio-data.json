@@ -1093,18 +1093,26 @@
      "textDe": "Wir standen vor vielen Einschränkungen, von Budget bis Material. Aber nichts konnte uns aufhalten. Da wir kein neues Material drehen konnten, kamen wir auf die Lösung, die Athleten aus bereits gedrehtem Footage auszuschneiden. Wir schufen eine dynamische, kraftvolle Welt mit einem Kameraschwenk von links nach rechts. Die Athleten interagierten mit Schlagworten und zeigten „wie sie es machen“, indem sie das Zo-doen-we-dat-Lockup gnadenlos zertrümmerten."
     },
     {
+     "lead": "Recognition",
+     "leadDe": "Anerkennung",
+     "text": "The Dutch Effie jury praised the campaign for its strong art direction, and Adformatie, the Dutch advertising trade magazine, singled out its art direction too.",
+     "textDe": "Die niederländische Effie-Jury lobte die Kampagne für ihre starke Art Direction, und auch Adformatie, das niederländische Fachmagazin für Werbung, hob ihre Art Direction hervor."
+    },
+    {
      "text": "Client about the campaign:",
      "textDe": "Der Kunde über die Kampagne:"
     },
     {
-     "quote": "Thomas van Schaik, manager Marketing, Content en Sponsoring bij NOC*NSF: “Met deze campagne gaan we in 2018 de volle breedte van TeamNL laten zien; van atletiek tot zwemmen. Het hele jaar door meten Nederlandse sporters zich met de absolute wereldtop. We doen dat op onze eigen manier. Ambitieus, samen, eigenzinnig misschien. Maar we zijn trots op de onze sporters én alle oranje gekleurde supporters. Dat willen we met deze campagne graag uitdragen. Samen zijn we TeamNL, en zo doen we dat.”"
+     "quote": "Thomas van Schaik, Manager Marketing, Content and Sponsorship at NOC*NSF, the Dutch Olympic Committee: “With this campaign, in 2018 we are showing the full breadth of TeamNL, from athletics to swimming. All year round, Dutch athletes compete with the very best in the world. We do it our own way: ambitious, together, perhaps a little headstrong. But we are proud of our athletes and of every supporter dressed in orange. That is what we want this campaign to carry. Together we are TeamNL, and this is how we do it.”",
+     "quoteDe": "Thomas van Schaik, Manager Marketing, Content und Sponsoring beim NOC*NSF, dem Niederländischen Olympischen Komitee: „Mit dieser Kampagne zeigen wir 2018 die ganze Bandbreite von TeamNL, von der Leichtathletik bis zum Schwimmen. Das ganze Jahr über messen sich niederländische Sportlerinnen und Sportler mit der absoluten Weltspitze. Wir tun das auf unsere eigene Art: ehrgeizig, gemeinsam, vielleicht ein bisschen eigensinnig. Aber wir sind stolz auf unsere Sportler und auf alle Fans in Orange. Genau das wollen wir mit dieser Kampagne vermitteln. Gemeinsam sind wir TeamNL, und so machen wir das.“"
     },
     {
      "text": "What my favourite snowboarder said about the commercial makes me happy:",
      "textDe": "Was meine Lieblingssnowboarderin über den Spot sagte, macht mich glücklich:"
     },
     {
-     "quote": "Cheryl Maas, Olympisch snowboardster: “De commercial is echt een coole en krachtige clip geworden. Gaaf dat ze ook beelden van mij erin verwerkt hebben. Samen met andere TeamNL-sporters kan ik zo laten zien waar TeamNL voor staat. Ik wil de hele wereld laten zien hoe prachtig mijn sport is. Ik geniet er zelf enorm van, ben blij met mijn sportleven. Door dat te delen hoop ik de rest van Nederland mee te laten genieten en te inspireren om ook elke dag het beste uit zichzelf te halen.”"
+     "quote": "Cheryl Maas, Olympic snowboarder: “The commercial turned out to be a really cool and powerful clip. It’s great that they used footage of me in it too. Together with other TeamNL athletes, I can show what TeamNL stands for. I want to show the whole world how beautiful my sport is. I enjoy it enormously and I’m happy with my life as an athlete. By sharing that, I hope the rest of the Netherlands can enjoy it with me, and that it inspires them to bring out the best in themselves every day.”",
+     "quoteDe": "Cheryl Maas, olympische Snowboarderin: „Der Spot ist ein richtig cooler, kraftvoller Clip geworden. Toll, dass auch Aufnahmen von mir darin vorkommen. Zusammen mit anderen TeamNL-Athleten kann ich so zeigen, wofür TeamNL steht. Ich möchte der ganzen Welt zeigen, wie wunderschön mein Sport ist. Ich genieße ihn selbst enorm und bin glücklich mit meinem Sportlerleben. Indem ich das teile, hoffe ich, dass der Rest der Niederlande mitgenießen kann, und dass es alle inspiriert, jeden Tag das Beste aus sich herauszuholen.“"
     },
     {
      "video": {
@@ -1117,7 +1125,8 @@
      "img": "/media/team-nl-03-screen-shot-2018-07-30-at-12-01-32.webp"
     },
     {
-     "quote": "Wij winnen veel te vaak voor hoe klein we zijn. Wij zijn eigenzinnig, onverschrokken en vol vertrouwen. Wij zijn TeamNL en zo doen we dat!"
+     "quote": "We win far too often for a country our size. We are headstrong, fearless and full of confidence. We are TeamNL, and this is how we do it!",
+     "quoteDe": "Für ein so kleines Land gewinnen wir viel zu oft. Wir sind eigensinnig, furchtlos und voller Selbstvertrauen. Wir sind TeamNL, und so machen wir das!"
     },
     {
      "text": "That's the very first rough concept of the storyboard I drew for the movie, and a few style frames prepared by me.",
@@ -1703,7 +1712,7 @@
    "images": [
     "/media/mcwalk-01-mcwalk.webp",
     "/media/mcwalk-02-mc-header.webp",
-    "/media/mcwalk-03-mcwalk-road.webp",
+    "/media/mcwalk-03-mcwalk-road-en.webp",
     "/media/mcwalk-04-medal-mcwalk-badge.webp"
    ],
    "cardTitle": "McDonald’s — McWalk",
@@ -1729,7 +1738,8 @@
      "textDe": "Eigens gestaltete Straßenschilder entlang der Route laden zu einem kleinen Umweg für eine leckere Überraschung ein. Durchgehen, McNuggets abholen, weitergehen."
     },
     {
-     "img": "/media/mcwalk-03-mcwalk-road.webp"
+     "img": "/media/mcwalk-03-mcwalk-road-en.webp",
+     "imgDe": "/media/mcwalk-03-mcwalk-road-de.webp"
     },
     {
      "text": "Everyone who completes the McWalk gets a McWalk medal pin to wear next to the official Vierdaagse medal. A small keepsake, and the brand stays with the memory.",
@@ -3544,6 +3554,14 @@
   "/media/schole-ai-168-praline-box-at-the-fair.webp": {
    "w": 734,
    "h": 802
+  },
+  "/media/mcwalk-03-mcwalk-road-en.webp": {
+   "w": 1734,
+   "h": 1074
+  },
+  "/media/mcwalk-03-mcwalk-road-de.webp": {
+   "w": 1734,
+   "h": 1074
   }
  }
 }
