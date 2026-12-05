@@ -26,7 +26,6 @@ export const posts = [
       'Novel things are attended to. Novel things are remembered. The predictable does not fire this circuit in the same way. So when your output is the most likely one, it is, quite literally, the one the brain is least primed to notice and least likely to keep.',
       'And this is no longer only a theory. Researchers at UCL and Exeter ran a controlled study with 300 writers and found that “access to generative AI made individual stories more novel and better written, while making the stories collectively more similar to one another.”',
       'Creativity went up for the person and down for the pool. In other words, the tool lifts the floor and lowers the ceiling at the same time.',
-      { video: '/media/insta-reel-homogenity.mp4', poster: '/media/insta-reel-homogenity-poster.jpg' },
       'Creativity is a skill. And like every skill, it needs to be trained.',
       'A study from MIT Media Lab pointed to the cost of skipping creativity training. Participants who wrote essays with an LLM showed the weakest brain connectivity of any group, remembered little of what they had just written, and felt little ownership over it. When they later wrote without the tool, the weaker engagement stayed with them. The researchers called it “cognitive debt.” Sadly, your creativity level does not come back the moment you stop enhancing it with the machine. In the same way, your garden will not grow flowers back the minute you stop harvesting them. Growing requires friction and struggle.',
       'Are you ready to struggle again, in the noble pursuit of escaping the average?',
@@ -97,13 +96,6 @@ export function BlogPost({ post, close }) {
     <div className="post-body grid">
       {field(post, 'body').map((item, i) => typeof item === 'string'
         ? <p key={i}>{item}</p>
-        : item.video
-        ? <figure className="post-reel" key={i}>
-            <video
-              src={import.meta.env.BASE_URL + item.video.replace(/^\//, '')}
-              poster={import.meta.env.BASE_URL + item.poster.replace(/^\//, '')}
-              controls playsInline preload="metadata" />
-          </figure>
         : <figure className="post-figure" key={i}>
             <img src={import.meta.env.BASE_URL + item.img.replace(/^\//, '')} alt={item.caption} loading="lazy" />
             <figcaption>{item.caption}</figcaption>

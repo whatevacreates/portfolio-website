@@ -694,7 +694,7 @@ function Illustration() {
 }
 
 // About, built like the home page: the skin with who I am, then rows like the
-// work list's (about, services, process, clients, recognition,
+// work list's (about, services, clients, recognition,
 // contact). Each row is one module high with a rule under it, one item per
 // field: its name in field 1, the content in fields 2 to 4, in the one text size
 
@@ -707,14 +707,6 @@ const services = [
   ['Integrated campaigns', 'One idea across film, social, OOH, CRM and retail, in every market.', 'Integrierte Kampagnen', 'Eine Idee über Film, Social, OOH, CRM und Retail, in jedem Markt.'],
   ['Go-to-market and growth', 'Product launches, landing pages, paid social, email and A/B tests.', 'Go-to-Market und Wachstum', 'Produkt-Launches, Landingpages, Paid Social, E-Mail und A/B-Tests.'],
   ['Creative leadership', 'Leading teams across countries, pitching ideas, building AI tools.', 'Kreative Führung', 'Teams über Länder hinweg führen, Ideen pitchen, KI-Tools bauen.'],
-];
-// how a project runs, start to finish: [step, what happens, then in German]
-const steps = [
-  ['Discover', 'Goals, audience, market and data. Find the insight that matters.', 'Entdecken', 'Ziele, Zielgruppe, Markt und Daten. Den Insight finden, der zählt.'],
-  ['Define', 'One clear position and a sharp brief. Everyone aligned first.', 'Definieren', 'Eine klare Position und ein scharfes Briefing. Zuerst sind sich alle einig.'],
-  ['Create', 'Concepts, identity and art direction, tested and refined with the team.', 'Gestalten', 'Konzepte, Identität und Art Direction, getestet und mit dem Team geschärft.'],
-  ['Launch', 'Produced and rolled out across channels and markets, on brand.', 'Launchen', 'Produziert und ausgerollt über Kanäle und Märkte, markentreu.'],
-  ['Measure', 'Read the results, keep what works, make the next round better.', 'Messen', 'Ergebnisse lesen, behalten, was wirkt, die nächste Runde besser machen.'],
 ];
 // three columns: global brands, Unilever and food, then the Netherlands and Poland.
 // A name that changes in German is [en, de]
@@ -764,13 +756,6 @@ function About() {
       </li>)}
     </ul>)}
 
-    {section('Process', 'Prozess', <ol className="about-steps">
-      {steps.map(([name, line, nameDe, lineDe], i) => <li key={name}>
-        <strong><span className="about-num">0{i + 1}</span>{tr(name, nameDe)}</strong>
-        <span>{tr(line, lineDe)}</span>
-      </li>)}
-    </ol>)}
-
     {section('Clients', 'Kunden', clients.map((col) => <ul key={col[0]} className="about-col">{col.map((c) => <li key={[].concat(c)[0]}>{Array.isArray(c) ? tr(...c) : c}</li>)}</ul>), 'about-clients')}
 
     {section('Recognition', 'Auszeichnungen', <ul className="about-cols">
@@ -795,7 +780,7 @@ function Footer() {
   return <Goosebumps as="footer" className="foot">
     <div className="foot-grid grid">
       <span data-keep-clear>© {new Date().getFullYear()} Eva Przybyla</span>
-      <a data-keep-clear href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'footer' })}>{tr('Tell me what you do. I’ll make people care.', 'Erzählen Sie mir, was Sie tun. Ich sorge dafür, dass es Menschen berührt.')}<Pointer /></a>
+      <a data-keep-clear href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'footer' })}>{tr('Tell me what you do. I’ll make people care', 'Erzählen Sie mir, was Sie tun. Ich sorge dafür, dass es Menschen berührt')}<Pointer /></a>
     </div>
   </Goosebumps>;
 }

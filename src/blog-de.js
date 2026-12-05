@@ -1,6 +1,6 @@
 // the blog in German: each post's title, subtitle, source name and body,
 // keyed by slug. The body runs item for item alongside the English one in
-// blog.jsx (the same images and reel, German captions).
+// blog.jsx (the same images, German captions).
 export default {
   'escaping-the-average': {
     title: 'Dem Durchschnitt entkommen',
@@ -20,7 +20,6 @@ export default {
       'Neuem schenken wir Aufmerksamkeit. Neues bleibt im Gedächtnis. Das Vorhersehbare aktiviert diesen Schaltkreis nicht auf dieselbe Weise. Wenn Ihr Ergebnis also das wahrscheinlichste ist, ist es buchstäblich dasjenige, das das Gehirn am wenigsten bemerkt und am ehesten wieder vergisst.',
       'Und das ist längst keine reine Theorie mehr. Forschende der UCL und der University of Exeter führten eine kontrollierte Studie mit 300 Schreibenden durch und fanden heraus, dass „der Zugang zu generativer KI einzelne Geschichten neuartiger und besser geschrieben machte, die Geschichten insgesamt aber einander ähnlicher werden ließ“.',
       'Die Kreativität stieg für den Einzelnen und sank für die Gesamtheit. Anders gesagt: Das Werkzeug hebt den Boden an und senkt zugleich die Decke.',
-      { video: '/media/insta-reel-homogenity.mp4', poster: '/media/insta-reel-homogenity-poster.jpg' },
       'Kreativität ist eine Fähigkeit. Und wie jede Fähigkeit muss sie trainiert werden.',
       'Eine Studie des MIT Media Lab zeigte, was es kostet, das Training der Kreativität auszulassen. Teilnehmende, die Essays mit einem LLM schrieben, zeigten von allen Gruppen die schwächste Vernetzung im Gehirn, erinnerten sich kaum an das, was sie gerade geschrieben hatten, und empfanden es kaum als ihr eigenes Werk. Als sie später ohne das Werkzeug schrieben, blieb das schwächere Engagement bestehen. Die Forschenden nannten es „kognitive Schulden“. Leider kehrt Ihre Kreativität nicht in dem Moment zurück, in dem Sie aufhören, ihr mit der Maschine nachzuhelfen. Genauso wenig wie Ihr Garten sofort wieder Blumen treibt, sobald Sie aufhören, sie zu pflücken. Wachsen braucht Reibung und Mühe.',
       'Sind Sie bereit, sich wieder abzumühen — im edlen Streben, dem Durchschnitt zu entkommen?',
