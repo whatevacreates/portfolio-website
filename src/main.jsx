@@ -301,11 +301,11 @@ function MailStars() {
 // the image carousel (swipeable, with the 1/3 counter) and the engagement
 // it earned. Built in HTML rather than pasted as a screenshot, so the copy
 // stays sharp and the slides stay the original artwork.
-function LinkedInPost({ post, tr }) {
+function LinkedInPost({ post, tr, className = "", style }) {
   const [slide, setSlide] = useState(0);
   const onScroll = (e) => { const el = e.currentTarget; setSlide(Math.round(el.scrollLeft / (el.firstChild.offsetWidth + 6))); };
   const fmt = (n) => n.toLocaleString(tr('en-US', 'de-CH'));
-  return <figure className="li-post">
+  return <figure className={`li-post ${className}`.trim()} style={style}>
     <div className="li-card">
       <div className="li-head">
         <svg className="li-logo" viewBox="-6 -6 200 226" aria-hidden="true">
@@ -413,7 +413,7 @@ function renderStory(story, title, tr) {
       </figure>;
     })}</div>);
   };
-  story.forEach((item, i) => {
+  const place = (item, i) => {
     // an image may come in a version per language (imgDe), like the copy
     if (item.img && !item.width && !item.col) { run.push(tr(item.img, item.imgDe)); return; }
     flush();
@@ -425,7 +425,7 @@ function renderStory(story, title, tr) {
     </figure>);
     else if (item.linkedin) out.push(<LinkedInPost key={i} post={item.linkedin} tr={tr} />);
     // a fixed pair/trio of images on one row, held to a given width, outside the gallery flow
-    else if (item.row) out.push(<figure className={`case-row-figure${item.col ? ' case-on-grid' : ''}`} key={i} style={{ maxWidth: item.width ? `${item.width}px` : undefined, gridColumn: item.col }}>
+    else if (item.row) out.push(<figure className={`case-row-figure${item.col ? ' case-on-grid' : ''}`} key={i} style={{ maxWidth: item.width && !item.col ? `${item.width}px` : undefined, gridColumn: item.col }}>
       <div className={`case-row ${item.natural ? 'case-row-natural' : 'case-row-fixed'}${item.rounded ? ' case-row-rounded' : ''}`}
         style={{ gridTemplateColumns: `repeat(${item.row.length},1fr)` }}>
         {item.row.map((image) => <span className="case-image case-image-small" key={image}>
@@ -572,6 +572,15 @@ function renderStory(story, title, tr) {
         : <video src={asset(item.film)} poster={item.poster ? asset(item.poster) : undefined} controls playsInline preload="metadata" />}
       {item.caption && <figcaption>{tr(item.caption, item.captionDe)}</figcaption>}
     </figure>);
+  };
+  story.forEach((item, i) => {
+    const before = out.length;
+    place(item, i);
+    // { col } on any block: it takes those columns of the page's grid
+    // ("4 / span 6"), as wide as they are, its own held width dropped
+    const el = out[out.length - 1];
+    if (item.col && out.length > before && !String(el.props.className).includes('case-on-grid'))
+      out[out.length - 1] = React.cloneElement(el, { className: `${el.props.className ?? ''} case-on-grid`.trim(), style: { ...el.props.style, gridColumn: item.col, maxWidth: 'none' } });
   });
   flush();
   return out;

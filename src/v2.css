@@ -293,6 +293,9 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 .case.case .case-h2-sub { display:block; margin-top:.4em; font:400 var(--text-big)/1.05 var(--font); color:var(--ink); opacity:.55; }
 .case.case .case-h2-img { text-align:left; }
 .case.case .case-h2-img img { margin:0; }
+/* the hand-lettered chapter starts where the words do: on field 2 (column 4)
+   of the band's own width, which is the grid's */
+.case.case .case-h2-img img { margin-left:calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter)); }
 .case.case .case-story .case-h2 + .case-h2-img { border-top:0; padding-top:0; margin-top:0; }
 .case.case .case-divider { width:auto; margin:var(--half) calc(var(--pad) * -1) 0; padding:var(--half) var(--pad) 0; border-top:var(--rule); }
 .case.case .case-divider-close { border-top:0; }
@@ -323,9 +326,28 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 /* pictures placed on the grid ({ col } in the data): exactly as wide as
    their columns, at their own height; pairs and trios split their columns
    with the page's gutter, so each picture starts on a field line too */
-.case.case .case-on-grid { width:auto; max-width:none; margin:0; display:block; }
+.case.case .case-on-grid { width:auto; max-width:none; margin:0; }
+.case.case .case-image.case-on-grid { display:block; }
 .case.case .case-image.case-on-grid > img { display:block; width:100%; max-width:none; height:auto; max-height:none; }
 .case.case .case-on-grid .case-row { width:100%; gap:var(--gutter); align-items:start; }
+/* what else can sit on the grid: flush left in its columns, a gutter
+   between its parts, nothing centred inside */
+.case.case .case-on-grid { padding-left:0; padding-right:0; }
+.case.case .case-award.case-on-grid { align-items:flex-start; text-align:left; }
+.case.case .case-on-grid .case-boards { width:100%; gap:var(--gutter); }
+.case.case .case-on-grid .case-mails { width:100%; justify-content:start; }
+.case.case .case-on-grid :is(figcaption, .case-caption) { text-align:left; margin-left:0; margin-right:0; }
+.case.case .case-phone-up.case-on-grid, .case.case .case-phone-side.case-on-grid { width:auto; }
+.case.case .case-mark { margin:0; }
+@media (min-width: 641px) {
+  .case.case .case-phones.case-on-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--half) var(--gutter); }
+  .case.case .case-phones.case-on-grid .case-phone-p { align-items:flex-start; text-align:left; }
+}
+/* square corners: pictures, films, boards, frames and cards. The phones'
+   screens keep the curve of the glass they sit behind */
+.case.case :is(.case-image img, .case-film video, .case-video iframe, .video-facade, .case-board, .case-embed-frame,
+  .case-embed iframe, .case-embed-poster, .mail-fit, .li-card, .case-carousel-card, .case-flow li, .post-figure img) { border-radius:0; }
+.case.case :is(.case-row-rounded img, .mail-fit, .case-embed-frame) { box-shadow:none; }
 .case.case .case-text-link { color:var(--ink); text-decoration:underline var(--line); text-underline-offset:4px; }
 .case.case .case-text-link:hover, .case.case .post-source:hover {
   color:transparent; -webkit-text-fill-color:transparent;
@@ -388,6 +410,7 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
   .case.case .case-stats { grid-template-columns:1fr; }
   /* on a phone every placed picture takes the full width (inline placement) */
   .case.case .case-on-grid { grid-column:1 / -1 !important; }
+  .case.case .case-h2-img img { margin-left:0; }
   .case.case .post-body > *, .case.case .post-title :is(h1, .case-tagline) { grid-column:1 / -1; }
   .post-list .post-card { min-height:calc(var(--row) * 1.1); row-gap:6px; padding-top:20px; padding-bottom:20px; }
   .post-card-title { grid-column:1 / -1; }

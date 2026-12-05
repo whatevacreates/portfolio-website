@@ -729,7 +729,7 @@
     {
      "img": "/media/schole-ai-26s-logo-rationale.webp",
      "width": 740,
-     "rounded": true
+     "col": "4 / span 6"
     },
     {
      "row": [
@@ -737,10 +737,10 @@
       "/media/schole-ai-28b-logo-explorations.webp"
      ],
      "natural": true,
-     "rounded": true,
      "width": 900,
      "caption": "Early exploration: the progress curve on paper, and the directions tried before the final identity, including the terracotta it replaced.",
-     "captionDe": "Frühe Exploration: die Fortschrittskurve auf Papier und die Richtungen vor der finalen Identität, inklusive des Terrakotta, das sie ersetzt hat."
+     "captionDe": "Frühe Exploration: die Fortschrittskurve auf Papier und die Richtungen vor der finalen Identität, inklusive des Terrakotta, das sie ersetzt hat.",
+     "col": "1 / -1"
     },
     {
      "lead": "The final identity",
@@ -755,19 +755,19 @@
       "/media/schole-ai-145-logo-gradient-specs.webp"
      ],
      "natural": true,
-     "rounded": true,
      "width": 1100,
      "caption": "Construction grid and gradient specification.",
-     "captionDe": "Konstruktionsraster und Spezifikation des Verlaufs."
+     "captionDe": "Konstruktionsraster und Spezifikation des Verlaufs.",
+     "col": "1 / -1"
     },
     {
      "film": "/media/schole-ai-brand-film-30s.mp4",
      "poster": "/media/schole-ai-brand-film-30s-poster.jpg",
      "width": 980,
-     "rounded": true,
      "serifCaption": true,
      "caption": "The need to ask. The courage to try. The hunger to know more. The refusal to stay still. The power to keep moving forward. Every question is a beginning. Every mistake can become a lesson. Every aha moment marks progress. Learning what felt impossible yesterday. Bit by bit, every day, we become a little more like ourselves. More confident. More capable. More ready for what’s next. Is this drive what makes us human? Scholé. Find your path forward.",
-     "captionDe": "Das Bedürfnis zu fragen. Der Mut, es zu versuchen. Der Hunger, mehr zu wissen. Die Weigerung, stehen zu bleiben. Die Kraft, weiterzugehen. Jede Frage ist ein Anfang. Jeder Fehler kann zur Lektion werden. Jeder Aha-Moment ist ein Fortschritt. Lernen, was gestern noch unmöglich schien. Stück für Stück, jeden Tag, werden wir ein bisschen mehr wir selbst. Selbstbewusster. Fähiger. Bereiter für das, was kommt. Ist dieser Antrieb das, was uns menschlich macht? Scholé. Find your path forward."
+     "captionDe": "Das Bedürfnis zu fragen. Der Mut, es zu versuchen. Der Hunger, mehr zu wissen. Die Weigerung, stehen zu bleiben. Die Kraft, weiterzugehen. Jede Frage ist ein Anfang. Jeder Fehler kann zur Lektion werden. Jeder Aha-Moment ist ein Fortschritt. Lernen, was gestern noch unmöglich schien. Stück für Stück, jeden Tag, werden wir ein bisschen mehr wir selbst. Selbstbewusster. Fähiger. Bereiter für das, was kommt. Ist dieser Antrieb das, was uns menschlich macht? Scholé. Find your path forward.",
+     "col": "1 / -1"
     },
     {
      "heading": "Flagship launch:\nthe browser extension,\nSeptember 2026",
@@ -784,7 +784,8 @@
       "text": "Product Hunt · #1 Product of the Day · 24 September 2026",
       "textDe": "Product Hunt · #1 Product of the Day · 24. September 2026",
       "badge": "/media/product-hunt-badge.svg"
-     }
+     },
+     "col": "4 / span 6"
     },
     {
      "lead": "Challenge",
@@ -820,8 +821,8 @@
       "/media/schole-ai-127-hands-dirty-ad-next.webp",
       "/media/schole-ai-131-hands-dirty-celebration-v3.webp"
      ],
-     "rounded": true,
-     "natural": true
+     "natural": true,
+     "col": "4 / -1"
     },
     {
      "film": "/media/schole-ai-128-hands-dirty-film-crop.mp4",
@@ -829,7 +830,8 @@
      "frame": "phone",
      "fit": "contain",
      "loop": true,
-     "width": 420
+     "width": 420,
+     "col": "4 / span 3"
     },
     {
      "video": {
@@ -840,7 +842,8 @@
      "frame": "phone",
      "width": 900,
      "caption": "The launch film: 108 seconds, the real product inside the drawn world.",
-     "captionDe": "Der Launch-Film: 108 Sekunden, das echte Produkt in der gezeichneten Welt."
+     "captionDe": "Der Launch-Film: 108 Sekunden, das echte Produkt in der gezeichneten Welt.",
+     "col": "4 / -1"
     },
     {
      "boards": [
@@ -874,7 +877,8 @@
        "alt": "Get your hands dirty. Learn by building the real thing in your browser.",
        "altDe": "Get your hands dirty. Lerne, indem du das Echte baust, in deinem Browser."
       }
-     ]
+     ],
+     "col": "1 / -1"
     },
     {
      "lead": "The landing page",
@@ -888,7 +892,8 @@
      "poster": "/media/schole-ai-170-poster-learn-anywhere.webp",
      "frame": "monitor",
      "pageWidth": 1280,
-     "href": "https://schole.ai/learn-anywhere"
+     "href": "https://schole.ai/learn-anywhere",
+     "col": "1 / -1"
     },
     {
      "stats": [
@@ -929,7 +934,8 @@
        "button": "Add Olé to Chrome",
        "closing": "Roll up your sleeves. Olé has your back."
       }
-     ]
+     ],
+     "col": "4 / span 6"
     },
     {
      "linkedin": {
@@ -955,7 +961,8 @@
       "reposts": 7,
       "caption": "The celebration post on Scholé's LinkedIn page, the morning after the win: 280 reactions, 30 comments, 7 reposts.",
       "captionDe": "Der Celebration-Post auf Scholés LinkedIn-Seite, am Morgen nach dem Sieg: 280 Reaktionen, 30 Kommentare, 7 Reposts."
-     }
+     },
+     "col": "4 / span 6"
     },
     {
      "mark": true
@@ -975,7 +982,8 @@
      "embed": "/transformation-constellation/index.html",
      "poster": "/media/schole-ai-125-poster-constellation-film-2x.webp",
      "frame": "monitor",
-     "href": "https://try.schole.ai/transformation-constellation/"
+     "href": "https://try.schole.ai/transformation-constellation/",
+     "col": "1 / -1"
     },
     {
      "lead": "The ads",
@@ -1010,7 +1018,8 @@
        "insight": "Insight: under the upskilling talk sits a quieter worry: is my job changing under me?",
        "insightDe": "Insight: Unter dem Upskilling-Gerede sitzt eine leisere Sorge: Verändert sich mein Job unter mir?"
       }
-     ]
+     ],
+     "col": "4 / -1"
     },
     {
      "lead": "Why the email comes last",
@@ -1037,12 +1046,14 @@
        "closing": "Olé waited. Olé is patient.",
        "stars": true
       }
-     ]
+     ],
+     "col": "4 / span 6"
     },
     {
      "mark": true,
      "text": "Find your path forward.",
-     "textDe": "Find your path forward."
+     "textDe": "Find your path forward.",
+     "col": "4 / -1"
     }
    ],
    "tagline": "Shaping Scholé’s brand.\nLeading its launches.\nBuilding its marketing.",
