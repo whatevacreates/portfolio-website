@@ -94,7 +94,7 @@ function Work({ openProject }) {
     <Goosebumps>
       <div className="skin-grid grid">
         <div className="skin-copy" data-keep-clear>
-          <h1 className="skin-line">{tr(<>I make people get<br />what you do.<br />And care.</>, <>Ich sorge dafür, dass Menschen verstehen,<br />was du tust.<br />Und es ihnen wichtig ist.</>)}</h1>
+          <h1 className="skin-line">{tr(<>I make people get<br />what you do.<br />And care.</>, <>Ich sorge dafür, dass Menschen verstehen,<br />was Sie tun.<br />Und es ihnen wichtig ist.</>)}</h1>
         </div>
       </div>
       <div className="skin-portrait grid"><Portrait /></div>
@@ -725,12 +725,11 @@ const awards = [
   ['Shortlist', 'Shortlist', 'Futuwawa Creative', 'Futuwawa Creative'],
   ['2nd place, advertising competition', '2. Platz, Werbewettbewerb', 'Focus magazine', 'Magazin Focus'],
 ];
-// four photos, one per field across the page: [file number, alt, alt in German]
+// three photos, one per field in fields 2 to 4, under the words: [file number, alt, alt in German]
 const photos = [
   ['14', 'Eva on a morning in Chamonix', 'Eva an einem Morgen in Chamonix'],
   ['15', 'Eva snowboarding off a box and falling into the snow', 'Eva fällt beim Snowboarden von der Box in den Schnee'],
   ['17', 'Eva with her surfboard', 'Eva mit ihrem Surfbrett'],
-  ['16', 'Eva with one of her paintings', 'Eva mit einem ihrer Bilder'],
 ];
 
 function About() {
@@ -743,15 +742,15 @@ function About() {
     <Goosebumps>
       <div className="skin-grid grid">
         <div className="skin-copy" data-keep-clear>
-          <h1 className="skin-line">{tr(<>Hi, I’m Eva.<br />I lead brand and marketing,<br />from strategy to launch.</>, <>Hi, ich bin Eva.<br />Ich führe Marke und Marketing,<br />von der Strategie bis zum Launch.</>)}</h1>
+          <h1 className="skin-line">{tr(<>Hi, I’m Eva.<br />Brand, creative and marketing,<br />from strategy to launch.</>, <>Hi, ich bin Eva.<br />Marke, Kreation und Marketing,<br />von der Strategie bis zum Launch.</>)}</h1>
         </div>
       </div>
     </Goosebumps>
 
     <div className="about-list">
     {section('About', 'Über mich', <p className="about-intro">{tr(
-      'Ten years at TBWA, DDB and OLIVER taught me to make ideas people remember, for adidas, McDonald’s and Unilever. Then I learned to code. Now I lead brand and marketing at Scholé AI and take ideas from the first insight to the shipped product. Off the clock, I’m in the mountains or on the water.',
-        'Zehn Jahre bei TBWA, DDB und OLIVER haben mich gelehrt, Ideen zu machen, die man nicht vergisst, für adidas, McDonald’s und Unilever. Dann habe ich programmieren gelernt. Heute leite ich Marke und Marketing bei Scholé AI und bringe Ideen vom ersten Insight bis zum fertigen Produkt. Nach Feierabend bin ich in den Bergen oder auf dem Wasser.')}</p>)}
+      'I find the idea that makes people care about your brand, then shape it, direct it and build it. Once it’s out in the world, I watch how it performs and keep making it better. I’ve done this for global brands and for startups finding their voice. Off the clock, I’m in the mountains or on the water.',
+        'Ich finde die Idee, die Menschen für Ihre Marke begeistert, und dann gestalte, inszeniere und baue ich sie. Sobald sie in der Welt ist, beobachte ich, wie sie wirkt, und mache sie immer besser. Das habe ich für globale Marken getan und für Startups, die ihre Stimme finden. Nach Feierabend bin ich in den Bergen oder auf dem Wasser.')}</p>)}
 
     {section(null, null, photos.map(([n, alt, altDe]) => <img key={n} className="about-photo" src={asset(`/media/about-life-${n}.webp`)} alt={tr(alt, altDe)} loading="lazy" />), 'about-photos')}
 
@@ -793,7 +792,7 @@ function Footer() {
   return <Goosebumps as="footer" className="foot">
     <div className="foot-grid grid">
       <span data-keep-clear>© {new Date().getFullYear()} Eva Przybyla</span>
-      <a data-keep-clear href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'footer' })}>{tr('Tell me what you do. I’ll make people care.', 'Erzähl mir, was du machst. Ich sorge dafür, dass es Menschen berührt.')}<Pointer /></a>
+      <a data-keep-clear href="mailto:whatevacreates@gmail.com" onClick={() => track('contact_clicked', { method: 'email', from: 'footer' })}>{tr('Tell me what you do. I’ll make people care.', 'Erzählen Sie mir, was Sie tun. Ich sorge dafür, dass es Menschen berührt.')}<Pointer /></a>
     </div>
   </Goosebumps>;
 }
