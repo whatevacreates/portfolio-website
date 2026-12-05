@@ -415,11 +415,17 @@ function renderStory(story, title, tr) {
   };
   story.forEach((item, i) => {
     // an image may come in a version per language (imgDe), like the copy
-    if (item.img && !item.width) { run.push(tr(item.img, item.imgDe)); return; }
+    if (item.img && !item.width && !item.col) { run.push(tr(item.img, item.imgDe)); return; }
     flush();
-    if (item.linkedin) out.push(<LinkedInPost key={i} post={item.linkedin} tr={tr} />);
+    // { col }: placed on the page's 12 columns ("4 / span 6"), the picture
+    // as wide as its columns, so its edges land on the field lines
+    if (item.img && item.col) out.push(<figure className="case-image case-on-grid" key={i} style={{ gridColumn: item.col }}>
+      <img src={asset(tr(item.img, item.imgDe))} alt={`${title}, ${tr('project image', 'Projektbild')}`} loading="lazy" width={data.meta?.[item.img]?.w} height={data.meta?.[item.img]?.h} />
+      {item.caption && <figcaption className="case-caption">{tr(item.caption, item.captionDe)}</figcaption>}
+    </figure>);
+    else if (item.linkedin) out.push(<LinkedInPost key={i} post={item.linkedin} tr={tr} />);
     // a fixed pair/trio of images on one row, held to a given width, outside the gallery flow
-    else if (item.row) out.push(<figure className="case-row-figure" key={i} style={{ maxWidth: item.width ? `${item.width}px` : undefined }}>
+    else if (item.row) out.push(<figure className={`case-row-figure${item.col ? ' case-on-grid' : ''}`} key={i} style={{ maxWidth: item.width ? `${item.width}px` : undefined, gridColumn: item.col }}>
       <div className={`case-row ${item.natural ? 'case-row-natural' : 'case-row-fixed'}${item.rounded ? ' case-row-rounded' : ''}`}
         style={{ gridTemplateColumns: `repeat(${item.row.length},1fr)` }}>
         {item.row.map((image) => <span className="case-image case-image-small" key={image}>

@@ -1063,9 +1063,9 @@
     "/media/team-nl-06-sijnke-busstop.webp",
     "/media/team-nl-07-691c8859553563-5a29506aedcf1.webp",
     "/media/team-nl-08-24176864-1920336834951998-1907727876827377594-n.webp",
-    "/media/team-nl-09-visual-champions-trophy-bob-de-voogd-1500c1000.webp",
-    "/media/team-nl-10-114033-teamnl-co-zo-doen-we-dat09-6046x6330-10prct-v4-.webp",
-    "/media/team-nl-11-poster-2.webp",
+    "/media/team-nl-10-posters-a.webp",
+    "/media/team-nl-10-posters-b.webp",
+    "/media/team-nl-11-poster.webp",
     "/media/team-nl-12-sijnke.webp",
     "/media/team-nl-13-volleyball.webp",
     "/media/team-nl-14-detail-a.webp",
@@ -1074,7 +1074,9 @@
     "/media/team-nl-17-114033-banner-hockeyrun-728x90-v2.webp",
     "/media/team-nl-18-9-plus-logo-1.webp",
     "/media/team-nl-19-114317-banner-teamnl-300x600-v3.webp",
-    "/media/team-nl-20-ezgif-4-b86755396a.webp",
+    "/media/team-nl-20-medal-alarm-a.webp",
+    "/media/team-nl-20-medal-alarm-b.webp",
+    "/media/team-nl-20-medal-alarm-c.webp",
     "/media/team-nl-21-screen-shot-2019-04-03-at-21-22-47.webp"
    ],
    "videos": [
@@ -1086,7 +1088,8 @@
    ],
    "story": [
     {
-     "img": "/media/team-nl-02-team-nl-header-v2.webp"
+     "img": "/media/team-nl-02-team-nl-header-v2.webp",
+     "col": "1 / -1"
     },
     {
      "text": "We were faced with many constraints, including budget and assets. But nothing could stop us. Because we couldn't shoot any new material, we came up with the solution to cut athletes out of the old, already shot footage. We created a dynamic, powerful world, with camera panning from left to right. Athletes interact with the key words, showing how they do it by smashing the ZO DOEN WE DAT lockup mercilessly.",
@@ -1122,7 +1125,8 @@
      }
     },
     {
-     "img": "/media/team-nl-03-screen-shot-2018-07-30-at-12-01-32.webp"
+     "img": "/media/team-nl-03-screen-shot-2018-07-30-at-12-01-32.webp",
+     "col": "1 / -1"
     },
     {
      "quote": "We win far too often for a country our size. We are headstrong, fearless and full of confidence. We are TeamNL, and this is how we do it!",
@@ -1133,60 +1137,76 @@
      "textDe": "Das ist das allererste grobe Storyboard-Konzept, das ich für den Film gezeichnet habe, dazu ein paar Style-Frames von mir."
     },
     {
-     "img": "/media/team-nl-04-first-storyboard.webp"
+     "img": "/media/team-nl-04-first-storyboard.webp",
+     "col": "1 / -1"
     },
     {
-     "img": "/media/team-nl-05-style-frame.webp"
+     "img": "/media/team-nl-05-style-frame.webp",
+     "col": "4 / span 6"
     },
     {
      "text": "After making the brand clip we translated the power of ZO DOEN WE DAT into the print.",
      "textDe": "Nach dem Markenfilm übersetzten wir die Kraft von ZO DOEN WE DAT in den Print."
     },
     {
-     "img": "/media/team-nl-06-sijnke-busstop.webp"
+     "img": "/media/team-nl-06-sijnke-busstop.webp",
+     "col": "4 / span 6"
     },
     {
-     "img": "/media/team-nl-07-691c8859553563-5a29506aedcf1.webp"
+     "img": "/media/team-nl-07-691c8859553563-5a29506aedcf1.webp",
+     "col": "1 / -1"
     },
     {
-     "img": "/media/team-nl-08-24176864-1920336834951998-1907727876827377594-n.webp"
+     "img": "/media/team-nl-08-24176864-1920336834951998-1907727876827377594-n.webp",
+     "col": "4 / span 6"
     },
     {
-     "img": "/media/team-nl-09-visual-champions-trophy-bob-de-voogd-1500c1000.webp"
+     "row": [
+      "/media/team-nl-10-posters-a.webp",
+      "/media/team-nl-10-posters-b.webp"
+     ],
+     "natural": true,
+     "col": "1 / -1"
     },
     {
-     "img": "/media/team-nl-10-114033-teamnl-co-zo-doen-we-dat09-6046x6330-10prct-v4-.webp"
+     "img": "/media/team-nl-11-poster.webp",
+     "col": "4 / span 6"
     },
     {
-     "img": "/media/team-nl-11-poster-2.webp"
+     "img": "/media/team-nl-12-sijnke.webp",
+     "col": "1 / -1"
     },
     {
-     "img": "/media/team-nl-12-sijnke.webp"
+     "row": [
+      "/media/team-nl-13-volleyball.webp",
+      "/media/team-nl-14-detail-a.webp"
+     ],
+     "natural": true,
+     "col": "1 / -1"
     },
     {
-     "img": "/media/team-nl-13-volleyball.webp"
+     "img": "/media/team-nl-15-close-up.webp",
+     "col": "1 / -1"
     },
     {
-     "img": "/media/team-nl-14-detail-a.webp"
-    },
-    {
-     "img": "/media/team-nl-15-close-up.webp"
-    },
-    {
-     "img": "/media/team-nl-16-wij-gaan-vlammen.webp"
+     "img": "/media/team-nl-16-wij-gaan-vlammen.webp",
+     "col": "1 / -1"
     },
     {
      "text": "The campaign was also present in digital and social media.",
      "textDe": "Die Kampagne war auch digital und in Social Media präsent."
     },
     {
-     "img": "/media/team-nl-17-114033-banner-hockeyrun-728x90-v2.webp"
+     "img": "/media/team-nl-17-114033-banner-hockeyrun-728x90-v2.webp",
+     "col": "4 / span 6"
     },
     {
-     "img": "/media/team-nl-18-9-plus-logo-1.webp"
-    },
-    {
-     "img": "/media/team-nl-19-114317-banner-teamnl-300x600-v3.webp"
+     "row": [
+      "/media/team-nl-18-9-plus-logo-1.webp",
+      "/media/team-nl-19-114317-banner-teamnl-300x600-v3.webp"
+     ],
+     "natural": true,
+     "col": "4 / span 6"
     },
     {
      "heading": "Medal alarm",
@@ -1201,10 +1221,17 @@
      "textDe": "Wir haben den Medal Alarm gebaut! Er ging auf den Handys der TeamNL-App-Nutzer los, auf digitalen Abris in niederländischen Städten und in Social Media."
     },
     {
-     "img": "/media/team-nl-20-ezgif-4-b86755396a.webp"
+     "row": [
+      "/media/team-nl-20-medal-alarm-a.webp",
+      "/media/team-nl-20-medal-alarm-b.webp",
+      "/media/team-nl-20-medal-alarm-c.webp"
+     ],
+     "natural": true,
+     "col": "4 / -1"
     },
     {
-     "img": "/media/team-nl-21-screen-shot-2019-04-03-at-21-22-47.webp"
+     "img": "/media/team-nl-21-screen-shot-2019-04-03-at-21-22-47.webp",
+     "col": "1 / -1"
     }
    ],
    "cardTitle": "TeamNL — Zo Doen We Dat!",
@@ -3563,6 +3590,33 @@
   "/media/mcwalk-03-mcwalk-road-de.webp": {
    "w": 1734,
    "h": 1074
+  },
+  "/media/team-nl-10-posters-a.webp": {
+   "w": 677,
+   "h": 711
+  },
+  "/media/team-nl-10-posters-b.webp": {
+   "w": 888,
+   "h": 711
+  },
+  "/media/team-nl-11-poster.webp": {
+   "w": 1035,
+   "h": 1408
+  },
+  "/media/team-nl-20-medal-alarm-a.webp": {
+   "w": 236,
+   "h": 419,
+   "animated": true
+  },
+  "/media/team-nl-20-medal-alarm-b.webp": {
+   "w": 237,
+   "h": 419,
+   "animated": true
+  },
+  "/media/team-nl-20-medal-alarm-c.webp": {
+   "w": 236,
+   "h": 419,
+   "animated": true
   }
  }
 }
