@@ -264,7 +264,7 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 .case.case .case-title { margin:0 calc(var(--pad) * -1); padding:var(--row) var(--pad) var(--row); border-bottom:var(--rule); align-items:start; }
 .case.case .case-title h1 { grid-column:4 / -1; margin:0; max-width:none;
   font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; text-wrap:balance; }
-.case.case .case-logo img { width:clamp(220px, 30vw, 460px); margin-bottom:.35em; }
+.case.case .case-logo img { width:clamp(220px, 30vw, 460px); margin-bottom:.8em; }
 .case.case .case-tagline, .case.case .case-tagline--stacked { grid-column:4 / -1; justify-self:start; text-align:left; margin:0; max-width:none;
   font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; color:var(--ink); opacity:.55; text-wrap:balance; }
 .case.case .case-description { grid-column:4 / span 6; max-width:none; margin:var(--half) 0 0;
@@ -293,6 +293,10 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
   padding:var(--half) var(--pad) 0 calc(var(--pad) + (100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
   font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; color:var(--ink); text-align:left; }
 .case.case .case-story .case-h2:first-child { margin-top:0; }
+/* a story that follows the title straight away: the title's rule is already
+   the chapter's rule, so no second line and no empty band between the two */
+.case.case .case-title + .case-story { margin-top:0; }
+.case.case .case-title + .case-story > .case-h2:first-child { border-top:0; }
 .case.case .case-h2-sub { display:block; margin-top:.4em; font:400 var(--text-big)/1.05 var(--font); color:var(--ink); opacity:.55; }
 .case.case .case-h2-img { text-align:left; }
 .case.case .case-h2-img img { margin:0; }
