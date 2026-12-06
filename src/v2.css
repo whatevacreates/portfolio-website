@@ -16,6 +16,12 @@
      grid and renders exactly the same width everywhere */
   --line:1px;
   --rule:var(--line) solid var(--ink);
+  /* an object lying on the paper (a phone, a printed card, an email, a
+     cut-out): lit from above, so its shadow falls down. Three layers, the way
+     a real one does: tight and dark where it touches, a soft middle, and a
+     wide faint spread. Black, so it shows on the black paper */
+  --lift:drop-shadow(0 1px 1px rgba(0,0,0,.6)) drop-shadow(0 6px 8px rgba(0,0,0,.45)) drop-shadow(0 22px 32px rgba(0,0,0,.55));
+  --lift-box:0 1px 1px rgba(0,0,0,.6), 0 6px 8px rgba(0,0,0,.45), 0 22px 32px rgba(0,0,0,.55);
   /* the Swiss grid: 12 columns, read as 4 equal fields of 3 (starting on
      columns 1, 4, 7, 10). Every item starts on a field line, so the space
      between items is always the same. One module height (a row) builds
@@ -119,7 +125,7 @@ body { background:var(--paper); color:var(--ink); font-family:var(--font); }
 .face-front > span { grid-column:span 3; text-wrap:pretty; }
 /* under the client's name: who they are, in the same words, dimmer */
 .row-client-note { display:block; opacity:.55; }
-button.face-front { cursor:pointer; }
+.cube-row, button.face-front { cursor:pointer; }
 button.face-front:focus-visible { outline:var(--line) solid var(--ink); outline-offset:-8px; }
 
 /* the click: the box that turns the case page round to the front; its lines
@@ -259,13 +265,13 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
   font:inherit; text-transform:none; letter-spacing:0; color:var(--ink); padding:0; }
 .case-back .pointer.pointer, .next-button .pointer.pointer { height:.62em; }
 
-/* the title: the skin's words, at its size, from field 2 to the edge;
-   the write-up under it on the same line */
-.case.case .case-title { margin:0 calc(var(--pad) * -1); padding:var(--row) var(--pad) var(--row); border-bottom:var(--rule); align-items:start; }
-.case.case .case-title h1 { grid-column:4 / -1; margin:0; max-width:none;
+/* the title: the skin's words, at its size, from field 1 over nine columns;
+   the write-up under it from field 2 */
+.case.case .case-title { margin:0 calc(var(--pad) * -1); padding:var(--row) var(--pad) var(--half); border-bottom:var(--rule); align-items:start; }
+.case.case .case-title h1 { grid-column:1 / span 9; margin:0; max-width:none;
   font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; text-wrap:balance; }
-.case.case .case-logo img { width:clamp(220px, 30vw, 460px); margin-bottom:.8em; }
-.case.case .case-tagline, .case.case .case-tagline--stacked { grid-column:4 / -1; justify-self:start; text-align:left; margin:0; max-width:none;
+.case.case .case-logo img { width:clamp(220px, 30vw, 460px); margin-bottom:.35em; }
+.case.case .case-tagline, .case.case .case-tagline--stacked { grid-column:1 / span 9; justify-self:start; text-align:left; margin:0; max-width:none;
   font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; color:var(--ink); opacity:.55; text-wrap:balance; }
 .case.case .case-description { grid-column:4 / span 6; max-width:none; margin:var(--half) 0 0;
   font:400 var(--text)/1.45 var(--font); color:var(--ink); text-wrap:pretty; }
@@ -285,24 +291,30 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 /* quotes run long here: the body size, full ink, the one closing mark big */
 .case.case .case-quote { font:400 var(--text)/1.45 var(--font); color:var(--ink); text-wrap:pretty; }
 .case.case .case-mark-text { grid-column:4 / -1; font:400 var(--text-big)/1.1 var(--font); letter-spacing:-0.01em; color:var(--ink); text-wrap:pretty; }
-/* a chapter: its own band, a rule edge to edge over it, the title from field 2
-   (column 4) like every other word on the page: the band's left padding is the
-   page margin plus three columns and three gutters of the grid's own width */
-.case.case .case-story .case-h2, .case.case .case-story .case-h2-after-mark { grid-column:1 / -1; width:auto; max-width:none;
-  margin:var(--half) calc(var(--pad) * -1) 0; border-top:var(--rule);
-  padding:var(--half) var(--pad) 0 calc(var(--pad) + (100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
-  font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; color:var(--ink); text-align:left; }
+.case.case .case-story { container-type:inline-size; }
+/* a chapter: built like an About row. A rule edge to edge over it, the
+   title in field 1, and its first words beside it from field 2, sharing a
+   first baseline; the rest of the chapter follows under the words */
+.case.case .case-story .case-h2, .case.case .case-story .case-h2-after-mark { grid-column:1 / span 3; width:auto; max-width:none;
+  position:relative; margin:var(--half) 0 0; padding:var(--half) 0 0; border-top:0; align-self:baseline;
+  font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; color:var(--ink); text-align:left; text-wrap:balance; }
+.case.case .case-story .case-h2::before { content:''; position:absolute; top:0; left:calc(var(--pad) * -1);
+  width:calc(100cqw + var(--pad) * 2); border-top:var(--rule); }
+.case.case .case-story .case-h2 + * { align-self:baseline; }
+/* the first chapter opens right under the title band: its rule is the band's */
+.case.case .case-story:has(> .case-h2:first-child) { margin-top:0; }
 .case.case .case-story .case-h2:first-child { margin-top:0; }
-/* a story that follows the title straight away: the title's rule is already
-   the chapter's rule, so no second line and no empty band between the two */
-.case.case .case-title + .case-story { margin-top:0; }
-.case.case .case-title + .case-story > .case-h2:first-child { border-top:0; }
+.case.case .case-story .case-h2:first-child::before, .case.case .case-story .case-h2-after-mark::before { display:none; }
+/* a chapter under the constellation mark: the mark's band is its rule, so
+   the title follows straight under the mark */
+.case.case .case-story .case-h2-after-mark { margin-top:0; padding-top:0; }
 .case.case .case-h2-sub { display:block; margin-top:.4em; font:400 var(--text-big)/1.05 var(--font); color:var(--ink); opacity:.55; }
-.case.case .case-h2-img { text-align:left; }
+/* the hand-lettered chapter title sits beside the typed one, from field 2,
+   tops level */
+.case.case .case-story .case-h2:has(+ .case-h2-img) { align-self:start; }
+.case.case .case-story .case-h2.case-h2-img { grid-column:4 / -1; align-self:start; margin:var(--half) 0 0; padding:var(--half) 0 0; text-align:left; }
+.case.case .case-story .case-h2.case-h2-img::before { display:none; }
 .case.case .case-h2-img img { margin:0; }
-/* the hand-lettered chapter starts where the words do: the band's padding
-   already puts it on field 2 */
-.case.case .case-story .case-h2 + .case-h2-img { border-top:0; padding-top:0; margin-top:0; }
 .case.case .case-divider { width:auto; margin:var(--half) calc(var(--pad) * -1) 0; padding:var(--half) var(--pad) 0; border-top:var(--rule); }
 .case.case .case-divider-close { border-top:0; }
 .case.case .case-story .case-divider:first-child { margin-top:0; }
@@ -325,6 +337,52 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 /* every picture framed in one line of ink, like the rules on the page;
    drawn outside the picture, so nothing of it is covered */
 .case.case .case-image img { outline:var(--rule); outline-offset:0; }
+/* ...and its top and bottom lines run on, edge to edge across the page, like
+   the page's rules: a 1px border image pushed out sideways (it only paints,
+   so it never widens the page), lying exactly on the frame's own line, never
+   on the picture. Films and their posters get the same frame */
+.case.case :is(.case-image img, .case-film video, .case-video :is(.video-facade, video, iframe)) {
+  outline:var(--rule); outline-offset:0;
+  border:0 solid transparent;
+  border-image:linear-gradient(var(--ink), var(--ink)) 1 / var(--line) 0 / var(--line) 100vw; }
+/* pictures side by side: the lines belong to the row, not to each picture,
+   so a shorter picture's line never runs across its taller neighbour. One
+   line along their shared top, one under the tallest; each picture keeps
+   its frame */
+.case.case .case-row > .case-image img { border-image:none; }
+.case.case .case-row { border:0 solid transparent;
+  border-image:linear-gradient(var(--ink), var(--ink)) 1 / var(--line) 0 / var(--line) 100vw; }
+/* a film waiting under its poster: the poster lies over it until the tap */
+.case.case .case-video-film { position:relative; }
+.case.case .case-video-film video { background:#000; }
+.case.case .case-video-film .video-facade { position:absolute; inset:0; height:100%; }
+/* a picture cut out of its background lies on the paper: no frame, no lines,
+   a soft shadow under it so it reads as its own sheet */
+.case.case .ph-screen-side .case-video :is(.video-facade, video, iframe) { outline:0; border-image:none; }
+.case.case .case-image.case-cutout img { outline:0; border-image:none; filter:var(--lift); }
+/* the mockups are objects on the paper too: one shadow for all of them. The
+   phones' frame photo carries no shadow of its own (-clean), so this is the
+   only one; cards and windows (square) take it as a box shadow */
+.case.case :is(.ig-phone, .ig-phone-side) { filter:var(--lift); }
+/* the old purple "stand" under the sideways phone was a shadow for white
+   paper: the phone's own shadow replaces it */
+.case.case .case-phone-stand { display:none; }
+/* printed cards (85 × 55 mm) lying loose on the paper: four in a row, one
+   per field, so each starts on a field line and is about a real card's size
+   on screen. The corners are cut round (4 % / 6.2 %: the cards' own radius);
+   the board is uncoated, so a fine grain lies over the print and the light
+   falls softly from the top left; the card's shadow is the paper objects' one */
+.case.case .case-print-cards { margin:0; }
+.case.case .print-cards { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:var(--gutter); padding-bottom:var(--gutter); }
+.case.case .print-card { position:relative; aspect-ratio:85 / 55; border-radius:4% / 6.2%; overflow:hidden; isolation:isolate;
+  box-shadow:var(--lift-box); }
+.case.case .print-card img { display:block; width:100%; height:100%; object-fit:cover; }
+.case.case .print-card::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.5; mix-blend-mode:multiply;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.52  0 0 0 0 0.5  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>") 0 0 / 120px 120px; }
+.case.case .print-card::after { content:''; position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(155deg, rgba(255,255,255,.12), rgba(255,255,255,0) 40%, rgba(0,0,0,0) 70%, rgba(0,0,0,.07)); }
+@media (max-width: 900px) { .case.case .print-cards { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+.case.case :is(.mail-fit, .li-card, .case-embed-frame) { box-shadow:var(--lift-box); }
 /* a single picture: its box hugs the picture (a tall one is held to the
    screen's height), so the line runs round the picture, not the column */
 .case.case .case-image:not(.case-image-small) { display:flex; flex-wrap:wrap; justify-content:center; }
@@ -344,6 +402,9 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 .case.case .case-on-grid .case-mails { width:100%; justify-content:start; }
 .case.case .case-on-grid :is(figcaption, .case-caption) { text-align:left; margin-left:0; margin-right:0; }
 .case.case .case-phone-up.case-on-grid, .case.case .case-phone-side.case-on-grid { width:auto; }
+/* an upright phone on the grid: as wide as its columns, but never taller than
+   the window, so the whole film is always in view (645 × 1035: the frame photo) */
+.case.case .case-phone-up.case-on-grid .ig-phone { width:min(100%, calc(92vh * 645 / 1035)); }
 .case.case .case-mark { margin:0; }
 @media (min-width: 641px) {
   .case.case .case-phones.case-on-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--half) var(--gutter); }
@@ -353,7 +414,7 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
    screens keep the curve of the glass they sit behind */
 .case.case :is(.case-image img, .case-film video, .case-video iframe, .video-facade, .case-board, .case-embed-frame,
   .case-embed iframe, .case-embed-poster, .mail-fit, .li-card, .case-carousel-card, .case-flow li, .post-figure img) { border-radius:0; }
-.case.case :is(.case-row-rounded img, .mail-fit, .case-embed-frame) { box-shadow:none; }
+.case.case .case-row-rounded img { box-shadow:none; }
 .case.case .case-text-link { color:var(--ink); text-decoration:underline var(--line); text-underline-offset:4px; }
 .case.case .case-text-link:hover, .case.case .post-source:hover {
   color:transparent; -webkit-text-fill-color:transparent;
@@ -416,8 +477,7 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
   .case.case .case-stats { grid-template-columns:1fr; }
   /* on a phone every placed picture takes the full width (inline placement) */
   .case.case .case-on-grid { grid-column:1 / -1 !important; }
-  .case.case .case-h2-img img { margin-left:0; }
-  .case.case .case-story :is(.case-h2, .case-h2-after-mark) { padding-left:var(--pad); }
+  .case.case .case-story .case-h2, .case.case .case-story .case-h2.case-h2-img { grid-column:1 / -1; }
   .case.case .post-body > *, .case.case .post-title :is(h1, .case-tagline) { grid-column:1 / -1; }
   .post-list .post-card { min-height:calc(var(--row) * 1.1); row-gap:6px; padding-top:20px; padding-bottom:20px; }
   .post-card-title { grid-column:1 / -1; }

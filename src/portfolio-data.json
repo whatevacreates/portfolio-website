@@ -187,11 +187,28 @@
      "textDe": "Visitenkarten und Geschenk-Lektionskarten: Ein QR-Code auf der Rückseite öffnet eine Lektion, die für die Person gemacht ist, die sie bekommt. Der Stand bei Learning Technologies London und das Team-Shirt, mein Konzept und Design, produziert mit einer Londoner Agentur."
     },
     {
-     "row": [
-      "/media/schole-ai-98m-business-cards-marble.webp",
-      "/media/schole-ai-99m-gift-lesson-cards-marble.webp"
-     ],
-     "rounded": true
+     "cards": [
+      {
+       "img": "/media/schole-ai-98f-business-card-eva-flat.webp",
+       "alt": "Business card, front: Eva Przybyła, Creative & Marketing Lead",
+       "altDe": "Visitenkarte, Vorderseite: Eva Przybyła, Creative & Marketing Lead"
+      },
+      {
+       "img": "/media/schole-ai-46g-business-card-back-film-gradient.webp",
+       "alt": "Business card, back: Find your path forward, and the Scholé AI logo",
+       "altDe": "Visitenkarte, Rückseite: Find your path forward und das Scholé-AI-Logo"
+      },
+      {
+       "img": "/media/schole-ai-99f-gift-card-flat.webp",
+       "alt": "Gift-lesson card: scan the QR code for a lesson we've gifted to you",
+       "altDe": "Geschenk-Lektionskarte: QR-Code für eine geschenkte Lektion"
+      },
+      {
+       "img": "/media/schole-ai-46g-business-card-back-film-gradient.webp",
+       "alt": "Gift-lesson card, the other side: the Scholé AI logo",
+       "altDe": "Geschenk-Lektionskarte, die andere Seite: das Scholé-AI-Logo"
+      }
+     ]
     },
     {
      "row": [
@@ -475,7 +492,7 @@
      "frame": "phone",
      "fit": "contain",
      "loop": true,
-     "width": 420
+     "width": 640
     },
     {
      "video": {
@@ -770,6 +787,33 @@
      "col": "1 / -1"
     },
     {
+     "cards": [
+      {
+       "img": "/media/schole-ai-98f-business-card-eva-flat.webp",
+       "alt": "Business card, front: Eva Przybyła, Creative & Marketing Lead",
+       "altDe": "Visitenkarte, Vorderseite: Eva Przybyła, Creative & Marketing Lead"
+      },
+      {
+       "img": "/media/schole-ai-46g-business-card-back-film-gradient.webp",
+       "alt": "Business card, back: Find your path forward, and the Scholé AI logo",
+       "altDe": "Visitenkarte, Rückseite: Find your path forward und das Scholé-AI-Logo"
+      },
+      {
+       "img": "/media/schole-ai-99f-gift-card-flat.webp",
+       "alt": "Gift-lesson card: scan the QR code for a lesson we've gifted to you",
+       "altDe": "Geschenk-Lektionskarte: QR-Code für eine geschenkte Lektion"
+      },
+      {
+       "img": "/media/schole-ai-46g-business-card-back-film-gradient.webp",
+       "alt": "Gift-lesson card, the other side: the Scholé AI logo",
+       "altDe": "Geschenk-Lektionskarte, die andere Seite: das Scholé-AI-Logo"
+      }
+     ],
+     "caption": "Business cards and gift-lesson cards: a QR code opens a lesson made for the person who receives it.",
+     "captionDe": "Visitenkarten und Geschenk-Lektionskarten: Ein QR-Code öffnet eine Lektion, die für die Person gemacht ist, die sie bekommt.",
+     "col": "1 / -1"
+    },
+    {
      "heading": "Flagship launch:\nthe browser extension,\nSeptember 2026",
      "headingDe": "Flagship-Launch:\ndie Browser-Erweiterung,\nSeptember 2026"
     },
@@ -830,8 +874,8 @@
      "frame": "phone",
      "fit": "contain",
      "loop": true,
-     "width": 420,
-     "col": "4 / span 3"
+     "width": 640,
+     "col": "4 / span 6"
     },
     {
      "video": {
@@ -1062,9 +1106,10 @@
   {
    "slug": "team-nl",
    "title": "This is how we do it!",
+   "titleDe": "So machen wir das!",
    "client": "TeamNL",
    "category": "Brand campaign",
-   "description": "This is how we do it! CLIENT: TeamNL PROBLEM: Many people in the Netherlands did not know that Dutch Olympians are united under the umbrella of TeamNL. Our task was to create a brand campaign to enhance the image of TeamNL. We had to build the brand. IDEA: Use one powerful statement, ZO DOEN WE DAT / THIS IS HOW WE DO IT, to show how they do it. MY ROLE: concept + art direction + design",
+   "description": "This is how we do it! CLIENT: TeamNL PROBLEM: Many people in the Netherlands did not know that Dutch Olympians are united under the umbrella of TeamNL. Our task was to create a brand campaign to enhance the image of TeamNL. We had to build the brand. IDEA: Use one powerful statement, THIS IS HOW WE DO IT, to show how they do it. MY ROLE: concept + art direction + design",
    "images": [
     "/media/team-nl-01-zo-doen-we-dat3.webp",
     "/media/team-nl-02-team-nl-header-v2.webp",
@@ -1093,8 +1138,9 @@
    "videos": [
     {
      "id": "4pUNqdjT8tU",
-     "title": "TeamNL: Zo doen we dat",
-     "poster": "/media/posters/4pUNqdjT8tU.jpg"
+     "title": "TeamNL: This is how we do it",
+     "film": "/media/team-nl-zo-doen-we-dat.mp4",
+     "poster": "/media/team-nl-zo-doen-we-dat-poster.jpg"
     }
    ],
    "story": [
@@ -1103,8 +1149,8 @@
      "col": "1 / -1"
     },
     {
-     "text": "We were faced with many constraints, including budget and assets. But nothing could stop us. Because we couldn't shoot any new material, we came up with the solution to cut athletes out of the old, already shot footage. We created a dynamic, powerful world, with camera panning from left to right. Athletes interact with the key words, showing how they do it by smashing the ZO DOEN WE DAT lockup mercilessly.",
-     "textDe": "Wir standen vor vielen Einschränkungen, von Budget bis Material. Aber nichts konnte uns aufhalten. Da wir kein neues Material drehen konnten, kamen wir auf die Lösung, die Athleten aus bereits gedrehtem Footage auszuschneiden. Wir schufen eine dynamische, kraftvolle Welt mit einem Kameraschwenk von links nach rechts. Die Athleten interagierten mit Schlagworten und zeigten „wie sie es machen“, indem sie das Zo-doen-we-dat-Lockup gnadenlos zertrümmerten."
+     "text": "We were faced with many constraints, including budget and assets. But nothing could stop us. Because we couldn't shoot any new material, we came up with the solution to cut athletes out of the old, already shot footage. We created a dynamic, powerful world, with camera panning from left to right. Athletes interact with the key words, showing how they do it by smashing the THIS IS HOW WE DO IT lockup mercilessly.",
+     "textDe": "Wir standen vor vielen Einschränkungen, von Budget bis Material. Aber nichts konnte uns aufhalten. Da wir kein neues Material drehen konnten, kamen wir auf die Lösung, die Athleten aus bereits gedrehtem Footage auszuschneiden. Wir schufen eine dynamische, kraftvolle Welt mit einem Kameraschwenk von links nach rechts. Die Athleten interagierten mit Schlagworten und zeigten „wie sie es machen“, indem sie den Schriftzug SO MACHEN WIR DAS gnadenlos zertrümmerten."
     },
     {
      "lead": "Recognition",
@@ -1131,8 +1177,9 @@
     {
      "video": {
       "id": "4pUNqdjT8tU",
-      "title": "TeamNL: Zo doen we dat",
-      "poster": "/media/posters/4pUNqdjT8tU.jpg"
+      "title": "TeamNL: This is how we do it",
+      "film": "/media/team-nl-zo-doen-we-dat.mp4",
+      "poster": "/media/team-nl-zo-doen-we-dat-poster.jpg"
      }
     },
     {
@@ -1152,12 +1199,13 @@
      "col": "1 / -1"
     },
     {
-     "img": "/media/team-nl-05-style-frame.webp",
-     "col": "4 / span 6"
+     "img": "/media/team-nl-05-style-frame-cutout.webp",
+     "col": "4 / span 6",
+     "cutout": true
     },
     {
-     "text": "After making the brand clip we translated the power of ZO DOEN WE DAT into the print.",
-     "textDe": "Nach dem Markenfilm übersetzten wir die Kraft von ZO DOEN WE DAT in den Print."
+     "text": "After making the brand clip we translated the power of THIS IS HOW WE DO IT into the print.",
+     "textDe": "Nach dem Markenfilm übersetzten wir die Kraft von SO MACHEN WIR DAS in den Print."
     },
     {
      "img": "/media/team-nl-06-sijnke-busstop.webp",
@@ -1245,9 +1293,9 @@
      "col": "1 / -1"
     }
    ],
-   "cardTitle": "TeamNL — Zo Doen We Dat!",
+   "cardTitle": "TeamNL — This Is How We Do It!",
    "label": "Integrated campaign · Brand strategy · Creative direction",
-   "descriptionDe": "This is how we do it! KUNDE: TeamNL PROBLEM: Viele Menschen in den Niederlanden wussten nicht, dass die niederländischen Olympioniken unter dem Dach von TeamNL vereint sind. Unsere Aufgabe war eine Markenkampagne, die das Image von TeamNL stärkt. Wir mussten die Marke aufbauen. IDEE: Das kraftvolle Statement ZO DOEN WE DAT / SO MACHEN WIR DAS zeigt, wie sie es machen. MEINE ROLLE: Konzept + Art Direction + Design",
+   "descriptionDe": "So machen wir das! KUNDE: TeamNL PROBLEM: Viele Menschen in den Niederlanden wussten nicht, dass die niederländischen Olympioniken unter dem Dach von TeamNL vereint sind. Unsere Aufgabe war eine Markenkampagne, die das Image von TeamNL stärkt. Wir mussten die Marke aufbauen. IDEE: Das kraftvolle Statement SO MACHEN WIR DAS zeigt, wie sie es machen. MEINE ROLLE: Konzept + Art Direction + Design",
    "categoryDe": "Markenkampagne"
   },
   {
@@ -2101,6 +2149,10 @@
   "/media/team-nl-05-style-frame.webp": {
    "w": 1582,
    "h": 1549
+  },
+  "/media/team-nl-05-style-frame-cutout.webp": {
+   "w": 1299,
+   "h": 1401
   },
   "/media/team-nl-06-sijnke-busstop.webp": {
    "w": 1600,

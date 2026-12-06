@@ -150,22 +150,55 @@ function layoutGallery(images) {
   return blocks;
 }
 
-// a self-hosted film behind the same poster-and-play facade as the YouTube embeds:
-// nothing loads until the click, and the native controls only appear once it plays
-function FilmPlayer({ film, poster, title }) {
+// on a phone, a landscape film turns sideways and fills the screen. Called
+// from the tap itself: browsers only allow full screen from a user's gesture.
+// Android: full screen, then the screen locked to landscape. iPhone: its own
+// full-screen player (it turns with the phone; Safari can't force the turn)
+const isPhone = () => matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+function playFullscreen(video) {
+  if (video.requestFullscreen) {
+    video.requestFullscreen({ navigationUI: 'hide' })
+      .then(() => screen.orientation?.lock?.('landscape'))
+      .catch(() => {});
+    const leave = () => { if (!document.fullscreenElement) { screen.orientation?.unlock?.(); document.removeEventListener('fullscreenchange', leave); } };
+    document.addEventListener('fullscreenchange', leave);
+  } else if (video.webkitEnterFullscreen) {
+    try { video.webkitEnterFullscreen(); } catch { /* not ready yet: it plays in place */ }
+  }
+}
+
+// a self-hosted film behind the same poster-and-play facade as the YouTube embeds.
+// The film waits under the poster (only its first bytes load), so the tap can
+// start it and, on a phone, take it full screen in the same gesture; the native
+// controls only appear once it plays
+function FilmPlayer({ film, poster, title, fullscreenOnPhone }) {
   const tr = useT();
+  const ref = useRef();
   const [playing, setPlaying] = useState(false);
-  return <figure className="case-video">
-    {playing
-      ? <video src={asset(film)} poster={poster ? asset(poster) : undefined} controls autoPlay playsInline preload="auto" />
-      : <button className="video-facade" onClick={() => { track('video_played', { video_id: film, title }); setPlaying(true); }} aria-label={`${tr('Play video', 'Video abspielen')}: ${title || film}`}>
-          <img src={asset(poster)} alt="" loading="lazy" />
-          <span className="video-play"><Play /></span>
-        </button>}
+  const start = () => {
+    track('video_played', { video_id: film, title });
+    setPlaying(true);
+    ref.current.play().catch(() => {});
+    if (fullscreenOnPhone && isPhone()) playFullscreen(ref.current);
+  };
+  return <figure className="case-video case-video-film">
+    <video ref={ref} src={asset(film)} poster={poster ? asset(poster) : undefined} controls={playing} playsInline preload="metadata" />
+    {!playing && <button className="video-facade" onClick={start} aria-label={`${tr('Play video', 'Video abspielen')}: ${title || film}`}>
+      <img src={asset(poster)} alt="" loading="lazy" />
+      <span className="video-play"><Play /></span>
+    </button>}
   </figure>;
 }
 
+// a downloaded copy of the film plays from the site itself: no YouTube
+// chrome, no ads, and a sharp poster instead of YouTube's thumbnail
 function VideoEmbed({ video, eager }) {
+  return video.film
+    ? <FilmPlayer film={video.film} poster={video.poster} title={video.title} fullscreenOnPhone />
+    : <YouTubeEmbed video={video} eager={eager} />;
+}
+
+function YouTubeEmbed({ video, eager }) {
   const tr = useT();
   const [playing, setPlaying] = useState(false);
   return <figure className="case-video">
@@ -419,11 +452,23 @@ function renderStory(story, title, tr) {
     flush();
     // { col }: placed on the page's 12 columns ("4 / span 6"), the picture
     // as wide as its columns, so its edges land on the field lines
-    if (item.img && item.col) out.push(<figure className="case-image case-on-grid" key={i} style={{ gridColumn: item.col }}>
+    // { cutout }: a picture cut out of its background (transparent), so it
+    // sits on the paper with a shadow under it and no frame round it
+    if (item.img && item.col) out.push(<figure className={`case-image case-on-grid${item.cutout ? ' case-cutout' : ''}`} key={i} style={{ gridColumn: item.col }}>
       <img src={asset(tr(item.img, item.imgDe))} alt={`${title}, ${tr('project image', 'Projektbild')}`} loading="lazy" width={data.meta?.[item.img]?.w} height={data.meta?.[item.img]?.h} />
       {item.caption && <figcaption className="case-caption">{tr(item.caption, item.captionDe)}</figcaption>}
     </figure>);
     else if (item.linkedin) out.push(<LinkedInPost key={i} post={item.linkedin} tr={tr} />);
+    // { cards }: printed cards (85 × 55 mm) lying loose on the paper, two by
+    // two on the grid: the flat print, the board's edge, its grain, its shadow
+    else if (item.cards) out.push(<figure className="case-print-cards" key={i}>
+      <div className="print-cards">
+        {item.cards.map((card) => <div className="print-card" key={card.img + card.alt}>
+          <img src={asset(card.img)} alt={tr(card.alt, card.altDe)} loading="lazy" width="1095" height="708" />
+        </div>)}
+      </div>
+      {item.caption && <figcaption className="case-caption">{tr(item.caption, item.captionDe)}</figcaption>}
+    </figure>);
     // a fixed pair/trio of images on one row, held to a given width, outside the gallery flow
     else if (item.row) out.push(<figure className={`case-row-figure${item.col ? ' case-on-grid' : ''}`} key={i} style={{ maxWidth: item.width && !item.col ? `${item.width}px` : undefined, gridColumn: item.col }}>
       <div className={`case-row ${item.natural ? 'case-row-natural' : 'case-row-fixed'}${item.rounded ? ' case-row-rounded' : ''}`}
@@ -516,7 +561,7 @@ function renderStory(story, title, tr) {
             </div>
             <div className="ig-caption"><b>{item.carousel.handle}</b> {tr(item.carousel.caption, item.carousel.captionDe)}</div>
           </div>
-          <img className="ig-frame" src={asset('/media/schole-ai-146-iphone-frame.webp')} alt="" aria-hidden="true" draggable="false" />
+          <img className="ig-frame" src={asset('/media/schole-ai-146-iphone-frame-clean.webp')} alt="" aria-hidden="true" draggable="false" />
         </div></div>
         {item.carousel.cards.slice(1).map((c, j) => <div className="case-carousel-card" key={j}>
           <video src={asset(c.film)} poster={asset(c.poster)} autoPlay muted loop playsInline preload="metadata" />
@@ -535,7 +580,7 @@ function renderStory(story, title, tr) {
           {ph.img
             ? <div className={item.full ? 'ph-screen ph-screen-full' : 'ph-screen ph-screen-post'}><img src={asset(ph.img)} alt={tr(ph.alt, ph.altDe) || ''} loading="lazy" /></div>
             : <div className="ph-screen"><video src={asset(ph.film)} poster={ph.poster ? asset(ph.poster) : undefined} autoPlay muted loop playsInline preload="metadata" /></div>}
-          <img className="ig-frame" src={asset('/media/schole-ai-146-iphone-frame.webp')} alt="" aria-hidden="true" draggable="false" />
+          <img className="ig-frame" src={asset('/media/schole-ai-146-iphone-frame-clean.webp')} alt="" aria-hidden="true" draggable="false" />
         </div>
         {(ph.title || ph.insight) && <figcaption><strong>{tr(ph.title, ph.titleDe)}</strong>{tr(ph.insight, ph.insightDe)}</figcaption>}
       </figure>)}
@@ -546,16 +591,18 @@ function renderStory(story, title, tr) {
         {/* { fit: "contain" }: a film that isn't phone-shaped (the 3:4 NEXT ad)
             sits centred on the dark screen, like the ad films in .case-phones */}
         <div className={item.fit === 'contain' ? 'ph-screen' : 'ph-screen ph-screen-fill'}><video src={asset(item.film)} poster={item.poster ? asset(item.poster) : undefined} autoPlay muted loop playsInline preload="auto" /></div>
-        <img className="ig-frame" src={asset('/media/schole-ai-146-iphone-frame.webp')} alt="" aria-hidden="true" draggable="false" />
+        <img className="ig-frame" src={asset('/media/schole-ai-146-iphone-frame-clean.webp')} alt="" aria-hidden="true" draggable="false" />
       </div>
       {item.caption && <figcaption>{tr(item.caption, item.captionDe)}</figcaption>}
     </figure>);
-    // a film (or a still) playing inside the photographed monitor on the Scholé
-    // gradient ({ film, frame: "monitor" }); the screen rectangle is measured
-    // from schole-ai-164-monitor.webp and set in .case-monitor-screen
+    // a film, a still or a live page inside the monitor ({ frame: "monitor" });
+    // the monitor is drawn in CSS (face, neck, foot) and .case-monitor-screen
+    // is the glass inside its bezel
     else if ((item.film || item.img || item.embed) && item.frame === 'monitor') out.push(<figure className="case-monitor" key={i} style={item.width ? { maxWidth: `${item.width}px` } : undefined}>
       <div className="case-monitor-body">
-        <img className="case-monitor-photo" src={asset('/media/schole-ai-164-monitor.webp')} alt="" aria-hidden="true" draggable="false" width="2080" height="1370" />
+        <div className="case-monitor-face" aria-hidden="true" />
+        <div className="case-monitor-neck" aria-hidden="true" />
+        <div className="case-monitor-foot" aria-hidden="true" />
         <div className="case-monitor-screen">
           {item.embed
             ? <MonitorEmbed item={item} tr={tr} />
@@ -642,12 +689,12 @@ function Project({ project, close, preview = false }) {
     </div>
     <section className="case-title grid">
       {project.titleImage
-        ? <h1 className="case-logo"><img src={asset(project.titleImage.replace(/\.svg$/, '-light.svg'))} alt={project.title} /></h1>
-        : <h1>{project.title}</h1>}
+        ? <h1 className="case-logo"><img src={asset(project.titleImage.replace(/\.svg$/, '-light.svg'))} alt={tr(project.title, project.titleDe)} /></h1>
+        : <h1>{tr(project.title, project.titleDe)}</h1>}
       {tagline && <p className={`case-tagline${tagline.includes('\n') ? ' case-tagline--stacked' : ''}`}>{tr(tagline, taglineDe)}</p>}
       {[].concat(tr(description, descriptionDe) ?? []).map((para, i) => <p className="case-description" key={i}>{para}</p>)}
     </section>
-    {project.opener && <div className="case-opener">{renderStory([project.opener], project.title, tr)}</div>}
+    {project.opener && <div className="case-opener">{renderStory([project.opener], tr(project.title, project.titleDe), tr)}</div>}
     {project.clip && <figure className="case-clip">
       <em className="clip-note">{tr('before rebranding', 'vor dem Rebranding')}</em>
       <video src={asset(project.clip.src)} poster={asset(project.clip.poster)} autoPlay muted loop playsInline preload="metadata" />
@@ -657,7 +704,7 @@ function Project({ project, close, preview = false }) {
       <em>{tr(project.award.text, project.award.textDe)}</em>
       <img src={asset(project.award.badge)} alt="Product Hunt — #1 Product of the Day" />
     </div>}
-    {story ? <div className="case-story">{renderStory(story, project.title, tr)}</div> : <>
+    {story ? <div className="case-story">{renderStory(story, tr(project.title, project.titleDe), tr)}</div> : <>
     {project.videos?.length > 0 && <section className="case-videos">
       <h2 className="case-videos-heading">{project.videos.length > 1 ? tr(`Films · ${project.videos.length}`, `Filme · ${project.videos.length}`) : 'Film'}</h2>
       <div className={`video-grid${project.videos.length > 1 ? ' video-grid-multi' : ''}`}>

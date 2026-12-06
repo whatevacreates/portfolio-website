@@ -235,7 +235,7 @@ footer a svg { width:15px; height:auto; stroke-width:1.6; }
 .video-grid { display:grid; gap:4vw; }
 .video-grid-multi { grid-template-columns:repeat(2,1fr); gap:24px; }
 .case-video { margin:0; min-width:0; }
-.case-video iframe, .video-facade { display:block; width:100%; aspect-ratio:16/9; border:0; background:#f1f5f9; }
+.case-video iframe, .case-video video, .video-facade { display:block; width:100%; aspect-ratio:16/9; border:0; background:#f1f5f9; }
 .video-facade { padding:0; position:relative; cursor:pointer; overflow:hidden; }
 .video-facade img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
 .video-facade:hover img { transform:scale(1.03); }
@@ -588,9 +588,27 @@ footer a svg { width:15px; height:auto; stroke-width:1.6; }
 .case-phones-full { grid-template-columns:repeat(auto-fit,minmax(280px,400px)); justify-content:center; gap:40px 48px; }
 .case-phones-full .ig-phone { max-width:400px; }
 .case-monitor { width:100vw; max-width:none; margin:0 0 0 calc(50% - 50vw); padding:0; }
-.case-monitor-body { position:relative; }
-.case-monitor-photo { display:block; width:100%; height:auto; }
-.case-monitor-screen { position:absolute; left:17.64%; top:13.36%; width:64.81%; height:56.64%; overflow:hidden; background:#000; }
+/* the monitor is drawn, not photographed: an all-in-one in space grey, a black
+   glass face with an even bezel, a grey chin shaded from dark (left) to light
+   (right), a tapered neck and a thin foot. Every part is placed in % of the
+   monitor (709 × 572 in the reference), so it is sharp at any size; the screen
+   is 650 × 364 (16:9) inside a 29–30 px bezel. Not full width: the screen
+   stays as wide as it was in the old photo (~65vw), and like the phones it is
+   never taller than the window, so the whole monitor is in view at once */
+.case-monitor-body { position:relative; width:min(100%, 71vw, calc(92vh * 709 / 572)); margin:0 auto; aspect-ratio:709 / 572; }
+.case-monitor.case-on-grid .case-monitor-body { width:min(100%, calc(92vh * 709 / 572)); }
+.case-monitor-face { position:absolute; left:0; top:0; width:100%; height:85.31%; border-radius:1.41% / 2.05%;
+  background:linear-gradient(to right, #3f4043, #57585b 35%, #7c7c7f) bottom / 100% 13.32% no-repeat, #050505;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), 0 1px 1px rgba(0,0,0,.6), 0 6px 8px rgba(0,0,0,.45), 0 22px 32px rgba(0,0,0,.55); }
+/* the hairline where the glass meets the chin */
+.case-monitor-face::after { content:''; position:absolute; left:0; right:0; bottom:13.32%; height:1px; background:rgba(0,0,0,.6); }
+.case-monitor-neck { position:absolute; left:39.07%; top:85.31%; width:21.72%; height:12.59%;
+  clip-path:polygon(4.9% 0, 95.1% 0, 100% 100%, 0 100%);
+  background:linear-gradient(#2a2a2d, #4e4f52 30%, #77777a 80%, #5c5c5f); }
+.case-monitor-foot { position:absolute; left:34.27%; top:97.38%; width:31.17%; height:2.1%;
+  clip-path:polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+  background:linear-gradient(#5a5a5d, #343437); }
+.case-monitor-screen { position:absolute; left:4.09%; top:5.24%; width:91.68%; height:63.64%; overflow:hidden; background:#000; }
 .case-monitor-screen video, .case-monitor-screen img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
 .case-monitor-live { position:absolute; inset:0; }
 .case-monitor-live iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff; overflow:auto; }

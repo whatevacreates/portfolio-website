@@ -178,15 +178,18 @@ export function CubeRow({ children, media, onOpen, label }) {
     };
   }, []);
 
-  return <li className="cube-row" ref={row}>
+  // the whole row opens the case, whichever face is showing: the words, the
+  // image on either side, the back, or the empty corners while it turns. The
+  // buttons stay for the keyboard; their clicks come up to the row
+  return <li className="cube-row" ref={row} onClick={() => onOpen(row.current)}>
     <div className="prism" ref={prism}>
-      <button className="face face-front" onClick={() => onOpen(row.current)} aria-label={label}>
+      <button className="face face-front" aria-label={label}>
         {children}
       </button>
       <div className="face face-side face-right" aria-hidden="true"><Peek media={media} /></div>
       <div className="face face-side face-left" aria-hidden="true"><Peek media={media} /></div>
       {/* the back: the same words as the front, so the bar can turn right round */}
-      <button className="face face-front face-back" onClick={() => onOpen(row.current)} tabIndex={-1} aria-hidden="true">
+      <button className="face face-front face-back" tabIndex={-1} aria-hidden="true">
         {children}
       </button>
     </div>
