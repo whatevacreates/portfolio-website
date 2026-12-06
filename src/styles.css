@@ -597,17 +597,36 @@ footer a svg { width:15px; height:auto; stroke-width:1.6; }
    never taller than the window, so the whole monitor is in view at once */
 .case-monitor-body { position:relative; width:min(100%, 71vw, calc(92vh * 709 / 572)); margin:0 auto; aspect-ratio:709 / 572; }
 .case-monitor.case-on-grid .case-monitor-body { width:min(100%, calc(92vh * 709 / 572)); }
+/* it stands upright, so the face throws no shadow on the page: only a fine
+   rim where the light catches its edge. Light comes from above and a little
+   from the right (the chin runs dark to light the same way) */
 .case-monitor-face { position:absolute; left:0; top:0; width:100%; height:85.31%; border-radius:1.41% / 2.05%;
   background:linear-gradient(to right, #3f4043, #57585b 35%, #7c7c7f) bottom / 100% 13.32% no-repeat, #050505;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), 0 1px 1px rgba(0,0,0,.6), 0 6px 8px rgba(0,0,0,.45), 0 22px 32px rgba(0,0,0,.55); }
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07); }
 /* the hairline where the glass meets the chin */
 .case-monitor-face::after { content:''; position:absolute; left:0; right:0; bottom:13.32%; height:1px; background:rgba(0,0,0,.6); }
-.case-monitor-neck { position:absolute; left:39.07%; top:85.31%; width:21.72%; height:12.59%;
+/* the neck: the front of a bent aluminium plate, in the chin's shade at the
+   top, lit from the right like the chin. It stands on the foot, so it is drawn
+   over the back of the foot's top and ends there, in front of it */
+.case-monitor-neck { position:absolute; z-index:1; left:39.07%; top:85.31%; width:21.72%; height:12.79%;
   clip-path:polygon(4.9% 0, 95.1% 0, 100% 100%, 0 100%);
-  background:linear-gradient(#2a2a2d, #4e4f52 30%, #77777a 80%, #5c5c5f); }
-.case-monitor-foot { position:absolute; left:34.27%; top:97.38%; width:31.17%; height:2.1%;
-  clip-path:polygon(12% 0, 88% 0, 100% 100%, 0 100%);
-  background:linear-gradient(#5a5a5d, #343437); }
+  background:linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,0) 24%),
+    linear-gradient(rgba(0,0,0,0) 93%, rgba(0,0,0,.5)),
+    linear-gradient(to right, #3a3b3e, #505154 35%, #6f6f73 80%, #636367); }
+/* the foot: a thin slab lying on the ground, seen a little from above. Its
+   top (narrower at the back, lit from above, lighter towards the front, dark
+   round the neck's base) and its front edge (a bright rim, then dark) */
+.case-monitor-foot { position:absolute; left:33.6%; top:97.05%; width:32.8%; height:2.95%;
+  clip-path:polygon(5% 0, 95% 0, 100% 64%, 100% 100%, 0 100%, 0 64%);
+  background:radial-gradient(34% 70% at 50% 18%, rgba(0,0,0,.45), rgba(0,0,0,0)),
+    linear-gradient(to right, rgba(0,0,0,.22), rgba(0,0,0,0) 45%, rgba(255,255,255,.06)),
+    linear-gradient(#4f5053, #6c6c70 64%, #9b9b9f 64%, #4b4b4e 72%, #2c2c2e); }
+/* the only shadow: on the ground, under the foot. Dark and tight where the
+   slab touches, a soft spread round it, a little wider than the foot. The
+   neck's base has its own dark line where it meets the foot */
+.case-monitor-body::before { content:''; position:absolute; left:30.4%; width:39.2%; top:98.2%; height:3.6%; pointer-events:none;
+  background:radial-gradient(44% 14% at 50% 50%, rgba(0,0,0,.95) 65%, rgba(0,0,0,0)),
+    radial-gradient(50% 42% at 50% 52%, rgba(0,0,0,.8), rgba(0,0,0,0)); }
 .case-monitor-screen { position:absolute; left:4.09%; top:5.24%; width:91.68%; height:63.64%; overflow:hidden; background:#000; }
 .case-monitor-screen video, .case-monitor-screen img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
 .case-monitor-live { position:absolute; inset:0; }

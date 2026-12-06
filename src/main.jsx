@@ -53,7 +53,7 @@ function Header({ page, navigate, setLang }) {
 // ({ note: [en, de] })]
 const selected = [
   ['team-nl', 'TeamNL', 'Turning a nation into a team.', 'Brand strategy, integrated campaign', { film: '/media/team-nl-film-loop.mp4', poster: '/media/team-nl-film-loop.jpg' }, 'Aus einer Nation ein Team machen.', 'Markenstrategie, integrierte Kampagne', { note: ['Dutch National Team', 'Niederländisches Nationalteam'] }],
-  ['schole-ai', 'Scholé AI', 'Making learning everyone’s business.', 'Brand positioning, growth marketing', { film: '/media/schole-ai-128-hands-dirty-side.mp4', poster: '/media/schole-ai-128-hands-dirty-side.jpg', depth: 2 }, 'Lernen zur Sache aller machen.', 'Markenpositionierung, Growth-Marketing', { note: ['SF / EPFL tech startup', 'Tech-Startup aus SF / EPFL'] }],
+  ['schole-ai', 'Scholé AI', 'Making learning everyone’s business.', 'Brand positioning, growth marketing', { film: '/media/schole-ai-128-hands-dirty-side.mp4', poster: '/media/schole-ai-128-hands-dirty-side.jpg', depth: 2 }, 'Lernen zur Sache aller machen.', 'Markenpositionierung, Growth-Marketing', { note: ['Berkeley / EPFL tech startup', 'Tech-Startup aus Berkeley / EPFL'] }],
   ['new-page', 'Dobbi by Persil', 'Life’s too short for laundry.', 'Go-to-market strategy, service launch', { film: '/media/new-page-side-loop.mp4', poster: '/media/new-page-side-loop.jpg' }, 'Das Leben ist zu kurz für Wäsche.', 'Go-to-Market-Strategie, Service-Launch'],
   ['mcwalk', 'McDonald’s', 'Taking the drive out of Drive-Thru.', 'Brand activation, experiential marketing', { src: '/media/mcwalk-side-en.webp', srcDe: '/media/mcwalk-side-de.webp' }, 'Drive-Thru, ganz ohne Drive.', 'Markenaktivierung, Erlebnismarketing'],
   ['adidas-ub', 'adidas', 'Running beyond the forecast.', 'Product launch, art direction', { src: '/media/adidas-ub-02-screen-shot-2018-08-05-at-22-14-22.webp', focus: '50% 70%', depth: 2.5 }, 'Laufen, was auch immer der Wetterbericht sagt.', 'Produkt-Launch, Art Direction'],
@@ -418,6 +418,78 @@ function EmailPreview({ mail }) {
   </figure>;
 }
 
+// the app's own line icons, drawn on a 24 grid
+const SOC_ICON = {
+  heart: 'M12 20.3s-7.6-4.5-9.3-9.3C1.6 7.8 3.6 4.5 6.9 4.5c2.2 0 3.7 1.3 5.1 3 1.4-1.7 2.9-3 5.1-3 3.3 0 5.3 3.3 4.2 6.5-1.7 4.8-9.3 9.3-9.3 9.3z',
+  comment: 'M20.7 16.9A9 9 0 1 0 17 20.5L21.5 21.5z',
+  repost: 'M4 11V9a3 3 0 0 1 3-3h12m-3-3 3 3-3 3M20 13v2a3 3 0 0 1-3 3H5m3 3-3-3 3-3',
+  share: 'M21.5 2.5 10.6 13.4M21.5 2.5l-7 19-3.9-8.1-8.1-3.9z',
+  save: 'M19 21l-7-5.6L5 21V3.5h14z',
+  home: 'M3.5 10.2 12 3l8.5 7.2V21h-6v-6.5h-5V21h-6z',
+  reels: 'M3.5 3.5h17v17h-17zM3.5 8.5h17M9 3.5l3 5M14.5 3.5l3 5M10.5 11.5v6l5-3z',
+  search: 'M10.5 3.5a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM15.5 15.5l5.5 5.5',
+  like: 'M7 10v10H3.5V10zM7 19.5h9.6a2 2 0 0 0 2-1.6l1.3-6.3a2 2 0 0 0-2-2.4H13l.8-3.6c.3-1.4-.8-2.6-2.2-2.6L7 10',
+  video: 'M3 5.5h18v13H3zM10 9v6l5-3z',
+  friends: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6zM16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.3c2 .7 3.5 2.6 3.5 5.7',
+  market: 'M4 9.5V20h16V9.5M3 4h18l1 5.5H2zM9.5 20v-6h5v6',
+  bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',
+  menu: 'M4 6.5h16M4 12h16M4 17.5h16',
+};
+const SocIcon = ({ name, fill }) => <svg viewBox="0 0 24 24" aria-hidden="true" className={fill ? 'soc-ico soc-ico-fill' : 'soc-ico'}><path d={SOC_ICON[name]} /></svg>;
+
+function SocialSet({ set, tr }) {
+  const fb = set.app === 'facebook';
+  const alt = (n) => `${set.name || set.handle}, ${tr('social post', 'Social-Post')} ${n}`;
+  // the posts beside the phone are the post on its screen: same size, tops level.
+  // Where the post starts on the screen depends on the text above it, so measure it
+  const fig = useRef(null);
+  useLayoutEffect(() => {
+    const f = fig.current; if (!f) return;
+    const media = f.querySelector('.soc-media');
+    const fit = () => {
+      const a = media.getBoundingClientRect(), b = f.getBoundingClientRect();
+      f.style.setProperty('--soc-w', `${a.width}px`);
+      f.style.setProperty('--soc-top', `${a.top - b.top}px`);
+    };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(f);
+    media.addEventListener('load', fit);
+    return () => { ro.disconnect(); media.removeEventListener('load', fit); };
+  }, []);
+  return <figure className={`case-social${fb ? ' case-social-fb' : ''}`} ref={fig}>
+    <div className="soc-phone"><div className="ig-phone">
+      <div className="soc-screen">
+        <div className="soc-status"><b>9:41</b><span><i className="soc-bars" /><i className="soc-wifi" /><i className="soc-batt" /></span></div>
+        <div className="soc-feed">
+          <div className="soc-head">
+            <img className="soc-avatar" src={asset(set.avatar)} alt="" />
+            <div className="soc-who">
+              <b>{fb ? set.name : set.handle}{fb && <i className="soc-verified" />}</b>
+              <span>{fb ? <>{tr('Sponsored', 'Gesponsert')} · <i className="soc-globe" /></> : tr('Sponsored', 'Gesponsert')}</span>
+            </div>
+            <span className="soc-more">···</span>{fb && <span className="soc-close">✕</span>}
+          </div>
+          {fb && <p className="soc-text">{tr(set.caption, set.captionDe)}</p>}
+          <img className="soc-media" src={asset(set.post)} alt={alt(1)} loading="lazy" width="1080" height="1080" />
+          {fb
+            ? <div className="soc-cta soc-cta-fb"><span><small>MESSENGER</small><b>{tr(set.cta, set.ctaDe)}</b></span><em>{tr('Send message', 'Nachricht senden')}</em></div>
+            : <div className="soc-cta"><b>{tr(set.cta, set.ctaDe)}</b><span>›</span></div>}
+          {fb
+            ? <div className="soc-actions soc-actions-fb"><span><SocIcon name="like" />{tr('Like', 'Gefällt mir')}</span><span><SocIcon name="comment" />{tr('Comment', 'Kommentieren')}</span><span><SocIcon name="share" />{tr('Share', 'Teilen')}</span></div>
+            : <div className="soc-actions"><SocIcon name="heart" /><SocIcon name="comment" /><SocIcon name="repost" /><SocIcon name="share" /><SocIcon name="save" /></div>}
+          {!fb && <p className="soc-text"><b>{set.handle}</b> {tr(set.caption, set.captionDe)}</p>}
+        </div>
+        <div className="soc-nav" aria-hidden="true">{(fb ? ['home', 'video', 'friends', 'market', 'bell', 'menu'] : ['home', 'reels', 'share', 'search']).map((n, k) => <SocIcon key={n} name={n} fill={k === 0} />)}
+          {!fb && <img className="soc-me" src={asset(set.avatar)} alt="" />}</div>
+      </div>
+      <img className="ig-frame" src={asset('/media/schole-ai-146-iphone-frame-clean.webp')} alt="" aria-hidden="true" draggable="false" />
+    </div></div>
+    <div className="soc-cards" style={{ "--soc-n": set.cards.length }}>
+      {set.cards.map((c, k) => <img key={c} src={asset(c)} alt={alt(k + 2)} loading="lazy" width="1080" height="1080" />)}
+    </div>
+  </figure>;
+}
+
 // an arrow typed into the copy (ORDER → PICK-UP) is drawn as the site's triangle
 const withPointers = (text) => typeof text === 'string' && text.includes('→')
   ? text.split('→').map((bit, k) => <React.Fragment key={k}>{k > 0 && <Pointer className="pointer-inline" />}{bit}</React.Fragment>)
@@ -459,8 +531,8 @@ function renderStory(story, title, tr) {
       {item.caption && <figcaption className="case-caption">{tr(item.caption, item.captionDe)}</figcaption>}
     </figure>);
     else if (item.linkedin) out.push(<LinkedInPost key={i} post={item.linkedin} tr={tr} />);
-    // { cards }: printed cards (85 × 55 mm) lying loose on the paper, two by
-    // two on the grid: the flat print, the board's edge, its grain, its shadow
+    // { cards }: printed cards (85 × 55 mm) lying loose on the paper, one per
+    // field, each card on its own line (front and back side by side): the flat print, the board's edge, its grain, its shadow
     else if (item.cards) out.push(<figure className="case-print-cards" key={i}>
       <div className="print-cards">
         {item.cards.map((card) => <div className="print-card" key={card.img + card.alt}>
@@ -543,6 +615,10 @@ function renderStory(story, title, tr) {
     else if (item.flow) out.push(<ol className="case-flow" key={i}>
       {item.flow.map((st, k) => <li key={k}><strong>{tr(st.t, st.tDe)}</strong><span>{tr(st.s, st.sDe)}</span></li>)}
     </ol>);
+    // { social }: a paid post as it runs today, live in the photographed iPhone
+    // (the feed scrolled, so the app's top bar has slid away), and the rest of
+    // the set beside it on the grid: Instagram, or Facebook with its Messenger button
+    else if (item.social) out.push(<SocialSet key={i} set={item.social} tr={tr} />);
     // an Instagram carousel the way the Royal Canin case shows its Facebook ones:
     // the first card inside a photographed iPhone (a cut-out frame laid over the
     // post chrome, screen and island transparent), the rest trailing right
@@ -645,9 +721,30 @@ function Project({ project, close, preview = false }) {
       gsap.utils.toArray('.case-image, .case-video, .polaroid')
         // after the cube turn, what's already on screen stays put
         .filter((item) => !arrived || item.getBoundingClientRect().top > innerHeight)
-        .forEach((item) => gsap.from(item, { y: 55, opacity: 0, duration: .9, scrollTrigger: { trigger: item, start: 'top 90%', once: true } }));
+        .forEach((item) => gsap.from(item, { y: 55, opacity: 0, duration: .9, scrollTrigger: { trigger: item, start: 'top 90%', once: true },
+          // once in place it keeps no transform: a transformed picture would be a layer of its own and its lines could cross its neighbours
+          clearProps: 'transform,translate,rotate,scale,opacity' }));
     }, root);
     return () => ctx.revert();
+  }, [project.slug]);
+  // the running lines under the pictures (.lined in v2.css): each framed
+  // picture's wrapper gets its picture's top and height, kept up to date as
+  // pictures load and the page resizes
+  useEffect(() => {
+    const el = root.current; if (!el) return;
+    const wraps = [...el.querySelectorAll('.case-image, .case-film, .case-video')]
+      .filter((w) => !w.closest('.case-row, .ph-screen-side') && !w.classList.contains('case-cutout'));
+    const measure = () => wraps.forEach((w) => {
+      const media = w.querySelector(':scope > img, :scope > video, :scope > iframe, :scope > .video-facade');
+      if (!media) return;
+      w.classList.add('lined');
+      w.style.setProperty('--mt', `${media.offsetTop}px`);
+      w.style.setProperty('--mh', `${media.offsetHeight}px`);
+    });
+    const ro = new ResizeObserver(measure);
+    wraps.forEach((w) => ro.observe(w));
+    measure();
+    return () => ro.disconnect();
   }, [project.slug]);
   const tr = useT();
   // a case can carry a shortened live version (liveStory and its opening): it

@@ -498,6 +498,7 @@
      "video": {
       "id": "a9aam45epLI",
       "title": "Learn by Building! · the Product Hunt launch film",
+      "film": "/media/schole-ai-learn-by-building.mp4",
       "poster": "/media/schole-ai-162-poster-learn-by-building.webp"
      },
      "frame": "phone",
@@ -757,7 +758,7 @@
      "width": 900,
      "caption": "Early exploration: the progress curve on paper, and the directions tried before the final identity, including the terracotta it replaced.",
      "captionDe": "Frühe Exploration: die Fortschrittskurve auf Papier und die Richtungen vor der finalen Identität, inklusive des Terrakotta, das sie ersetzt hat.",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "lead": "The final identity",
@@ -775,7 +776,7 @@
      "width": 1100,
      "caption": "Construction grid and gradient specification.",
      "captionDe": "Konstruktionsraster und Spezifikation des Verlaufs.",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "film": "/media/schole-ai-brand-film-30s.mp4",
@@ -784,7 +785,7 @@
      "serifCaption": true,
      "caption": "The need to ask. The courage to try. The hunger to know more. The refusal to stay still. The power to keep moving forward. Every question is a beginning. Every mistake can become a lesson. Every aha moment marks progress. Learning what felt impossible yesterday. Bit by bit, every day, we become a little more like ourselves. More confident. More capable. More ready for what’s next. Is this drive what makes us human? Scholé. Find your path forward.",
      "captionDe": "Das Bedürfnis zu fragen. Der Mut, es zu versuchen. Der Hunger, mehr zu wissen. Die Weigerung, stehen zu bleiben. Die Kraft, weiterzugehen. Jede Frage ist ein Anfang. Jeder Fehler kann zur Lektion werden. Jeder Aha-Moment ist ein Fortschritt. Lernen, was gestern noch unmöglich schien. Stück für Stück, jeden Tag, werden wir ein bisschen mehr wir selbst. Selbstbewusster. Fähiger. Bereiter für das, was kommt. Ist dieser Antrieb das, was uns menschlich macht? Scholé. Find your path forward.",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "cards": [
@@ -811,7 +812,7 @@
      ],
      "caption": "Business cards and gift-lesson cards: a QR code opens a lesson made for the person who receives it.",
      "captionDe": "Visitenkarten und Geschenk-Lektionskarten: Ein QR-Code öffnet eine Lektion, die für die Person gemacht ist, die sie bekommt.",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "heading": "Flagship launch:\nthe browser extension,\nSeptember 2026",
@@ -881,6 +882,7 @@
      "video": {
       "id": "a9aam45epLI",
       "title": "Learn by Building! · the Product Hunt launch film",
+      "film": "/media/schole-ai-learn-by-building.mp4",
       "poster": "/media/schole-ai-162-poster-learn-by-building.webp"
      },
      "frame": "phone",
@@ -922,7 +924,7 @@
        "altDe": "Get your hands dirty. Lerne, indem du das Echte baust, in deinem Browser."
       }
      ],
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "lead": "The landing page",
@@ -937,7 +939,7 @@
      "frame": "monitor",
      "pageWidth": 1280,
      "href": "https://schole.ai/learn-anywhere",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "stats": [
@@ -1027,7 +1029,7 @@
      "poster": "/media/schole-ai-125-poster-constellation-film-2x.webp",
      "frame": "monitor",
      "href": "https://try.schole.ai/transformation-constellation/",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "lead": "The ads",
@@ -1146,7 +1148,7 @@
    "story": [
     {
      "img": "/media/team-nl-02-team-nl-header-v2.webp",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "text": "We were faced with many constraints, including budget and assets. But nothing could stop us. Because we couldn't shoot any new material, we came up with the solution to cut athletes out of the old, already shot footage. We created a dynamic, powerful world, with camera panning from left to right. Athletes interact with the key words, showing how they do it by smashing the THIS IS HOW WE DO IT lockup mercilessly.",
@@ -1163,8 +1165,8 @@
      "textDe": "Der Kunde über die Kampagne:"
     },
     {
-     "quote": "Thomas van Schaik, Manager Marketing, Content and Sponsorship at NOC*NSF, the Dutch Olympic Committee: “With this campaign, in 2018 we are showing the full breadth of TeamNL, from athletics to swimming. All year round, Dutch athletes compete with the very best in the world. We do it our own way: ambitious, together, perhaps a little headstrong. But we are proud of our athletes and of every supporter dressed in orange. That is what we want this campaign to carry. Together we are TeamNL, and this is how we do it.”",
-     "quoteDe": "Thomas van Schaik, Manager Marketing, Content und Sponsoring beim NOC*NSF, dem Niederländischen Olympischen Komitee: „Mit dieser Kampagne zeigen wir 2018 die ganze Bandbreite von TeamNL, von der Leichtathletik bis zum Schwimmen. Das ganze Jahr über messen sich niederländische Sportlerinnen und Sportler mit der absoluten Weltspitze. Wir tun das auf unsere eigene Art: ehrgeizig, gemeinsam, vielleicht ein bisschen eigensinnig. Aber wir sind stolz auf unsere Sportler und auf alle Fans in Orange. Genau das wollen wir mit dieser Kampagne vermitteln. Gemeinsam sind wir TeamNL, und so machen wir das.“"
+     "quote": "Thomas van Schaik, Manager Marketing, Content and Sponsorship at NOC*NSF, the Dutch Olympic Committee: “With this campaign we are showing the full breadth of TeamNL, from athletics to swimming. All year round, Dutch athletes compete with the very best in the world. We do it our own way: ambitious, together, perhaps a little headstrong. But we are proud of our athletes and of every supporter dressed in orange. That is what we want this campaign to carry. Together we are TeamNL, and this is how we do it.”",
+     "quoteDe": "Thomas van Schaik, Manager Marketing, Content und Sponsoring beim NOC*NSF, dem Niederländischen Olympischen Komitee: „Mit dieser Kampagne zeigen wir die ganze Bandbreite von TeamNL, von der Leichtathletik bis zum Schwimmen. Das ganze Jahr über messen sich niederländische Sportlerinnen und Sportler mit der absoluten Weltspitze. Wir tun das auf unsere eigene Art: ehrgeizig, gemeinsam, vielleicht ein bisschen eigensinnig. Aber wir sind stolz auf unsere Sportler und auf alle Fans in Orange. Genau das wollen wir mit dieser Kampagne vermitteln. Gemeinsam sind wir TeamNL, und so machen wir das.“"
     },
     {
      "text": "What my favourite snowboarder said about the commercial makes me happy:",
@@ -1184,7 +1186,7 @@
     },
     {
      "img": "/media/team-nl-03-screen-shot-2018-07-30-at-12-01-32.webp",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "quote": "We win far too often for a country our size. We are headstrong, fearless and full of confidence. We are TeamNL, and this is how we do it!",
@@ -1196,7 +1198,7 @@
     },
     {
      "img": "/media/team-nl-04-first-storyboard.webp",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "img": "/media/team-nl-05-style-frame-cutout.webp",
@@ -1213,7 +1215,7 @@
     },
     {
      "img": "/media/team-nl-07-691c8859553563-5a29506aedcf1.webp",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "img": "/media/team-nl-08-24176864-1920336834951998-1907727876827377594-n.webp",
@@ -1225,7 +1227,7 @@
       "/media/team-nl-10-posters-b.webp"
      ],
      "natural": true,
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "img": "/media/team-nl-11-poster.webp",
@@ -1233,7 +1235,7 @@
     },
     {
      "img": "/media/team-nl-12-sijnke.webp",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "row": [
@@ -1241,15 +1243,15 @@
       "/media/team-nl-14-detail-a.webp"
      ],
      "natural": true,
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "img": "/media/team-nl-15-close-up.webp",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "img": "/media/team-nl-16-wij-gaan-vlammen.webp",
-     "col": "1 / -1"
+     "col": "4 / -1"
     },
     {
      "text": "The campaign was also present in digital and social media.",
@@ -1290,7 +1292,7 @@
     },
     {
      "img": "/media/team-nl-21-screen-shot-2019-04-03-at-21-22-47.webp",
-     "col": "1 / -1"
+     "col": "4 / -1"
     }
    ],
    "cardTitle": "TeamNL — This Is How We Do It!",
@@ -1326,7 +1328,8 @@
     {
      "id": "7txu1nvs4lA",
      "title": "Dobbi — Skip Your Laundry",
-     "poster": "/media/posters/7txu1nvs4lA.jpg"
+     "film": "/media/new-page-dobbi-skip-your-laundry.mp4",
+     "poster": "/media/new-page-dobbi-skip-your-laundry-poster.jpg"
     }
    ],
    "cardTitle": "Dobbi by Persil — Skip Your Laundry",
@@ -1342,7 +1345,8 @@
      "video": {
       "id": "7txu1nvs4lA",
       "title": "Dobbi — Skip Your Laundry",
-      "poster": "/media/posters/7txu1nvs4lA.jpg"
+      "film": "/media/new-page-dobbi-skip-your-laundry.mp4",
+      "poster": "/media/new-page-dobbi-skip-your-laundry-poster.jpg"
      }
     },
     {
@@ -1420,8 +1424,8 @@
      "img": "/media/new-page-16-screenshot-2024-10-05-at-17-46-03.webp"
     },
     {
-     "text": "I worked on both the launch campaign and the app itself, and the service took off: at the 2019 Dutch Interactive Awards, dobbi was named a top-5 Disrupter in the Netherlands.",
-     "textDe": "Ich habe an der Launch-Kampagne und an der App selbst gearbeitet, und der Service hob ab: Bei den Dutch Interactive Awards 2019 wurde dobbi als Top-5-Disrupter der Niederlande ausgezeichnet."
+     "text": "I worked on both the launch campaign and the app itself, and the service took off: at the Dutch Interactive Awards, dobbi was named a top-5 Disrupter in the Netherlands.",
+     "textDe": "Ich habe an der Launch-Kampagne und an der App selbst gearbeitet, und der Service hob ab: Bei den Dutch Interactive Awards wurde dobbi als Top-5-Disrupter der Niederlande ausgezeichnet."
     }
    ],
    "descriptionDe": "Skip deine Wäsche, so schnell du diese Werbung skippen kannst! KUNDE: dobbi (by Persil) PROBLEM: Die Herausforderung: einen brandneuen Service in einem 6-Sekunden-YouTube-Pre-Roll vorzustellen, und die Zuschauer dann zu ermutigen, die Werbung zu überspringen, damit sie kostenlos bleibt. IDEE: Die Verbindung zwischen dem Überspringen der Wäsche und dem Überspringen des Pre-Rolls zu unserem Vorteil nutzen. MEINE ROLLE: Konzept + Art Direction + Design, für Launch-Kampagne und App",
@@ -1572,18 +1576,16 @@
    "title": "Slime",
    "client": "Wall’s",
    "category": "Launch campaign",
-   "description": "Slime CLIENT: Wall's (Unilever) PROBLEM: Nickelodeon Slime ice cream, a hit in Brazil, is rolling out to new markets. How to launch it to kids and teens and make it as exciting as the trend itself? Three fruity flavours, and in some markets one pack for all of them: which one you get is a surprise. IDEA: Let Slime take over. Ever since Nickelodeon first slimed a celebrity, getting slimed has been the thrill. The campaign gives you that feeling: Slime takes over, surprises you, and then the fruity taste hits. MY ROLE: concept + art direction + design RESULT: 2nd place at the internal Unilever Design Awards 2021.",
+   "description": "Slime CLIENT: Wall's (Unilever) PROBLEM: Nickelodeon Slime ice cream, a hit in Brazil, is rolling out to new markets. How to launch it to kids and teens and make it as exciting as the trend itself? Three fruity flavours, and in some markets one pack for all of them: which one you get is a surprise. IDEA: Let Slime take over. Ever since Nickelodeon first slimed a celebrity, getting slimed has been the thrill. The campaign gives you that feeling: Slime takes over, surprises you, and then the fruity taste hits. MY ROLE: concept + art direction + design RESULT: Unilever Design Awards.",
    "images": [
     "/media/slime-01-slime-icon2.webp",
-    "/media/slime-02-kv-1.webp",
-    "/media/slime-03-kv-2.webp",
-    "/media/slime-04-kv-3.webp",
+    "/media/slime-kv.webp",
     "/media/slime-05-social-stories-2.webp",
     "/media/slime-06-social-stories-3.webp",
     "/media/slime-07-social-stories-1.webp",
     "/media/slime-08-social-stories-4.webp",
-    "/media/slime-09-slime-banners.webp",
-    "/media/slime-10-bridge.webp"
+    "/media/slime-banners-phones.webp",
+    "/media/slime-bridge.webp"
    ],
    "cardTitle": "Wall’s — Slime",
    "label": "Product Launch · Global Campaign · Creative Strategy",
@@ -1591,7 +1593,8 @@
     {
      "id": "R7fDH1UQgsM",
      "title": "Wall's Slime — Campaign Film",
-     "poster": "/media/posters/R7fDH1UQgsM.jpg"
+     "film": "/media/slime-campaign-film.mp4",
+     "poster": "/media/slime-campaign-film-poster.jpg"
     }
    ],
    "story": [
@@ -1600,41 +1603,89 @@
      "textDe": "Key Visuals, Social Stories, Banner und der Kampagnenfilm."
     },
     {
-     "img": "/media/slime-02-kv-1.webp"
+     "img": "/media/slime-kv.webp",
+     "col": "4 / -1"
     },
     {
-     "img": "/media/slime-03-kv-2.webp"
+     "social": {
+      "app": "instagram",
+      "avatar": "/media/slime-social-avatar.png",
+      "post": "/media/slime-social-a-post.webp",
+      "cards": [
+       "/media/slime-social-a-2.webp",
+       "/media/slime-social-a-3.webp"
+      ],
+      "caption": "Get slimed on the beach.",
+      "cta": "Buy now",
+      "handle": "wallsicecream",
+      "ctaDe": "Jetzt kaufen"
+     }
     },
     {
-     "img": "/media/slime-04-kv-3.webp"
+     "social": {
+      "app": "instagram",
+      "avatar": "/media/slime-social-avatar.png",
+      "post": "/media/slime-social-b-post.webp",
+      "cards": [
+       "/media/slime-social-b-2.webp",
+       "/media/slime-social-b-3.webp",
+       "/media/slime-social-a-post.webp"
+      ],
+      "caption": "Let the slime begin.",
+      "cta": "Buy now",
+      "handle": "wallsicecream",
+      "ctaDe": "Jetzt kaufen"
+     }
     },
     {
-     "img": "/media/slime-05-social-stories-2.webp"
+     "social": {
+      "app": "instagram",
+      "avatar": "/media/slime-social-avatar.png",
+      "post": "/media/slime-social-c-post.webp",
+      "cards": [
+       "/media/slime-social-c-2.webp",
+       "/media/slime-social-c-3.webp"
+      ],
+      "caption": "It’s fun time with slime.",
+      "cta": "Buy now",
+      "handle": "wallsicecream",
+      "ctaDe": "Jetzt kaufen"
+     }
     },
     {
-     "img": "/media/slime-06-social-stories-3.webp"
+     "social": {
+      "app": "facebook",
+      "avatar": "/media/slime-social-avatar.png",
+      "post": "/media/slime-social-d-post.webp",
+      "cards": [
+       "/media/slime-social-d-2.webp",
+       "/media/slime-social-d-3.webp",
+       "/media/slime-social-d-4.webp"
+      ],
+      "caption": "London, tap below to get your Wall’s Buy 1 Get 1 FREE voucher, but HURRY, it melts in 36 hours! ⏳",
+      "cta": "Get Your Voucher Now",
+      "name": "Wall’s"
+     }
     },
     {
-     "img": "/media/slime-07-social-stories-1.webp"
-    },
-    {
-     "img": "/media/slime-08-social-stories-4.webp"
-    },
-    {
-     "img": "/media/slime-09-slime-banners.webp"
+     "img": "/media/slime-banners-phones.webp",
+     "col": "4 / -1",
+     "cutout": true
     },
     {
      "video": {
       "id": "R7fDH1UQgsM",
       "title": "Wall's Slime — Campaign Film",
-      "poster": "/media/posters/R7fDH1UQgsM.jpg"
+      "film": "/media/slime-campaign-film.mp4",
+      "poster": "/media/slime-campaign-film-poster.jpg"
      }
     },
     {
-     "img": "/media/slime-10-bridge.webp"
+     "img": "/media/slime-bridge.webp",
+     "col": "4 / -1"
     }
    ],
-   "descriptionDe": "Slime KUNDE: Wall's (Unilever) PROBLEM: Nickelodeon-Slime-Eis, ein Hit in Brasilien, kommt in neue Märkte. Wie launcht man es für Kids und Teens, so aufregend wie der Trend selbst? Drei fruchtige Sorten, in manchen Märkten eine Packung für alle: Welche man bekommt, ist eine Überraschung. IDEE: Slime übernimmt. Seit Nickelodeon den ersten Promi geslimt hat, ist Geslimtwerden der Kick. Die Kampagne gibt genau dieses Gefühl: Slime übernimmt, überrascht dich, und dann kommt der fruchtige Geschmack. MEINE ROLLE: Konzept + Art Direction + Design ERGEBNIS: 2. Platz bei den internen Unilever Design Awards 2021.",
+   "descriptionDe": "Slime KUNDE: Wall's (Unilever) PROBLEM: Nickelodeon-Slime-Eis, ein Hit in Brasilien, kommt in neue Märkte. Wie launcht man es für Kids und Teens, so aufregend wie der Trend selbst? Drei fruchtige Sorten, in manchen Märkten eine Packung für alle: Welche man bekommt, ist eine Überraschung. IDEE: Slime übernimmt. Seit Nickelodeon den ersten Promi geslimt hat, ist Geslimtwerden der Kick. Die Kampagne gibt genau dieses Gefühl: Slime übernimmt, überrascht dich, und dann kommt der fruchtige Geschmack. MEINE ROLLE: Konzept + Art Direction + Design ERGEBNIS: Unilever Design Awards.",
    "categoryDe": "Launch-Kampagne"
   },
   {
@@ -1660,7 +1711,8 @@
     {
      "id": "sMEADTnUi80",
      "title": "Royal Canin — Life Expectancy",
-     "poster": "/media/posters/sMEADTnUi80.jpg"
+     "film": "/media/royal-canin-life-expectancy.mp4",
+     "poster": "/media/royal-canin-life-expectancy-poster.jpg"
     }
    ],
    "cardTitle": "Royal Canin — Healthy Habits",
@@ -1707,7 +1759,8 @@
      "video": {
       "id": "sMEADTnUi80",
       "title": "Royal Canin — Life Expectancy",
-      "poster": "/media/posters/sMEADTnUi80.jpg"
+      "film": "/media/royal-canin-life-expectancy.mp4",
+      "poster": "/media/royal-canin-life-expectancy-poster.jpg"
      }
     },
     {
@@ -1876,7 +1929,8 @@
     {
      "id": "Daa-EdL9VP0",
      "title": "adidas UltraBOOST All Terrain",
-     "poster": "/media/posters/Daa-EdL9VP0.jpg"
+     "film": "/media/adidas-ub-ultraboost-all-terrain.mp4",
+     "poster": "/media/adidas-ub-ultraboost-all-terrain-poster.jpg"
     }
    ],
    "cardTitle": "adidas UltraBOOST All Terrain",
@@ -1889,7 +1943,8 @@
      "video": {
       "id": "Daa-EdL9VP0",
       "title": "adidas UltraBOOST All Terrain",
-      "poster": "/media/posters/Daa-EdL9VP0.jpg"
+      "film": "/media/adidas-ub-ultraboost-all-terrain.mp4",
+      "poster": "/media/adidas-ub-ultraboost-all-terrain-poster.jpg"
      }
     },
     {
@@ -1903,8 +1958,8 @@
      "img": "/media/adidas-ub-04-vertical-format-with-a-line.webp"
     },
     {
-     "heading": "Product campaign | UltraBOOST Parley 2018 | FROM THREAT INTO THREAD",
-     "headingDe": "Produktkampagne | UltraBOOST Parley 2018 | FROM THREAT INTO THREAD"
+     "heading": "Product campaign | UltraBOOST Parley | FROM THREAT INTO THREAD",
+     "headingDe": "Produktkampagne | UltraBOOST Parley | FROM THREAT INTO THREAD"
     },
     {
      "text": "I worked on the art direction, location scouting, model casting, hair styling, choosing the photographers and the graphic design.",
@@ -2019,7 +2074,8 @@
     {
      "id": "F9ju5Toi5oU",
      "title": "100 Days of Summer — Covid-19 edit",
-     "poster": "/media/posters/F9ju5Toi5oU.jpg"
+     "film": "/media/100-days-of-summer-covid-edit.mp4",
+     "poster": "/media/100-days-of-summer-covid-edit-poster.jpg"
     }
    ]
   },
@@ -2324,6 +2380,10 @@
    "w": 1100,
    "h": 1100,
    "animated": true
+  },
+  "/media/slime-kv.webp": {
+   "w": 2640,
+   "h": 1485
   },
   "/media/slime-02-kv-1.webp": {
    "w": 960,
@@ -3680,6 +3740,14 @@
    "w": 236,
    "h": 419,
    "animated": true
+  },
+  "/media/slime-banners-phones.webp": {
+   "w": 2400,
+   "h": 1097
+  },
+  "/media/slime-bridge.webp": {
+   "w": 2640,
+   "h": 1516
   }
  }
 }
