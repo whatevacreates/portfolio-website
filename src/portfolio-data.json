@@ -1364,7 +1364,16 @@
      "textDe": "Wir schufen unverwechselbare, eigenständige Brand-Assets, damit dobbi innovativ und neu wirkt."
     },
     {
-     "img": "/media/new-page-05-campaign-assets.webp"
+     "row": [
+      "/media/new-page-05-campaign-assets-1.webp",
+      "/media/new-page-05-campaign-assets-2.webp",
+      "/media/new-page-05-campaign-assets-3.webp",
+      "/media/new-page-05-campaign-assets-4.webp"
+     ],
+     "cols": 2,
+     "natural": true,
+     "lift": true,
+     "col": "4 / -1"
     },
     {
      "text": "Here is what the outdoor and print looked like.",
@@ -1384,24 +1393,54 @@
      "textDe": "Die digitalen Banner brachten ordentlich Traffic auf die Website."
     },
     {
-     "img": "/media/new-page-09-113284-dobbi-youtube-banner-v5-f2.webp"
+     "row": [
+      "/media/new-page-09-113284-dobbi-youtube-banner-v5-f2-1.webp",
+      "/media/new-page-09-113284-dobbi-youtube-banner-v5-f2-2.webp",
+      "/media/new-page-09-113284-dobbi-youtube-banner-v5-f2-3.webp"
+     ],
+     "cols": 3,
+     "natural": true,
+     "lift": true,
+     "col": "4 / -1"
     },
     {
-     "img": "/media/new-page-10-banners.webp"
+     "row": [
+      "/media/new-page-10-banners-1.webp",
+      "/media/new-page-10-banners-2.webp",
+      "/media/new-page-10-banners-3.webp",
+      "/media/new-page-10-banners-4.webp",
+      "/media/new-page-10-banners-5.webp",
+      "/media/new-page-10-banners-6.webp",
+      "/media/new-page-10-banners-7.webp",
+      "/media/new-page-10-banners-8.webp",
+      "/media/new-page-10-banners-9.webp"
+     ],
+     "cols": 3,
+     "natural": true,
+     "lift": true,
+     "col": "4 / -1"
     },
     {
      "text": "For social media we made looping gifs, paired with clear descriptions, all within Facebook's 20% text rule.",
      "textDe": "Für Social Media bauten wir Loop-Gifs mit klaren Beschreibungen, alles innerhalb der 20-Prozent-Textregel von Facebook."
     },
     {
-     "img": "/media/new-page-11-banner-to-upload.webp"
+     "row": [
+      "/media/new-page-11-banner-to-upload-1.webp",
+      "/media/new-page-11-banner-to-upload-2.webp"
+     ],
+     "natural": true,
+     "lift": true,
+     "col": "4 / span 6"
     },
     {
      "text": "And that's the website.",
      "textDe": "Und das ist die Website."
     },
     {
-     "img": "/media/new-page-12-dobbi-website.webp"
+     "img": "/media/new-page-12-dobbi-website-cutout.webp",
+     "col": "4 / -1",
+     "cutout": true
     },
     {
      "img": "/media/new-page-13-screenshot-2024-10-05-at-17-44-49.webp"
@@ -3748,6 +3787,84 @@
   "/media/slime-bridge.webp": {
    "w": 2640,
    "h": 1516
+  },
+  "/media/new-page-05-campaign-assets-1.webp": {
+   "w": 921,
+   "h": 921
+  },
+  "/media/new-page-05-campaign-assets-2.webp": {
+   "w": 921,
+   "h": 921
+  },
+  "/media/new-page-05-campaign-assets-3.webp": {
+   "w": 921,
+   "h": 922
+  },
+  "/media/new-page-05-campaign-assets-4.webp": {
+   "w": 921,
+   "h": 922
+  },
+  "/media/new-page-10-banners-1.webp": {
+   "w": 300,
+   "h": 249
+  },
+  "/media/new-page-10-banners-2.webp": {
+   "w": 300,
+   "h": 249
+  },
+  "/media/new-page-10-banners-3.webp": {
+   "w": 298,
+   "h": 249
+  },
+  "/media/new-page-10-banners-4.webp": {
+   "w": 300,
+   "h": 250
+  },
+  "/media/new-page-10-banners-5.webp": {
+   "w": 300,
+   "h": 250
+  },
+  "/media/new-page-10-banners-6.webp": {
+   "w": 298,
+   "h": 250
+  },
+  "/media/new-page-10-banners-7.webp": {
+   "w": 300,
+   "h": 249
+  },
+  "/media/new-page-10-banners-8.webp": {
+   "w": 300,
+   "h": 249
+  },
+  "/media/new-page-10-banners-9.webp": {
+   "w": 298,
+   "h": 249
+  },
+  "/media/new-page-11-banner-to-upload-1.webp": {
+   "w": 312,
+   "h": 391,
+   "animated": true
+  },
+  "/media/new-page-11-banner-to-upload-2.webp": {
+   "w": 313,
+   "h": 391,
+   "animated": true
+  },
+  "/media/new-page-12-dobbi-website-cutout.webp": {
+   "w": 1257,
+   "h": 724
+  },
+  "/media/new-page-09-113284-dobbi-youtube-banner-v5-f2-1.webp": {
+   "w": 298,
+   "h": 59
+  },
+  "/media/new-page-09-113284-dobbi-youtube-banner-v5-f2-2.webp": {
+   "w": 298,
+   "h": 59
+  },
+  "/media/new-page-09-113284-dobbi-youtube-banner-v5-f2-3.webp": {
+   "w": 298,
+   "h": 59
   }
  }
 }

@@ -10,7 +10,6 @@ import Pointer from './pointer.jsx';
 
 // set when a case page is reached by the cube turn: the page is already on
 // screen (it was the cube's top face), so it skips its intro animations
-let cubeArrival = false;
 import { Blog, BlogPost, posts } from './blog.jsx';
 import { LangContext, useT, getLang, saveLang } from './i18n.jsx';
 import data from './portfolio-data.json';
@@ -114,7 +113,7 @@ function Work({ openProject }) {
       from={turn.from}
       front={<div className="face-front">{rowText(...words(turning))}</div>}
       page={<div className="cube-page"><Header page="work" navigate={() => {}} /><Project project={data.projects.find((p) => p.slug === turn.slug)} close={() => {}} preview /></div>}
-      onDone={() => { cubeArrival = true; openProject(turn.slug); }}
+      onDone={() => openProject(turn.slug)}
     />}
   </main>;
 }
@@ -541,10 +540,12 @@ function renderStory(story, title, tr) {
       </div>
       {item.caption && <figcaption className="case-caption">{tr(item.caption, item.captionDe)}</figcaption>}
     </figure>);
-    // a fixed pair/trio of images on one row, held to a given width, outside the gallery flow
+    // a fixed pair/trio of images on one row, held to a given width, outside the gallery flow;
+    // { cols }: that many per line, the rest on the lines under; { lift }: the pieces lie
+    // loose on the paper, no frame, no lines, each with the paper objects' shadow
     else if (item.row) out.push(<figure className={`case-row-figure${item.col ? ' case-on-grid' : ''}`} key={i} style={{ maxWidth: item.width && !item.col ? `${item.width}px` : undefined, gridColumn: item.col }}>
-      <div className={`case-row ${item.natural ? 'case-row-natural' : 'case-row-fixed'}${item.rounded ? ' case-row-rounded' : ''}`}
-        style={{ gridTemplateColumns: `repeat(${item.row.length},1fr)` }}>
+      <div className={`case-row ${item.natural ? 'case-row-natural' : 'case-row-fixed'}${item.rounded ? ' case-row-rounded' : ''}${item.lift ? ' case-row-lift' : ''}`}
+        style={{ gridTemplateColumns: `repeat(${item.cols || item.row.length},1fr)` }}>
         {item.row.map((image) => <span className="case-image case-image-small" key={image}>
           <img src={asset(image)} alt={`${title}, ${tr('project image', 'Projektbild')}`} loading="lazy" width={data.meta?.[image]?.w} height={data.meta?.[image]?.h} />
         </span>)}
@@ -712,21 +713,8 @@ function renderStory(story, title, tr) {
 function Project({ project, close, preview = false }) {
   const root = useRef();
   useEffect(() => { if (!preview) scrollTo(0, 0); }, [project.slug]);
-  useLayoutEffect(() => {
-    // the cube's top face is a still copy of the page: no animation
-    if (preview || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const arrived = cubeArrival; cubeArrival = false;
-    const ctx = gsap.context(() => {
-      if (!arrived) gsap.from('.case-title > *, .case-head > *', { y: 30, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out' });
-      gsap.utils.toArray('.case-image, .case-video, .polaroid')
-        // after the cube turn, what's already on screen stays put
-        .filter((item) => !arrived || item.getBoundingClientRect().top > innerHeight)
-        .forEach((item) => gsap.from(item, { y: 55, opacity: 0, duration: .9, scrollTrigger: { trigger: item, start: 'top 90%', once: true },
-          // once in place it keeps no transform: a transformed picture would be a layer of its own and its lines could cross its neighbours
-          clearProps: 'transform,translate,rotate,scale,opacity' }));
-    }, root);
-    return () => ctx.revert();
-  }, [project.slug]);
+  // the case page stands still as it opens: no fade or rise on its title
+  // or its pictures, on load or on scroll
   // the running lines under the pictures (.lined in v2.css): each framed
   // picture's wrapper gets its picture's top and height, kept up to date as
   // pictures load and the page resizes

@@ -42,7 +42,9 @@
 @supports (width: round(1.5px, 1px)) {
   :root { --row:round(clamp(120px, 11vw, 150px), 2px); --half:calc(var(--row) / 2); }
 }
-html { background:var(--paper); }
+/* the page never moves sideways: nothing can drag it off the screen (iOS
+   Safari honours this on the root, not only the body's clip) */
+html { background:var(--paper); overflow-x:hidden; }
 body { background:var(--paper); color:var(--ink); font-family:var(--font); }
 /* the paper's grain: on the header and footer as their background, and laid
    over the whole home page, so the turning rows (flat faces) carry it too */
@@ -155,14 +157,15 @@ button.face-front:focus-visible { outline:var(--line) solid var(--ink); outline-
 @media (max-width: 640px) {
   .grid, .face-front { grid-template-columns:repeat(4, minmax(0, 1fr)); }
   .grid-overlay span:nth-child(n+5) { display:none; }
-  .topbar { height:auto; min-height:var(--half); align-content:center; row-gap:14px; padding-top:20px; padding-bottom:20px; }
+  /* the name and the pages on one line: the name on the left edge, the
+     pages on the right, as on the wide screen */
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:var(--gutter); height:var(--half); }
   .topbar button, .face-front > span, .foot span, .foot a { grid-column:span 2; }
   /* on a phone the line goes under the name, on its own row */
   .foot-grid { row-gap:calc(var(--line) * 12); }
   .foot span, .foot a { grid-column:1 / -1; justify-self:start; }
   /* the German line is longer than a phone is wide: it wraps there */
   .foot .foot-grid a { white-space:normal; display:inline; }
-  .topbar-nav { grid-column:1 / -1; }
   /* too narrow for the headline on one line: everything wraps to the screen */
   .skin-copy { grid-column:1 / -1; width:auto; }
   .skin-line { white-space:normal; }
@@ -299,6 +302,9 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 /* a run of pictures inside the story already sits on field 2: its pictures
    fill it */
 .case.case .case-story > .case-gallery > * { grid-column:1 / -1; }
+/* ...and keeps no margin of its own: inside the story the gap to what comes
+   before is the story's row gap, as for every other block */
+.case.case .case-story > .case-gallery { margin-top:0; }
 /* nothing in the story is centred in its columns: films, boards, stats and
    social sets start on the field line with everything else */
 .case.case :is(.case-story .case-videos, .case-boards, .case-stats) { width:auto; max-width:none; margin-left:0; margin-right:0; }
@@ -433,6 +439,11 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 .case.case .print-card::after { content:''; position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:inherit;
   background:linear-gradient(155deg, rgba(255,255,255,.12), rgba(255,255,255,0) 40%, rgba(0,0,0,0) 70%, rgba(0,0,0,.07)); }
 .case.case :is(.mail-fit, .li-card, .case-embed-frame) { box-shadow:var(--lift-box); }
+/* { lift } rows: pieces cut from one sheet (Dobbi's tiles, banners, posters)
+   lie loose on the paper like the cards: no frame, no running lines, the
+   paper objects' shadow, a gutter between them both ways */
+.case.case .case-row.case-row-lift { border-image:none; row-gap:var(--gutter); }
+.case.case .case-row-lift .case-image img { outline:0; box-shadow:var(--lift-box); }
 /* a single picture: its box hugs the picture (a tall one is held to the
    screen's height), so the line runs round the picture, not the column */
 .case.case .case-image:not(.case-image-small) { display:flex; flex-wrap:wrap; justify-content:flex-start; }
@@ -531,6 +542,12 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
   .case-story > *, .case-gallery > * { grid-column:1 / -1; }
   .case.case :is(.case-text, .case-quote, .case-mark-text, .case-scope, .case-stats, .case-flow) { grid-column:1 / -1; }
   .case.case .case-stats { grid-template-columns:1fr; }
+  /* every picture and film on its own line, one under another: rows of
+     pictures, banners, posters and the printed cards stack (the rows'
+     columns are set inline, hence !important) */
+  .case.case .case-row { grid-template-columns:1fr !important; }
+  .case.case .print-cards { grid-template-columns:1fr; }
+  .case.case .print-card:nth-child(odd) { grid-column-start:auto; }
   /* on a phone every placed picture takes the full width (inline placement) */
   .case.case .case-on-grid { grid-column:1 / -1 !important; }
   .case.case .case-story .case-h2, .case.case .case-story .case-h2.case-h2-img { grid-column:1 / -1; }
