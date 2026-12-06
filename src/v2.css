@@ -259,13 +259,13 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
   font:inherit; text-transform:none; letter-spacing:0; color:var(--ink); padding:0; }
 .case-back .pointer.pointer, .next-button .pointer.pointer { height:.62em; }
 
-/* the title: the skin's words, at its size, from field 1 over nine columns;
-   the write-up under it from field 2 */
+/* the title: the skin's words, at its size, from field 2 to the edge;
+   the write-up under it on the same line */
 .case.case .case-title { margin:0 calc(var(--pad) * -1); padding:var(--row) var(--pad) var(--row); border-bottom:var(--rule); align-items:start; }
-.case.case .case-title h1 { grid-column:1 / span 9; margin:0; max-width:none;
+.case.case .case-title h1 { grid-column:4 / -1; margin:0; max-width:none;
   font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; text-wrap:balance; }
 .case.case .case-logo img { width:clamp(220px, 30vw, 460px); margin-bottom:.35em; }
-.case.case .case-tagline, .case.case .case-tagline--stacked { grid-column:1 / span 9; justify-self:start; text-align:left; margin:0; max-width:none;
+.case.case .case-tagline, .case.case .case-tagline--stacked { grid-column:4 / -1; justify-self:start; text-align:left; margin:0; max-width:none;
   font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; color:var(--ink); opacity:.55; text-wrap:balance; }
 .case.case .case-description { grid-column:4 / span 6; max-width:none; margin:var(--half) 0 0;
   font:400 var(--text)/1.45 var(--font); color:var(--ink); text-wrap:pretty; }
@@ -285,17 +285,19 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 /* quotes run long here: the body size, full ink, the one closing mark big */
 .case.case .case-quote { font:400 var(--text)/1.45 var(--font); color:var(--ink); text-wrap:pretty; }
 .case.case .case-mark-text { grid-column:4 / -1; font:400 var(--text-big)/1.1 var(--font); letter-spacing:-0.01em; color:var(--ink); text-wrap:pretty; }
-/* a chapter: its own band, a rule edge to edge over it, the title from field 1 */
+/* a chapter: its own band, a rule edge to edge over it, the title from field 2
+   (column 4) like every other word on the page: the band's left padding is the
+   page margin plus three columns and three gutters of the grid's own width */
 .case.case .case-story .case-h2, .case.case .case-story .case-h2-after-mark { grid-column:1 / -1; width:auto; max-width:none;
-  margin:var(--half) calc(var(--pad) * -1) 0; padding:var(--half) var(--pad) 0; border-top:var(--rule);
+  margin:var(--half) calc(var(--pad) * -1) 0; border-top:var(--rule);
+  padding:var(--half) var(--pad) 0 calc(var(--pad) + (100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
   font:400 var(--text-big)/1.05 var(--font); letter-spacing:-0.01em; color:var(--ink); text-align:left; }
 .case.case .case-story .case-h2:first-child { margin-top:0; }
 .case.case .case-h2-sub { display:block; margin-top:.4em; font:400 var(--text-big)/1.05 var(--font); color:var(--ink); opacity:.55; }
 .case.case .case-h2-img { text-align:left; }
 .case.case .case-h2-img img { margin:0; }
-/* the hand-lettered chapter starts where the words do: on field 2 (column 4)
-   of the band's own width, which is the grid's */
-.case.case .case-h2-img img { margin-left:calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter)); }
+/* the hand-lettered chapter starts where the words do: the band's padding
+   already puts it on field 2 */
 .case.case .case-story .case-h2 + .case-h2-img { border-top:0; padding-top:0; margin-top:0; }
 .case.case .case-divider { width:auto; margin:var(--half) calc(var(--pad) * -1) 0; padding:var(--half) var(--pad) 0; border-top:var(--rule); }
 .case.case .case-divider-close { border-top:0; }
@@ -411,6 +413,7 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
   /* on a phone every placed picture takes the full width (inline placement) */
   .case.case .case-on-grid { grid-column:1 / -1 !important; }
   .case.case .case-h2-img img { margin-left:0; }
+  .case.case .case-story :is(.case-h2, .case-h2-after-mark) { padding-left:var(--pad); }
   .case.case .post-body > *, .case.case .post-title :is(h1, .case-tagline) { grid-column:1 / -1; }
   .post-list .post-card { min-height:calc(var(--row) * 1.1); row-gap:6px; padding-top:20px; padding-bottom:20px; }
   .post-card-title { grid-column:1 / -1; }
