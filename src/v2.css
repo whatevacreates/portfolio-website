@@ -396,7 +396,7 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
    so a shorter picture's line never runs across its taller neighbour. One
    line along their shared top, one under the tallest; each picture keeps
    its frame */
-.case.case .case-row > .case-image img { border-image:none; }
+.case.case .case-row > .case-image img { border-image-source:none; }
 .case.case .case-row { border:0 solid transparent;
   border-image:linear-gradient(var(--ink), var(--ink)) 1 / var(--line) 0 / var(--line) 100vw; }
 /* a film waiting under its poster: the poster lies over it until the tap */
@@ -405,13 +405,13 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 .case.case .case-video-film .video-facade { position:absolute; inset:0; height:100%; }
 /* a picture cut out of its background lies on the paper: no frame, no lines,
    a soft shadow under it so it reads as its own sheet */
-.case.case .ph-screen-side .case-video :is(.video-facade, video, iframe) { outline:0; border-image:none; }
+.case.case .ph-screen-side .case-video :is(.video-facade, video, iframe) { outline:0; border-image-source:none; }
 /* a film in the phone on its side fills the phone's screen whatever its own
    shape: once it plays it would otherwise take its own height (the 1660 × 1080
    launch film grows past the glass and loses its bottom); a film narrower
    than the screen sits in the middle with black either side */
 .case.case .ph-screen-side .case-video-film video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
-.case.case .case-image.case-cutout img { outline:0; border-image:none; filter:var(--lift); }
+.case.case .case-image.case-cutout img { outline:0; border-image-source:none; filter:var(--lift); }
 /* the mockups are objects on the paper too: one shadow for all of them. The
    phones' frame photo carries no shadow of its own (-clean), so this is the
    only one; cards and windows (square) take it as a box shadow */
@@ -442,7 +442,7 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 /* { lift } rows: pieces cut from one sheet (Dobbi's tiles, banners, posters)
    lie loose on the paper like the cards: no frame, no running lines, the
    paper objects' shadow, a gutter between them both ways */
-.case.case .case-row.case-row-lift { border-image:none; row-gap:var(--gutter); }
+.case.case .case-row.case-row-lift { border-image-source:none; row-gap:var(--gutter); }
 .case.case .case-row-lift .case-image img { outline:0; box-shadow:var(--lift-box); }
 /* a single picture: its box hugs the picture (a tall one is held to the
    screen's height), so the line runs round the picture, not the column */
