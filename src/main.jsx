@@ -888,6 +888,7 @@ function About() {
           <h1 className="skin-line">{tr(<>Hi, I’m Eva.<br />Brand, creative and marketing,<br />from strategy to launch.</>, <>Hi, ich bin Eva.<br />Marke, Kreation und Marketing,<br />von der Strategie bis zum Launch.</>)}</h1>
         </div>
       </div>
+      <div className="skin-portrait grid"><Portrait /></div>
     </Goosebumps>
 
     <div className="about-list">
