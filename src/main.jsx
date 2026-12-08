@@ -559,6 +559,7 @@ function renderStory(story, title, tr) {
     </figure>);
     // the mark goes before text: a closing { mark, text } block is a divider, not a paragraph
     else if (item.mark) out.push(<div className={item.text ? 'case-divider case-divider-close' : 'case-divider'} key={i}><Constellation />{item.text && <p className="case-mark-text">{tr(item.text, item.textDe)}</p>}</div>);
+    else if (item.script) out.push(<p className="case-script" key={i}>{tr(item.script, item.scriptDe).map((line) => <span key={line}>{line}</span>)}</p>);
     else if (item.text) out.push(<p className={item.style === 'italic' ? 'case-text case-text-italic' : 'case-text'} key={i}>{item.lead && <strong className={item.leadCenter ? 'case-lead case-lead-center' : 'case-lead'}>{tr(item.lead, item.leadDe)}</strong>}{withPointers(tr(item.text, item.textDe))}{item.link && <> <a className="case-text-link" href={item.link.href} target="_blank" rel="noreferrer" onClick={() => track('case_link_clicked', { url: item.link.href })}>{tr(item.link.label, item.link.labelDe)} <Pointer /></a></>}</p>);
     else if (item.quote) out.push(<blockquote className={`case-quote${item.tone === 'brand' ? ' case-quote-brand' : ''}${item.align === 'center' ? ' case-quote-center' : ''}`} key={i}>{tr(item.quote, item.quoteDe)}</blockquote>);
     // the Product Hunt badge, placed inside the story (next to the launch it belongs to)

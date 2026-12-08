@@ -1185,12 +1185,28 @@
      }
     },
     {
-     "img": "/media/team-nl-03-screen-shot-2018-07-30-at-12-01-32.webp",
-     "col": "4 / -1"
+     "script": [
+      "You know, we win far too often for how small we are.",
+      "I mean, this country only rises above sea level when it steps onto a podium.",
+      "But we’re headstrong, fearless, full of confidence.",
+      "We are the athletes in orange, unstoppable.",
+      "Chest out, always raising the bar.",
+      "We are TeamNL.",
+      "And this is how we do it."
+     ],
+     "scriptDe": [
+      "Weißt du, wir gewinnen viel zu oft dafür, wie klein wir sind.",
+      "Ich meine, dieses Land kommt nur dann über den Meeresspiegel, wenn es auf einem Podium steht.",
+      "Aber wir sind eigensinnig, furchtlos, voller Selbstvertrauen.",
+      "Wir sind die Sportler in Orange, nicht zu bremsen.",
+      "Brust raus, die Latte immer höher legen.",
+      "Wir sind TeamNL.",
+      "Und so machen wir das."
+     ]
     },
     {
-     "quote": "We win far too often for a country our size. We are headstrong, fearless and full of confidence. We are TeamNL, and this is how we do it!",
-     "quoteDe": "Für ein so kleines Land gewinnen wir viel zu oft. Wir sind eigensinnig, furchtlos und voller Selbstvertrauen. Wir sind TeamNL, und so machen wir das!"
+     "img": "/media/team-nl-03-screen-shot-2018-07-30-at-12-01-32.webp",
+     "col": "4 / -1"
     },
     {
      "text": "That's the very first rough concept of the storyboard I drew for the movie, and a few style frames prepared by me.",
