@@ -326,7 +326,7 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
 /* quotes run long here: the body size, full ink, the one closing mark big */
 .case.case .case-quote { font:400 var(--text)/1.45 var(--font); color:var(--ink); text-wrap:pretty; }
 /* the film's voice-over, under the film, in the slanted cut, TeamNL's orange made light */
-.case.case .case-script { grid-column:4 / -1; font:italic 400 clamp(30px, 3vw, 52px)/1.2 var(--font); color:#ffa05c; text-wrap:balance; }
+.case.case .case-script { grid-column:4 / -1; font:italic 400 clamp(26px, 2.5vw, 42px)/1.22 var(--font); color:#ffa05c; text-wrap:balance; }
 .case.case .case-script > span { display:block; }
 .case.case .case-script > span + span { margin-top:.12em; }
 .case.case .case-mark-text { grid-column:4 / -1; font:400 var(--text-big)/1.1 var(--font); letter-spacing:-0.01em; color:var(--ink); text-wrap:pretty; }
@@ -546,7 +546,7 @@ html[lang="de"] .skin-line { white-space:normal; text-wrap:balance; }
   .case.case .case-story, .case.case .case-gallery { grid-template-columns:repeat(4, minmax(0, 1fr)); }
   .case-story > *, .case-gallery > * { grid-column:1 / -1; }
   .case.case :is(.case-text, .case-quote, .case-mark-text, .case-scope, .case-stats, .case-flow) { grid-column:1 / -1; }
-  .case.case .case-script { grid-column:1 / -1; font-size:28px; }
+  .case.case .case-script { grid-column:1 / -1; font-size:24px; }
   .case.case .case-stats { grid-template-columns:1fr; }
   /* every picture and film on its own line, one under another: rows of
      pictures, banners, posters and the printed cards stack (the rows'
